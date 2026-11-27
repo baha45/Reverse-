@@ -9,3 +9,4 @@ build/filter.txt
 work-*/
 .*hf-transaction*/
 *.zip
+*.wav

@@ -1,0 +1,28 @@
+Quran recitation - audio enhancement (Audacity)
+
+Rule: clarity only. No pitch, tempo or speed change, no reverb, no echo, no auto-tune, no cutting inside ayahs.
+
+What was measured on this clip
+- Loudness -14.1 LUFS, loudness range 4.7 LU: already at Reels level and already compressed by the platform it came from.
+- Noise floor about -66 dB in the pauses: no noise reduction needed.
+- Tone: heavy around 250-500 Hz, weak above 2 kHz (a little boxy and dull). Source audio is low-bitrate AAC (47 kbps).
+
+Settings used for footage/recitation_enhanced.wav (same steps in Audacity, in this order)
+1. Effect > EQ and Filters > High-Pass Filter: 80 Hz, roll-off 12 dB per octave.
+2. Effect > EQ and Filters > Filter Curve EQ:
+   -2.5 dB around 300 Hz (wide dip, about 200 to 450 Hz)
+   +2 dB around 3000 Hz (wide bump, about 2000 to 4500 Hz)
+   +1.5 dB from 8000 Hz upward
+3. Effect > Volume and Compression > Loudness Normalization: Perceived loudness, -14 LUFS.
+4. Effect > Volume and Compression > Limiter: Soft Limit, limit to -1.5 dB, hold 10 ms, no make-up gain.
+5. Export as WAV, 48000 Hz, 24-bit.
+
+Skipped on purpose for this clip
+- Noise Reduction: nothing to remove; it would only add watery artefacts.
+- Compressor: the range is already 4.7 LU; more would flatten the recitation.
+
+For a raw phone or microphone recording (not this clip), add before step 2
+- Noise Reduction: get the profile from 1-2 s of room silence, then 6-9 dB reduction, sensitivity 6, frequency smoothing 3 bands.
+- Compressor (after EQ): threshold -18 dB, ratio 2:1 to 3:1, attack 0.2 s, release 1 s. Keep it light so the long notes keep their natural rise and fall.
+
+Result measured: -14.0 LUFS, range 4.7 LU (unchanged), true peak -2.6 dB, same length.

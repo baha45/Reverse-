@@ -96,6 +96,13 @@ __ROWS__
   ch.property("ADBE Transform Group").property("ADBE Scale").setValue([cs, cs]);
   ch.property("ADBE Transform Group").property("ADBE Position").setValue([CHEIKH.x, CHEIKH.y]);
   addMask(ch, 480, 480, CHEIKH.radius * 100 / cs);
+  // enhanced recitation audio (optional file): used instead of the camera audio when present
+  var enhFile = new File(here.fsName + "/footage/recitation_enhanced.wav");
+  if (enhFile.exists) {
+    var enh = app.project.importFile(new ImportOptions(enhFile)); enh.parentFolder = fFoot;
+    var al = comp.layers.add(enh); al.name = "RECITATION AUDIO (enhanced)";
+    try { ch.audioEnabled = false; } catch (e6) {}
+  }
   addBorder(comp, "Cheikh border", CHEIKH.size, CHEIKH.size, CHEIKH.radius, CHEIKH.x, CHEIKH.y, [1, 1, 1], 4);
 
   var lab = addText(comp, "Surah label", LABEL, 34, GOLD, LABEL_Y);
@@ -138,7 +145,7 @@ __ROWS__
   comp.openInViewer();
   var msg = "Reel built: " + PHRASES.length + " lyric layers.";
   try {
-    var check = comp.layer(3).property("ADBE Text Properties").property("ADBE Text Document").value.font;
+    var check = comp.layer("Surah label").property("ADBE Text Properties").property("ADBE Text Document").value.font;
     if (check !== FONT) msg += "\n\nFont not found (got " + check + "). Install fonts/AmiriQuran.ttf, restart After Effects and run the script again.";
   } catch (e4) {}
   if (animatorFailed) msg += "\n\nThe word-reveal animator could not be added in this version; layers use fade and scale only.";
