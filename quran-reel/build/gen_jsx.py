@@ -96,12 +96,17 @@ __ROWS__
   ch.property("ADBE Transform Group").property("ADBE Scale").setValue([cs, cs]);
   ch.property("ADBE Transform Group").property("ADBE Position").setValue([CHEIKH.x, CHEIKH.y]);
   addMask(ch, 480, 480, CHEIKH.radius * 100 / cs);
-  // enhanced recitation audio (optional file): used instead of the camera audio when present
-  var enhFile = new File(here.fsName + "/footage/recitation_enhanced.wav");
-  if (enhFile.exists) {
-    var enh = app.project.importFile(new ImportOptions(enhFile)); enh.parentFolder = fFoot;
-    var al = comp.layers.add(enh); al.name = "RECITATION AUDIO (enhanced)";
-    try { ch.audioEnabled = false; } catch (e6) {}
+  // recitation audio (optional files): reverb version plays, dry enhanced version is kept muted for A/B
+  var audioFiles = [["recitation_enhanced.wav", "RECITATION AUDIO (enhanced, dry)"], ["recitation_enhanced_reverb.wav", "RECITATION AUDIO (enhanced + reverb)"]];
+  var audioLayers = [];
+  for (var a = 0; a < audioFiles.length; a++) {
+    var af = new File(here.fsName + "/footage/" + audioFiles[a][0]);
+    if (!af.exists) continue;
+    var ai = app.project.importFile(new ImportOptions(af)); ai.parentFolder = fFoot;
+    var al = comp.layers.add(ai); al.name = audioFiles[a][1]; audioLayers.push(al);
+  }
+  if (audioLayers.length) {
+    try { ch.audioEnabled = false; for (var b = 0; b < audioLayers.length - 1; b++) audioLayers[b].audioEnabled = false; } catch (e6) {}
   }
   addBorder(comp, "Cheikh border", CHEIKH.size, CHEIKH.size, CHEIKH.radius, CHEIKH.x, CHEIKH.y, [1, 1, 1], 4);
 

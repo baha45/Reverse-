@@ -26,3 +26,22 @@ For a raw phone or microphone recording (not this clip), add before step 2
 - Compressor (after EQ): threshold -18 dB, ratio 2:1 to 3:1, attack 0.2 s, release 1 s. Keep it light so the long notes keep their natural rise and fall.
 
 Result measured: -14.0 LUFS, range 4.7 LU (unchanged), true peak -2.6 dB, same length.
+
+REVERB (footage/recitation_enhanced_reverb.wav)
+
+Basis: mosque-acoustics studies. A listening study on recitation in mosques proposed 0.9 s as the optimum
+reverberation time; an older mosque-acoustics reference gives 0.9-1.4 s for recitation at 500-2000 Hz;
+a review reports that listeners accept longer times for recitation, above 1 s. Chosen: 1.2 s, kept quiet.
+
+What was applied here
+- Reverberation time 1.2 s at mid frequencies (measured on the generated reverb: 1.23 s), 0.8 s above 2.5 kHz.
+- Pre-delay 25 ms, so the reverb starts after each consonant and the letters stay clear.
+- No reverb below 200 Hz (keeps the voice from getting muddy).
+- Reverb level 16 dB below the dry voice. Loudness after: -13.8 LUFS, range 4.6 LU, same length.
+
+Closest settings in Audacity (Effect > Delay and Reverb > Reverb). Audacity does not show reverberation time
+in seconds, so these are an approximation to tune by ear:
+  Room Size 45 %     Pre-delay 25 ms     Reverberance 40 %     Damping 60 %
+  Tone Low 60 %      Tone High 80 %      Wet Gain -14 dB       Dry Gain -1 dB     Stereo Width 80 %
+Apply it after the EQ and before Loudness Normalization and the Limiter.
+If the letters start to smear, lower Wet Gain first (try -18 dB) before touching anything else.
