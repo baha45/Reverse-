@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1440, height=900" />
+    <script src="gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1440px; height: 900px; overflow: hidden; background: #12343b; }
+      #root { position: relative; width: 1440px; height: 900px; overflow: hidden; background: #12343b; }
+      .scene { position: absolute; inset: 0; opacity: 0; }
+      .scene svg { width: 1440px; height: 900px; display: block; }
+      .o { stroke: #1b1b1e; stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+      .n { stroke: none; }
+      #fade { position: absolute; inset: 0; background: #0b1f24; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="117.9" data-width="1440" data-height="900">
+      <div id="stage"></div>
+      <div id="fade"></div>
+    </div>
+    <script src="scenes.js"></script>
+  </body>
+</html>

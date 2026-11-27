@@ -1,0 +1,113 @@
+{
+ "surah": "Al-Hadid",
+ "surah_ar": "سورة الحديد",
+ "range": "57:20-21",
+ "source": "Tarteel (ayah text), Tafsir al-Tabari via Tarteel slug ar-tafsir-tabari",
+ "duration": 117.93,
+ "phrases": [
+  {
+   "id": 1,
+   "ayah": "57:20",
+   "text": "اعْلَمُوا أَنَّمَا الْحَيَاةُ الدُّنْيَا لَعِبٌ وَلَهْوٌ",
+   "in": 0.9,
+   "out": 13.1,
+   "scene": "play and amusement"
+  },
+  {
+   "id": 2,
+   "ayah": "57:20",
+   "text": "وَزِينَةٌ وَتَفَاخُرٌ بَيْنَكُمْ",
+   "in": 13.1,
+   "out": 22.4,
+   "scene": "adornment and boasting"
+  },
+  {
+   "id": 3,
+   "ayah": "57:20",
+   "text": "وَتَكَاثُرٌ فِي الْأَمْوَالِ وَالْأَوْلَادِ ۖ",
+   "in": 22.4,
+   "out": 30.6,
+   "scene": "rivalry in wealth and children"
+  },
+  {
+   "id": 4,
+   "ayah": "57:20",
+   "text": "كَمَثَلِ غَيْثٍ أَعْجَبَ الْكُفَّارَ نَبَاتُهُ",
+   "in": 31.5,
+   "out": 36.0,
+   "scene": "rain whose growth pleases"
+  },
+  {
+   "id": 5,
+   "ayah": "57:20",
+   "text": "ثُمَّ يَهِيجُ فَتَرَاهُ مُصْفَرًّا",
+   "in": 36.0,
+   "out": 42.6,
+   "scene": "it dries and turns yellow"
+  },
+  {
+   "id": 6,
+   "ayah": "57:20",
+   "text": "ثُمَّ يَكُونُ حُطَامًا ۖ",
+   "in": 42.6,
+   "out": 48.4,
+   "scene": "it becomes broken stubble"
+  },
+  {
+   "id": 7,
+   "ayah": "57:20",
+   "text": "وَفِي الْآخِرَةِ عَذَابٌ شَدِيدٌ",
+   "in": 49.3,
+   "out": 56.3,
+   "scene": "severe punishment in the Hereafter"
+  },
+  {
+   "id": 8,
+   "ayah": "57:20",
+   "text": "وَمَغْفِرَةٌ مِّنَ اللَّهِ وَرِضْوَانٌ ۚ",
+   "in": 56.3,
+   "out": 64.8,
+   "scene": "forgiveness and good pleasure"
+  },
+  {
+   "id": 9,
+   "ayah": "57:20",
+   "text": "وَمَا الْحَيَاةُ الدُّنْيَا إِلَّا مَتَاعُ الْغُرُورِ",
+   "in": 65.2,
+   "out": 77.8,
+   "scene": "enjoyment of delusion"
+  },
+  {
+   "id": 10,
+   "ayah": "57:21",
+   "text": "سَابِقُوا إِلَىٰ مَغْفِرَةٍ مِّن رَّبِّكُمْ",
+   "in": 79.2,
+   "out": 89.6,
+   "scene": "race to forgiveness"
+  },
+  {
+   "id": 11,
+   "ayah": "57:21",
+   "text": "وَجَنَّةٍ عَرْضُهَا كَعَرْضِ السَّمَاءِ وَالْأَرْضِ",
+   "in": 89.6,
+   "out": 102.0,
+   "scene": "a Garden as wide as heaven and earth"
+  },
+  {
+   "id": 12,
+   "ayah": "57:21",
+   "text": "أُعِدَّتْ لِلَّذِينَ آمَنُوا بِاللَّهِ وَرُسُلِهِ ۚ",
+   "in": 102.0,
+   "out": 109.0,
+   "scene": "prepared for the believers"
+  },
+  {
+   "id": 13,
+   "ayah": "57:21",
+   "text": "ذَٰلِكَ فَضْلُ اللَّهِ يُؤْتِيهِ مَن يَشَاءُ ۚ",
+   "in": 109.8,
+   "out": 117.9,
+   "scene": "the bounty of Allah"
+  }
+ ]
+}
