@@ -8,3 +8,4 @@ build/b_*.png
 build/filter.txt
 work-*/
 .*hf-transaction*/
+*.zip
