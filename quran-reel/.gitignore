@@ -11,3 +11,6 @@ work-*/
 *.zip
 *.wav
 styleframes/*.png
+style_tests/*.log
+build/filter_clip.txt
+build/clip_ids.txt
