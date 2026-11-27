@@ -13,9 +13,9 @@ js = r'''/* Build_Quran_Reel.jsx
   var W = 1080, H = 1920, FPS = 30, DUR = 117.9;
   var FONT = "AmiriQuran-Regular", FONT_SIZE = 72;
   var CREAM = [0.965, 0.914, 0.784], GOLD = [0.914, 0.706, 0.298], BG = [0.043, 0.122, 0.141];
-  var LYRIC_Y = 885, LABEL_Y = 988;
-  var CHEIKH = {size: 470, x: 540, y: 520, radius: 44};      // square crop of the reciter
-  var PROJ = {w: 960, h: 600, x: 540, y: 1320, radius: 44};  // tafsir projection card
+  var LYRIC_Y = 745, LABEL_Y = 838;
+  var CHEIKH = {size: 380, x: 540, y: 470, radius: 40};      // square crop of the reciter
+  var PROJ = {w: 1000, h: 760, x: 540, y: 1260, radius: 44};  // tafsir projection card
   var LABEL = "__LABEL__";
   var PHRASES = [
 __ROWS__

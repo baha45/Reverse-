@@ -7,9 +7,9 @@
   var W = 1080, H = 1920, FPS = 30, DUR = 117.9;
   var FONT = "AmiriQuran-Regular", FONT_SIZE = 72;
   var CREAM = [0.965, 0.914, 0.784], GOLD = [0.914, 0.706, 0.298], BG = [0.043, 0.122, 0.141];
-  var LYRIC_Y = 885, LABEL_Y = 988;
-  var CHEIKH = {size: 470, x: 540, y: 520, radius: 44};      // square crop of the reciter
-  var PROJ = {w: 960, h: 600, x: 540, y: 1320, radius: 44};  // tafsir projection card
+  var LYRIC_Y = 745, LABEL_Y = 838;
+  var CHEIKH = {size: 380, x: 540, y: 470, radius: 40};      // square crop of the reciter
+  var PROJ = {w: 1000, h: 760, x: 540, y: 1260, radius: 44};  // tafsir projection card
   var LABEL = "\u0633\u0648\u0631\u0629\u0020\u0627\u0644\u062D\u062F\u064A\u062F\u0020\u00B7\u0020\u0627\u0644\u0622\u064A\u062A\u0627\u0646\u0020\u0662\u0660\u0020\u2013\u0020\u0662\u0661";
   var PHRASES = [
     {id:"L01", ayah:"57:20", t0:0.9, t1:13.1, scene:"play and amusement", text:"\u0627\u0639\u0652\u0644\u064E\u0645\u064F\u0648\u0627\u0020\u0623\u064E\u0646\u064E\u0651\u0645\u064E\u0627\u0020\u0627\u0644\u0652\u062D\u064E\u064A\u064E\u0627\u0629\u064F\u0020\u0627\u0644\u062F\u064F\u0651\u0646\u0652\u064A\u064E\u0627\u0020\u0644\u064E\u0639\u0650\u0628\u064C\u0020\u0648\u064E\u0644\u064E\u0647\u0652\u0648\u064C"},
