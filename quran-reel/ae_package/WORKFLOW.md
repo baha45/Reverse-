@@ -16,12 +16,12 @@ Input: one recitation video. Output: an After Effects package (editable ayah typ
 
 | Element | Position |
 | --- | --- |
-| Reciter square, 470 px, radius 44, 4 px white border | centre (540, 520) |
-| Ayah typography, Amiri Quran 72 | centre y 885 |
-| Surah label, 34, gold | centre y 988 |
-| Tafsir projection card, 960×600, radius 44, 4 px white border | centre (540, 1320) |
+| Reciter square, 380 px, radius 40, 4 px white border | centre (540, 470) |
+| Ayah typography, Amiri Quran 72 | centre y 745 |
+| Surah label, 34, gold | centre y 838 |
+| Tafsir projection card, 1000×760, radius 44, 4 px white border | centre (540, 1260) |
 
-Meta safe zone used: top 270 px, bottom 670 px, sides 65 px. The reciter and all text sit inside it. The projection card runs to y 1620, which is below the strict ad safe zone but above the Reels caption and button area (bottom 320 px).
+Meta safe zone used: top 270 px, bottom 670 px, sides 65 px. The reciter and all text sit inside it. The projection card runs to y 1640, which is below the strict ad safe zone but above the Reels caption and button area (bottom 320 px).
 
 ## Scenes and their source in Tafsir al-Tabari (57:20–21)
 
