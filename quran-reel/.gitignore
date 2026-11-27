@@ -6,3 +6,5 @@ build/lyric_png/
 build/m_*.png
 build/b_*.png
 build/filter.txt
+work-*/
+.*hf-transaction*/
