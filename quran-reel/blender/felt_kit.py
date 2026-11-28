@@ -121,10 +121,11 @@ def key(o, prop, frame, value=None):
     if value is not None: setattr(o, prop, value)
     o.keyframe_insert(prop, frame=frame)
 
-def pop(o, frame, dur=12, to=1.0):
-    """Appear with a small overshoot."""
-    for f, v in ((frame, 0.001), (frame + dur * 0.7, to * 1.15), (frame + dur, to)): key(o, "scale", int(f), (v, v, v))
-    key(o, "scale", 1, (0.001,) * 3) if frame > 1 else None
+def pop(o, frame, dur=12, to=None):
+    """Appear with a small overshoot, ending at the object's own scale (or `to` times 1)."""
+    tgt = Vector(o.scale) if to is None else Vector((to, to, to))
+    if frame > 1: key(o, "scale", 1, (0.001,) * 3)
+    for f, v in ((frame, 0.001), (frame + dur * 0.7, 1.15), (frame + dur, 1.0)): key(o, "scale", int(f), tuple(tgt * v) if v > 0.01 else (0.001,) * 3)
 
 def sway(o, frames, amp=3.0, period=40, phase=0, axis=1):
     for f in range(1, frames + 1, period // 4):

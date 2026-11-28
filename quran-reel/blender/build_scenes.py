@@ -58,13 +58,13 @@ def s02():
         sp = sphere(f"Sparkle{i}", (-1.2 + dx, -0.3, 1.72 + dz), 0.03, glow("sparkle", "#fff3c0", 6.0), "PROPS", 0, 8)
         for f in range(1, F + 1, 14): v = 1.0 if ((f // 14) + i) % 2 else 0.2; key(sp, "scale", f, (0.03 * v,) * 3)
     h1 = house("house_left", 0.35, 0.9, 0.75, 2.2, "cream", "red"); h2 = house("house_right", 1.6, 0.9, 0.75, 2.4, "teal", "gold")
-    o1 = person("owner_left", 0.0, -0.45, 0.7, "mustard", "skin2", "hair3", pose="hips", facing=-25); o2 = person("owner_right", 2.0, -0.45, 0.7, "green", "skin3", "hair3", pose="hips", facing=25)
+    o1 = person("owner_left", 0.0, -0.45, 0.7, "mustard", "skin2", "hair3", pose="hips", facing=-25); o2 = person("owner_right", 2.15, -0.5, 0.7, "green", "skin3", "hair3", pose="hips", facing=25)
     key(h1, "scale", 1, (1, 1, 0.3)); key(h2, "scale", 1, (1, 1, 0.3))
     # they take turns building higher, each time the owner puffs up
     for n, (hh, oo, f, z) in enumerate([(h1, o1, 70, 0.5), (h2, o2, 100, 0.55), (h1, o1, 130, 0.72), (h2, o2, 160, 0.78), (h1, o1, 190, 0.92), (h2, o2, 220, 1.0)]):
         key(hh, "scale", f, None); key(hh, "scale", f + 16, (1, 1, z))
         for ff, zz in ((f, 0), (f + 8, 0.16), (f + 16, 0)): key(oo["root"], "location", ff, (oo["root"].location.x, oo["root"].location.y, zz))
-    lights(key_col="#ffe9d0"); camera((0.5, -7.4, 2.0), (0.2, -6.7, 1.85), (0.25, 0, 1.45)); return 200
+    lights(key_col="#ffe9d0"); camera((0.6, -7.9, 2.0), (0.35, -7.3, 1.85), (0.3, 0, 1.45)); return 200
 
 def s03():
     """rivalry in wealth and children: «ويباهي بعضكم بعضا بكثرة الأموال والأولاد»"""
@@ -80,9 +80,9 @@ def s03():
     kids = [("purple", "skin2", "hair"), ("red", "skin", "hair3"), ("teal", "skin3", "hair2"), ("pink", "skin", "hair"), ("blue", "skin2", "hair3")]
     for i, (top, sk, hr) in enumerate(kids):
         k = person(f"child_{i}", 1.35 + (i % 3) * 0.48 - (0.2 if i > 2 else 0), -0.2 - (i // 3) * 0.55, 0.5, top, sk, hr, pose="up_both" if i % 2 else "down")
-        pop(k["root"], 110 + i * 26, 12, 0.5)
+        pop(k["root"], 110 + i * 26, 12)
         for f in range(110 + i * 26 + 20, F, 16): key(k["root"], "location", f, (k["root"].location.x, k["root"].location.y, 0.12 if ((f // 16) + i) % 2 else 0))
-    lights(); camera((0.3, -7.6, 2.1), (-0.1, -6.9, 1.9), (0, 0, 1.3)); return 250
+    lights(); camera((0.0, -8.0, 2.1), (-0.4, -7.3, 1.9), (-0.25, 0, 1.3)); return 250
 
 def s04():
     """the parable: rain and growth, then «ييبس ذلك النبات ... بعد أن كان أخضرَ نضرا», then «نبتا يابسا متهشما»"""
@@ -104,9 +104,9 @@ def s04():
         key(pl, "rotation_euler", TY + 40, (0, 0, 0)); key(pl, "rotation_euler", TY + 150, (0, math.radians(d * (12 + r.random() * 10)), 0))
         c0 = TH + 30 + i * 6; key(pl, "rotation_euler", c0, None); key(pl, "rotation_euler", c0 + 12, (0, math.radians(d * 86), 0)); key(pl, "rotation_euler", c0 + 16, (0, math.radians(d * 80), 0)); key(pl, "rotation_euler", c0 + 20, (0, math.radians(d * 86), 0))
         plants.append(pl)
-    f1 = person("farmer", -2.35, -0.55, 0.85, "mustard", "skin2", "hair3", "navy", pose="up_both", facing=-20, long_top=True)
-    for f in range(60, TY, 14): key(f1["root"], "location", f, (-2.35, -0.55, 0.14 if (f // 14) % 2 else 0))  # delighted by the growth
-    key(f1["root"], "location", TY, (-2.35, -0.55, 0)); sway(f1["root"], F, 2.5, 90, 0, 2)
+    f1 = person("farmer", -1.75, -1.0, 0.85, "mustard", "skin2", "hair3", "navy", pose="up_both", facing=-20, long_top=True)
+    for f in range(60, TY, 14): key(f1["root"], "location", f, (-1.75, -1.0, 0.14 if (f // 14) % 2 else 0))  # delighted by the growth
+    key(f1["root"], "location", TY, (-1.75, -1.0, 0)); sway(f1["root"], F, 2.5, 90, 0, 2)
     sun = sphere("Sun", (0, 4.6, 0), (0.7, 0.1, 0.7), "yellow", "SET"); rays = [cone(f"Sun_ray{i}", (1.0 * math.cos(i * 0.5236), 4.6, 1.0 * math.sin(i * 0.5236)), 0.09, 0.3, "gold", "SET", 12) for i in range(12)]
     for i, ry in enumerate(rays): ry.rotation_euler = (0, math.radians(90 - i * 30), 0)
     sc = group("SUN_CTL", [sun] + rays, (0, 4.6, 0), "SET"); key(sc, "location", TY, (5.5, 4.6, 5.2)); key(sc, "location", TY + 60, (2.5, 4.6, 3.4)); key(sc, "rotation_euler", TY, (0, 0, 0)); key(sc, "rotation_euler", F, (0, math.radians(120), 0))
@@ -133,7 +133,7 @@ def s07():
     for f in range(1, F + 1, 10): L.energy = 900 + 500 * math.sin(f / 10 * 1.9); L.keyframe_insert("energy", frame=f)
     lights(key_e=60, fill_e=25, rim_e=120, world="#2a0a0c", world_e=0.12, key_col="#ff9a70"); camera((0.3, -7.2, 2.3), (0, -6.2, 1.9), (0, 0.2, 1.1)); return 100
 
-def glow_arch(name, x, y, z, w, h, frames, e0=3.0, e1=9.0):
+def glow_arch(name, x, y, z, w, h, frames, e0=1.2, e1=3.2):
     m = glow(name + "_light", "#ffe6a8", e0); em = m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
     em.default_value = e0; em.keyframe_insert("default_value", frame=1); em.default_value = e1; em.keyframe_insert("default_value", frame=int(frames * 0.75))
     arch(name + "_frame", x, y + 0.06, z, w + 0.36, h + 0.18, "cream", 0.14); return arch(name + "_light", x, y, z, w, h, m, 0.02)
@@ -144,7 +144,7 @@ def s08():
     backdrop("teal"); disc("cream", 2.6)
     glow_arch("Doorway", 0, 1.9, 0, 1.5, 2.9, F)
     Ld = area("Doorway_spill", (0, 1.4, 1.6), (0, -2, 0.6), 2.0, 60, "#ffdf9a")
-    for f, e in ((1, 60), (int(F * 0.75), 520)): Ld.data.energy = e; Ld.data.keyframe_insert("energy", frame=f)
+    for f, e in ((1, 40), (int(F * 0.75), 260)): Ld.data.energy = e; Ld.data.keyframe_insert("energy", frame=f)
     a = person("believer_a", -0.85, -0.2, 1.0, "mustard", "skin", "hair2", "navy", pose="up_both", facing=180, long_top=True); b = person("believer_b", 0.8, -0.05, 0.92, "purple", "skin2", "hair3", "navy", pose="up_both", facing=180, long_top=True)
     sway(a["root"], F, 2, 90, 0, 0); sway(b["root"], F, 2, 90, 20, 0)
     for i in range(16):
@@ -187,7 +187,7 @@ def s10():
     N = 7; steps = [(-2.6 + i * 0.62, 0.3, 0.26 * (i + 1)) for i in range(N)]
     for i, (x, y, z) in enumerate(steps): st = box(f"Step{i}", (x, y, z / 2), (0.62, 1.5, z), "cream" if i % 2 else "sand", "SET", 0.04); fuzz(st, 0.008, 3000)
     top = steps[-1]; box("Landing", (top[0] + 0.8, 0.3, top[2] / 2), (1.0, 1.5, top[2]), "cream", "SET", 0.04)
-    glow_arch("Gate", top[0] + 0.9, 0.9, top[2], 0.9, 1.7, F, 4.0, 10.0); area("Gate_spill", (top[0] + 0.6, 0.2, top[2] + 1.0), (-1.5, 0, 0.8), 1.5, 260, "#ffdf9a")
+    glow_arch("Gate", top[0] + 0.9, 0.9, top[2], 0.9, 1.7, F, 1.5, 3.5); area("Gate_spill", (top[0] + 0.6, 0.2, top[2] + 1.0), (-1.5, 0, 0.8), 1.5, 260, "#ffdf9a")
     for i in range(40): sphere(f"star{i:02d}", (-5 + r.random() * 10, 4.9, 1.5 + r.random() * 4), 0.02 + r.random() * 0.02, glow("star", "#fff3c0", 5.0), "SET", 0, 8)
     looks = [("mustard", "skin", "hair2"), ("red", "skin2", "hair3"), ("teal", "skin3", "hair3"), ("pink", "skin", "hair")]
     for n, (tp, sk, hr) in enumerate(looks):
@@ -234,10 +234,10 @@ def s12():
     cut = arch("Gate_cutter", 0, 1.3, -0.02, W, Hh, "cream", 1.2, "SET"); cut.hide_render = True; cut.display_type = "WIRE"
     bo = wall.modifiers.new("Gate_opening", "BOOLEAN"); bo.operation = "DIFFERENCE"; bo.object = cut
     for i in range(10): box(f"Battlement{i}", (-4.05 + i * 0.9, 1.6, 4.0), (0.5, 0.4, 0.4), "cream", "SET", 0.04)
-    m = glow("garden_light", "#fff0c4", 5.0); pl = poly("Garden_light", [(-1.2, 2.1, 0), (1.2, 2.1, 0), (1.2, 2.1, 3.2), (-1.2, 2.1, 3.2)], [(0, 1, 2, 3)], m, "SET", 0)
+    m = glow("garden_light", "#fff0c4", 2.2); pl = poly("Garden_light", [(-1.2, 2.1, 0), (1.2, 2.1, 0), (1.2, 2.1, 3.2), (-1.2, 2.1, 3.2)], [(0, 1, 2, 3)], m, "SET", 0)
     tree("tree_inside", 0.35, 2.0, 1.1, "leafd", True, False); area("Gate_spill", (0, 1.7, 1.4), (0, -2, 0.5), 1.6, 40, "#ffe6a8")
     sp = bpy.data.objects["Gate_spill"]
-    for f, e in ((1, 40), (40, 40), (150, 520)): sp.data.energy = e; sp.data.keyframe_insert("energy", frame=f)
+    for f, e in ((1, 30), (40, 30), (150, 240)): sp.data.energy = e; sp.data.keyframe_insert("energy", frame=f)
     pts = arch_pts(W, Hh)
     for side in (-1, 1):  # the two leaves, each on a hinge control at the edge of the opening
         half = [(px, pz) for px, pz in pts if px * side >= -1e-6] + [(0, Hh), (0, 0)]
