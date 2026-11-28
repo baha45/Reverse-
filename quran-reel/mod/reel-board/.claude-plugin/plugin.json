@@ -1,0 +1,1 @@
+{ "name": "reel-board", "version": "0.1.0", "description": "A pane beside the chat showing the Quran reel project: scenes, stages and who owes what next.", "types": "./types/index.d.ts" }

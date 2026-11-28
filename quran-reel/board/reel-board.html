@@ -1,0 +1,136 @@
+<title>Quran Reel Board</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: one column. Summary strip, two task lists side by side, then the thirteen scenes as rows in recitation order. */
+:root {
+  color-scheme: dark;
+  --bg: #0d1413; --panel: #12211f; --line: #23403a; --fg: #f3ead8; --muted: #9fb3a8;
+  --gold: #f4c158; --orange: #d57d3e; --teal: #6d9f87; --crimson: #d0655a;
+  --display: "Space Grotesk", system-ui, sans-serif; --text: "Inter", system-ui, sans-serif; --arabic: "Amiri", "Noto Naskh Arabic", serif;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--text); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 28px; }
+h1 { font-family: var(--display); font-size: 28px; font-weight: 600; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-size: 13px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.sub { color: var(--muted); margin: 4px 0 0; }
+.summary { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 14px; font-variant-numeric: tabular-nums; }
+.summary b { font-family: var(--display); font-size: 22px; color: var(--gold); margin-right: 6px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 680px) { .cols { grid-template-columns: 1fr; } }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0; }
+.box.you { border-color: var(--orange); }
+.task { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; }
+.task input { margin-top: 4px; accent-color: var(--gold); width: 16px; height: 16px; flex: none; }
+.task.done span { color: var(--muted); text-decoration: line-through; }
+.add { display: flex; gap: 8px; margin-top: 10px; }
+.add input { flex: 1; min-width: 0; }
+input[type=text], textarea { background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font: inherit; }
+textarea { width: 100%; min-height: 62px; resize: vertical; }
+button { background: transparent; color: var(--gold); border: 1px solid var(--gold); border-radius: 6px; padding: 7px 12px; font: inherit; font-weight: 500; cursor: pointer; }
+button:hover { background: rgba(244,193,88,.12); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.scene { border-top: 1px solid var(--line); padding: 18px 0; display: grid; grid-template-columns: 56px 1fr; gap: 6px 16px; }
+.scene:first-of-type { border-top: 0; }
+.num { font-family: var(--display); font-size: 22px; color: var(--teal); font-variant-numeric: tabular-nums; }
+.num small { display: block; font-family: var(--text); font-size: 11px; color: var(--muted); }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.ar { font-family: var(--arabic); font-size: 26px; line-height: 1.9; direction: rtl; text-align: right; }
+.head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.head strong { font-family: var(--display); font-weight: 600; }
+.pill { font-size: 12px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.pill.pilot { border-color: var(--gold); color: var(--gold); }
+.tab { font-family: var(--arabic); font-size: 18px; direction: rtl; text-align: right; color: var(--muted); }
+.stages { display: flex; flex-wrap: wrap; gap: 6px; }
+.st { font-size: 12px; padding: 3px 9px; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: var(--muted); font-weight: 400; }
+.st.done { background: rgba(109,159,135,.18); border-color: var(--teal); color: var(--fg); }
+.st.waiting { background: rgba(213,125,62,.16); border-color: var(--orange); color: var(--fg); }
+.label { font-size: 12px; color: var(--muted); }
+.saved { font-size: 12px; color: var(--teal); min-height: 18px; }
+.empty { color: var(--muted); }
+@media (max-width: 520px) { .scene { grid-template-columns: 1fr; } .ar { font-size: 22px; } }
+</style>
+<div class="wrap">
+  <header>
+    <h1 id="reel">Quran Reel Board</h1>
+    <p class="sub" id="look">Loading the board…</p>
+    <div class="summary" id="summary"></div>
+  </header>
+  <section class="cols">
+    <div class="box you"><h2>Waiting on Baha</h2><div id="t-baha"></div><div class="add"><input type="text" id="add-baha" placeholder="Add something you owe" aria-label="Add a task for Baha"><button id="btn-baha">Add</button></div></div>
+    <div class="box"><h2>Claude is doing</h2><div id="t-claude"></div><div class="add"><input type="text" id="add-claude" placeholder="Ask Claude for something" aria-label="Add a task for Claude"><button id="btn-claude">Add</button></div></div>
+  </section>
+  <section>
+    <h2>Scenes, in recitation order</h2>
+    <p class="sub" style="margin:0 0 6px">Tap a stage to cycle it: to do, waiting, done. Notes save when you leave the box; Claude reads them.</p>
+    <div id="scenes"><p class="empty">The thirteen scenes will appear here once the board loads.</p></div>
+  </section>
+</div>
+<script>
+const STAGES = [["stage2d", "2D version"], ["stageBlender", "Blender file"], ["stageBaha", "Your edit"], ["stageRender", "Render"], ["stageAE", "After Effects"]];
+const NEXT = { todo: "waiting", waiting: "done", done: "todo" };
+const WORD = { todo: "to do", waiting: "waiting", done: "done" };
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const fmt = s => { const m = Math.floor(s / 60), x = Math.round(s % 60); return m + ":" + String(x).padStart(2, "0"); };
+let db = null, tasks = [], scenes = [], focusId = null;
+
+function renderTasks() {
+  for (const who of ["baha", "claude"]) {
+    const box = $("t-" + who); box.textContent = "";
+    const list = tasks.filter(t => (t.owner === "baha") === (who === "baha"));
+    if (!list.length) box.appendChild(el("p", "empty", "Nothing here right now."));
+    for (const t of list) {
+      const row = el("label", "task" + (t.done ? " done" : "")), cb = el("input");
+      cb.type = "checkbox"; cb.checked = !!t.done; cb.id = "task-" + t.id;
+      cb.addEventListener("change", () => db && db.doc("tasks/" + t.id).update({ done: cb.checked }).catch(() => { cb.checked = !cb.checked; }));
+      row.append(cb, el("span", "", String(t.text || ""))); box.appendChild(row);
+    }
+  }
+}
+function renderSummary() {
+  const s = $("summary"); s.textContent = "";
+  const count = k => scenes.filter(x => x[k] === "done").length;
+  [[scenes.length, "scenes"], [count("stageBlender"), "built in Blender"], [count("stageRender"), "rendered"], [tasks.filter(t => !t.done && t.owner === "baha").length, "waiting on you"]].forEach(([n, l]) => { const d = el("div"); d.append(el("b", "", String(n)), document.createTextNode(l)); s.appendChild(d); });
+}
+function renderScenes() {
+  const active = document.activeElement; if (active && active.tagName === "TEXTAREA") return; // do not redraw under the writer
+  const root = $("scenes"); root.textContent = "";
+  if (!scenes.length) { root.appendChild(el("p", "empty", "No scenes yet. Claude adds them to the board.")); return; }
+  for (const sc of scenes) {
+    const row = el("article", "scene"), num = el("div", "num", String(sc.order).padStart(2, "0"));
+    num.appendChild(el("small", "", fmt(Number(sc.t0) || 0) + "–" + fmt(Number(sc.t1) || 0)));
+    const body = el("div", "body"), head = el("div", "head");
+    head.append(el("strong", "", String(sc.title || "")), el("span", "pill", String(sc.ayah || "")));
+    if (sc.pilot) head.appendChild(el("span", "pill pilot", "pilot scene"));
+    const stages = el("div", "stages");
+    for (const [key, name] of STAGES) {
+      const v = NEXT[sc[key]] ? sc[key] : "todo", b = el("button", "st " + v, name + ": " + WORD[v]);
+      b.addEventListener("click", () => db && db.doc("scenes/" + sc.id).update({ [key]: NEXT[v] }).catch(() => {}));
+      stages.appendChild(b);
+    }
+    const ta = el("textarea"); ta.id = "notes-" + sc.id; ta.value = String(sc.notes || ""); ta.placeholder = "Your notes and reference links for this scene";
+    ta.setAttribute("aria-label", "Notes for scene " + sc.order);
+    const saved = el("div", "saved");
+    ta.addEventListener("blur", () => { if (!db || ta.value === String(sc.notes || "")) return; db.doc("scenes/" + sc.id).update({ notes: ta.value.slice(0, 4000) }).then(() => { saved.textContent = "Saved"; }).catch(() => { saved.textContent = "Could not save. You may only have view access."; }); });
+    body.append(el("div", "ar", String(sc.phrase || "")), head, el("div", "", String(sc.visual || "")), el("div", "label", "Al-Tabari"), el("div", "tab", String(sc.tabari || "")), el("div", "label", String(sc.status || "")), stages, ta, saved);
+    row.append(num, body); root.appendChild(row);
+  }
+}
+function addTask(who) {
+  const input = $("add-" + who), text = input.value.trim(); if (!text || !db) return;
+  const id = "u" + Date.now().toString(36);
+  db.doc("tasks/" + id).set({ id, owner: who, text: text.slice(0, 300), done: false, order: Date.now() }).then(() => { input.value = ""; }).catch(() => {});
+}
+$("btn-baha").addEventListener("click", () => addTask("baha")); $("btn-claude").addEventListener("click", () => addTask("claude"));
+for (const who of ["baha", "claude"]) $("add-" + who).addEventListener("keydown", e => { if (e.key === "Enter") addTask(who); });
+
+(async () => {
+  const timer = setTimeout(() => { if (!scenes.length) $("look").textContent = "The board is taking a while to load. Open it while signed in to Claude."; }, 10000);
+  db = window.claude && window.claude.use ? await window.claude.use("db") : null;
+  if (!db) { clearTimeout(timer); $("look").textContent = "Sign in to Claude to see and edit this board."; return; }
+  db.doc("meta/reel").onSnapshot(s => { const d = s.exists ? s.data() : null; if (!d) return; $("reel").textContent = String(d.reel || "Quran Reel Board"); $("look").textContent = String(d.look || "") + " look · updated " + String(d.updated || ""); }, () => {});
+  db.collection("tasks").orderBy("order").onSnapshot(s => { tasks = s.docs.map(d => ({ id: d.id, ...d.data() })); renderTasks(); renderSummary(); }, () => {});
+  db.collection("scenes").orderBy("order").onSnapshot(s => { clearTimeout(timer); scenes = s.docs.map(d => ({ id: d.id, ...d.data() })); renderScenes(); renderSummary(); }, () => { clearTimeout(timer); $("look").textContent = "The board could not be loaded."; });
+})();
+</script>

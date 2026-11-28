@@ -51,3 +51,9 @@ python3 build/gen_jsx.py ae_package/lyrics.json ae_package/Build_Quran_Reel.jsx
 (cd projection && npx hyperframes render --output ../ae_package/footage/tafsir_projection.mp4 --fps 30 --quality high)
 bash build/preview.sh
 ```
+
+## Keeping the project organised
+
+- **Board page:** https://claude.ai/artifact/UeCqQGmEeKt3wR7e9rRVFL — every scene with its phrase, al-Tabari basis, stages, Baha's notes, and the two task lists. Source: `board/reel-board.html`; data lives in the page's database (seeded from `board.json`).
+- **Side panel (mod):** `mod/reel-board/` — a pane beside the Claude chat that reads `board.json` and shows what is waiting on Baha, what Claude is doing, and the stage of each scene. Open it with `/reel-board`.
+- **`board.json`** is the copy Claude keeps current in the repo; the board page's database is where Baha edits notes and ticks tasks.
