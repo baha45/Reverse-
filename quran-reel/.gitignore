@@ -15,3 +15,6 @@ style_tests/*.log
 build/filter_clip.txt
 build/clip_ids.txt
 build/seed/
+blender/render/
+blender/*.blend1
+blender/__pycache__/
