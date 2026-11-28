@@ -1,13 +1,27 @@
 {
  "reel": "Al-Hadid 57:20–21",
  "updated": "2026-11-28",
- "look": "Neon Baha",
+ "look": "Felt and clay",
  "tasks": [
+  {
+   "id": "t08",
+   "order": 0.5,
+   "owner": "baha",
+   "text": "Choose the face treatment from the pilot: simple face (left child) or no face (right child)",
+   "done": false
+  },
+  {
+   "id": "t09",
+   "order": 0.6,
+   "owner": "baha",
+   "text": "Open scene01_play.blend in Blender 5.2, render a frame on your PC, and say what you would change",
+   "done": false
+  },
   {
    "id": "t01",
    "order": 1,
    "owner": "baha",
-   "text": "Send reference images or clips, with one line each on what you like (light, architecture, colour, camera, detail)",
+   "text": "Send more references if you have them (architecture, lighting, props); the felt-and-clay board is received",
    "done": false
   },
   {
@@ -35,7 +49,7 @@
    "id": "t05",
    "order": 5,
    "owner": "claude",
-   "text": "Build the pilot scene (the doorway of light, scene 8) as an editable .blend once references arrive",
+   "text": "Build the remaining 12 scenes in the felt-and-clay look once the pilot is approved",
    "done": false
   },
   {
@@ -65,12 +79,12 @@
    "tabari": "لعب ولهو تتفكَّهون به",
    "visual": "Kites over a vast courtyard, tiny figures in a pool of light",
    "stage2d": "done",
-   "stageBlender": "todo",
+   "stageBlender": "waiting",
    "stageBaha": "todo",
    "stageRender": "todo",
    "stageAE": "todo",
-   "pilot": false,
-   "status": "2D version done; Blender not started",
+   "pilot": true,
+   "status": "Pilot built as a .blend (blender/scene01_play.blend): waiting for your review",
    "notes": ""
   },
   {
@@ -89,7 +103,7 @@
    "stageRender": "todo",
    "stageAE": "todo",
    "pilot": false,
-   "status": "2D version done; Blender not started",
+   "status": "2D version done (old look); Blender not started",
    "notes": ""
   },
   {
@@ -108,7 +122,7 @@
    "stageRender": "todo",
    "stageAE": "todo",
    "pilot": false,
-   "status": "2D version done; Blender not started",
+   "status": "2D version done (old look); Blender not started",
    "notes": ""
   },
   {
@@ -127,7 +141,7 @@
    "stageRender": "todo",
    "stageAE": "todo",
    "pilot": false,
-   "status": "2D version done; Blender not started",
+   "status": "2D version done (old look); Blender not started",
    "notes": ""
   },
   {
@@ -146,7 +160,7 @@
    "stageRender": "todo",
    "stageAE": "todo",
    "pilot": false,
-   "status": "2D version done; Blender not started",
+   "status": "2D version done (old look); Blender not started",
    "notes": ""
   },
   {
@@ -165,7 +179,7 @@
    "stageRender": "todo",
    "stageAE": "todo",
    "pilot": false,
-   "status": "2D version done; Blender not started",
+   "status": "2D version done (old look); Blender not started",
    "notes": ""
   },
   {
@@ -184,7 +198,7 @@
    "stageRender": "todo",
    "stageAE": "todo",
    "pilot": false,
-   "status": "2D version done; Blender not started",
+   "status": "2D version done (old look); Blender not started",
    "notes": ""
   },
   {
@@ -198,12 +212,12 @@
    "tabari": "لأهل الإيمان بالله ورسوله",
    "visual": "Symbolic: warm light pouring through an immense doorway",
    "stage2d": "done",
-   "stageBlender": "waiting",
+   "stageBlender": "todo",
    "stageBaha": "todo",
    "stageRender": "todo",
    "stageAE": "todo",
-   "pilot": true,
-   "status": "Pilot: waiting for Baha's references",
+   "pilot": false,
+   "status": "2D version done; Blender not started",
    "notes": ""
   },
   {
@@ -222,7 +236,7 @@
    "stageRender": "todo",
    "stageAE": "todo",
    "pilot": false,
-   "status": "2D version done; Blender not started",
+   "status": "2D version done (old look); Blender not started",
    "notes": ""
   },
   {
@@ -241,7 +255,7 @@
    "stageRender": "todo",
    "stageAE": "todo",
    "pilot": false,
-   "status": "2D version done; Blender not started",
+   "status": "2D version done (old look); Blender not started",
    "notes": ""
   },
   {
@@ -260,7 +274,7 @@
    "stageRender": "todo",
    "stageAE": "todo",
    "pilot": false,
-   "status": "2D version done; Blender not started",
+   "status": "2D version done (old look); Blender not started",
    "notes": ""
   },
   {
@@ -279,7 +293,7 @@
    "stageRender": "todo",
    "stageAE": "todo",
    "pilot": false,
-   "status": "2D version done; Blender not started",
+   "status": "2D version done (old look); Blender not started",
    "notes": ""
   },
   {
@@ -298,7 +312,7 @@
    "stageRender": "todo",
    "stageAE": "todo",
    "pilot": false,
-   "status": "2D version done; Blender not started",
+   "status": "2D version done (old look); Blender not started",
    "notes": ""
   }
  ]
