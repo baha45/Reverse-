@@ -8,13 +8,13 @@
    "order": 0.5,
    "owner": "baha",
    "text": "Choose the face treatment from the pilot: simple face (left child) or no face (right child)",
-   "done": false
+   "done": true
   },
   {
    "id": "t09",
    "order": 0.6,
    "owner": "baha",
-   "text": "Open scene01_play.blend in Blender 5.2, render a frame on your PC, and say what you would change",
+   "text": "Open the scene files in Blender 5.2, render on your PC, and add your own details (save edited files under a new name)",
    "done": false
   },
   {
@@ -49,8 +49,8 @@
    "id": "t05",
    "order": 5,
    "owner": "claude",
-   "text": "Build the remaining 12 scenes in the felt-and-clay look once the pilot is approved",
-   "done": false
+   "text": "Build all scenes in the felt-and-clay look as Blender files",
+   "done": true
   },
   {
    "id": "t06",
@@ -64,6 +64,13 @@
    "order": 7,
    "owner": "claude",
    "text": "Plan the online reel maker (Claude API) after the pilot works",
+   "done": false
+  },
+  {
+   "id": "t10",
+   "order": 8,
+   "owner": "claude",
+   "text": "Add richer detail where Baha asks for it (knit patterns, clothing, more props)",
    "done": false
   }
  ],
@@ -83,8 +90,8 @@
    "stageBaha": "todo",
    "stageRender": "todo",
    "stageAE": "todo",
-   "pilot": true,
-   "status": "Pilot built as a .blend (blender/scene01_play.blend): waiting for your review",
+   "pilot": false,
+   "status": "Blender file built (felt and clay): waiting for your review and edit",
    "notes": ""
   },
   {
@@ -98,12 +105,12 @@
    "tabari": "زينة تتزيَّنون بها، وتفاخر بينكم، يفخر بعضكم على بعض بما أولى فيها من رياشها",
    "visual": "A jewel on a pedestal; towers outgrowing each other in the great window",
    "stage2d": "done",
-   "stageBlender": "todo",
+   "stageBlender": "waiting",
    "stageBaha": "todo",
    "stageRender": "todo",
    "stageAE": "todo",
    "pilot": false,
-   "status": "2D version done (old look); Blender not started",
+   "status": "Blender file built (felt and clay): waiting for your review and edit",
    "notes": ""
   },
   {
@@ -117,12 +124,12 @@
    "tabari": "ويباهي بعضكم بعضا بكثرة الأموال والأولاد",
    "visual": "Gold blocks stacking in a treasury; a gallery filling with small figures",
    "stage2d": "done",
-   "stageBlender": "todo",
+   "stageBlender": "waiting",
    "stageBaha": "todo",
    "stageRender": "todo",
    "stageAE": "todo",
    "pilot": false,
-   "status": "2D version done (old look); Blender not started",
+   "status": "Blender file built (felt and clay): waiting for your review and edit",
    "notes": ""
   },
   {
@@ -136,12 +143,12 @@
    "tabari": "(صورة الآية نفسها)",
    "visual": "Terraced valley turning green under rain",
    "stage2d": "done",
-   "stageBlender": "todo",
+   "stageBlender": "waiting",
    "stageBaha": "todo",
    "stageRender": "todo",
    "stageAE": "todo",
    "pilot": false,
-   "status": "2D version done (old look); Blender not started",
+   "status": "Blender file built (felt and clay): waiting for your review and edit",
    "notes": ""
   },
   {
@@ -155,12 +162,12 @@
    "tabari": "ثم ييبس ذلك النبات ... بعد أن كان أخضرَ نضرا",
    "visual": "The same valley yellowing under one harsh light shaft",
    "stage2d": "done",
-   "stageBlender": "todo",
+   "stageBlender": "waiting",
    "stageBaha": "todo",
    "stageRender": "todo",
    "stageAE": "todo",
    "pilot": false,
-   "status": "2D version done (old look); Blender not started",
+   "status": "Blender file built (felt and clay): waiting for your review and edit",
    "notes": ""
   },
   {
@@ -174,12 +181,12 @@
    "tabari": "يكون نبتا يابسا متهشما",
    "visual": "Stalks snap into stubble as the light withdraws",
    "stage2d": "done",
-   "stageBlender": "todo",
+   "stageBlender": "waiting",
    "stageBaha": "todo",
    "stageRender": "todo",
    "stageAE": "todo",
    "pilot": false,
-   "status": "2D version done (old look); Blender not started",
+   "status": "Blender file built (felt and clay): waiting for your review and edit",
    "notes": ""
   },
   {
@@ -193,12 +200,12 @@
    "tabari": "وفي الآخرة عذاب شديد للكفار",
    "visual": "Symbolic: a chasm lit crimson from below, rising embers",
    "stage2d": "done",
-   "stageBlender": "todo",
+   "stageBlender": "waiting",
    "stageBaha": "todo",
    "stageRender": "todo",
    "stageAE": "todo",
    "pilot": false,
-   "status": "2D version done (old look); Blender not started",
+   "status": "Blender file built (felt and clay): waiting for your review and edit",
    "notes": ""
   },
   {
@@ -212,12 +219,12 @@
    "tabari": "لأهل الإيمان بالله ورسوله",
    "visual": "Symbolic: warm light pouring through an immense doorway",
    "stage2d": "done",
-   "stageBlender": "todo",
+   "stageBlender": "waiting",
    "stageBaha": "todo",
    "stageRender": "todo",
    "stageAE": "todo",
    "pilot": false,
-   "status": "2D version done; Blender not started",
+   "status": "Blender file built (felt and clay): waiting for your review and edit",
    "notes": ""
   },
   {
@@ -231,12 +238,12 @@
    "tabari": "وما زينة الحياة الدنيا المعجلة لكم أيها الناس، إلا متاع الغرور",
    "visual": "A golden city on the horizon that shimmers and dissolves into dust",
    "stage2d": "done",
-   "stageBlender": "todo",
+   "stageBlender": "waiting",
    "stageBaha": "todo",
    "stageRender": "todo",
    "stageAE": "todo",
    "pilot": false,
-   "status": "2D version done (old look); Blender not started",
+   "status": "Blender file built (felt and clay): waiting for your review and edit",
    "notes": ""
   },
   {
@@ -250,12 +257,12 @@
    "tabari": "سابقوا أيها الناس إلى عمل يوجب لكم مغفرة من ربكم",
    "visual": "Tiny figures hastening up a colossal stair toward a gate of light",
    "stage2d": "done",
-   "stageBlender": "todo",
+   "stageBlender": "waiting",
    "stageBaha": "todo",
    "stageRender": "todo",
    "stageAE": "todo",
    "pilot": false,
-   "status": "2D version done (old look); Blender not started",
+   "status": "Blender file built (felt and clay): waiting for your review and edit",
    "notes": ""
   },
   {
@@ -269,12 +276,12 @@
    "tabari": "(صورة الآية نفسها)",
    "visual": "Symbolic: light along the whole horizon behind an endless colonnade",
    "stage2d": "done",
-   "stageBlender": "todo",
+   "stageBlender": "waiting",
    "stageBaha": "todo",
    "stageRender": "todo",
    "stageAE": "todo",
    "pilot": false,
-   "status": "2D version done (old look); Blender not started",
+   "status": "Blender file built (felt and clay): waiting for your review and edit",
    "notes": ""
   },
   {
@@ -288,12 +295,12 @@
    "tabari": "الذين وحدَّوا الله، وصدّقوا رسله",
    "visual": "Great doors opening, light spilling down the steps",
    "stage2d": "done",
-   "stageBlender": "todo",
+   "stageBlender": "waiting",
    "stageBaha": "todo",
    "stageRender": "todo",
    "stageAE": "todo",
    "pilot": false,
-   "status": "2D version done (old look); Blender not started",
+   "status": "Blender file built (felt and clay): waiting for your review and edit",
    "notes": ""
   },
   {
@@ -307,12 +314,12 @@
    "tabari": "فضل الله تفضل به على المؤمنين ... بما بسط لهم من الرزق في الدنيا، ووهب لهم من النِّعم",
    "visual": "Light shafts and gold motes over a valley with lit homes and a river",
    "stage2d": "done",
-   "stageBlender": "todo",
+   "stageBlender": "waiting",
    "stageBaha": "todo",
    "stageRender": "todo",
    "stageAE": "todo",
    "pilot": false,
-   "status": "2D version done (old look); Blender not started",
+   "status": "Blender file built (felt and clay): waiting for your review and edit",
    "notes": ""
   }
  ]
