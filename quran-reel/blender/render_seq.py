@@ -4,7 +4,7 @@ import bpy, sys, os, time
 blend, step, pct, smp = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
 fz = int(sys.argv[5]) if len(sys.argv) > 5 else 1; mx = int(sys.argv[6]) if len(sys.argv) > 6 else 0
 bpy.ops.wm.open_mainfile(filepath=os.path.abspath(blend)); s = bpy.context.scene; name = os.path.splitext(os.path.basename(blend))[0]
-r = s.render; r.resolution_percentage = pct; s.cycles.samples = smp; s.cycles.device = "CPU"; r.use_persistent_data = True
+r = s.render; r.resolution_percentage = pct; s.cycles.samples = smp; s.cycles.device = "CPU"; r.use_persistent_data = False  # reusing data between frames stalls on fuzz when objects change scale (scene 3: 40+ min per frame)
 try: s.cycles.use_adaptive_sampling = True; s.cycles.adaptive_threshold = 0.05; s.cycles.max_bounces = 4
 except Exception: pass
 if not fz:
