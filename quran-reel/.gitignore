@@ -18,3 +18,4 @@ build/seed/
 blender/render/
 blender/*.blend1
 blender/__pycache__/
+build/frames.txt
