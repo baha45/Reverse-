@@ -24,10 +24,6 @@
 .gallery.one .main{aspect-ratio:21/9}
 .nav-ph{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer;font-size:20px;color:var(--navy)}
 .nav-ph.prev{left:12px}.nav-ph.next{right:12px}
-.play{white-space:nowrap;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.95);color:var(--navy);font-weight:700;font-size:15px;padding:10px 20px 10px 10px;border-radius:999px;text-decoration:none;box-shadow:0 12px 30px -8px rgba(0,0,0,.45);transition:transform .2s}
-.play:hover{transform:translate(-50%,-50%) scale(1.04)}
-.play span{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center}
-.play svg{width:16px;height:16px;margin-left:2px}
 .ph-count{position:absolute;right:12px;bottom:12px;background:rgba(15,34,89,.75);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px}
 
 .head{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;margin:28px 0 8px}
@@ -113,7 +109,6 @@
     return;
   }
 
-  const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>';
   const p = S.priceMain(l), total = S.totalPrice(l), wa = S.waLink(agent, l);
   document.title = `${l.title} · ${l.city} · ${agent.name}`;
   const md = document.createElement('meta'); md.name = 'description'; md.content = (l.description || [])[0] || l.title; document.head.appendChild(md);
@@ -125,7 +120,6 @@
     <div class="gallery ${photos.length < 2 ? 'one' : ''}">
       <div class="main">
         <img id="ph" src="${esc(photos[0])}" alt="${esc(l.title)}">
-        <a class="play" href="visite.html?b=${encodeURIComponent(l.slug)}"><span>${PLAY}</span>Visite immersive</a>
         ${photos.length > 1 ? `<button class="nav-ph prev" aria-label="Photo précédente">‹</button><button class="nav-ph next" aria-label="Photo suivante">›</button><span class="ph-count" id="phn">1 / ${photos.length}</span>` : ''}
         <div class="badges"><span class="badge dark">${S.txLabel(l)}</span>${l.status !== 'disponible' ? `<span class="badge ${S.isClosed(l) ? 'sold' : ''}">${S.STATUS[l.status] || esc(l.status)}</span>` : ''}</div>
       </div>
@@ -192,7 +186,6 @@
     <div class="cta-row">
       ${S.isClosed(l) ? '' : `<a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener">${S.ICON.wa} Demander une visite</a>`}
       <a class="btn btn-ghost" href="tel:+${agent.phone}">${S.ICON.phone} ${esc(agent.phoneDisplay)}</a>
-      ${photos.length ? `<a class="btn btn-navy" href="visite.html?b=${encodeURIComponent(l.slug)}">${PLAY} Visite immersive</a>` : ''}
       <button class="btn btn-ghost" id="share" type="button">${S.ICON.share} Partager</button><span class="share-ok" id="share-ok" role="status"></span>
     </div>
     ${specs ? `<div class="specs">${specs}</div>` : ''}

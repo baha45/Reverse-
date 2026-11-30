@@ -78,60 +78,7 @@
           "href": "vue-reelle.html"
         }
       ],
-      "date": "2026-11-28",
-      "tour": [
-        {
-          "photo": "biens/terrain-gammarth/vue.jpg",
-          "title": "Le terrain",
-          "text": "904 m² en bordure de voie goudronnée, au cœur d’un quartier de villas.",
-          "from": [
-            20,
-            70
-          ],
-          "to": [
-            45,
-            60
-          ],
-          "zoom": [
-            1.02,
-            1.12
-          ]
-        },
-        {
-          "photo": "biens/terrain-gammarth/vue.jpg",
-          "title": "La vue",
-          "text": "Une vue dégagée sur le lac et le Grand Tunis.",
-          "from": [
-            60,
-            30
-          ],
-          "to": [
-            95,
-            25
-          ],
-          "zoom": [
-            1.1,
-            1.25
-          ]
-        },
-        {
-          "photo": "biens/terrain-gammarth/vue.jpg",
-          "title": "Le voisinage",
-          "text": "Villas blanches, pins et cyprès : un cadre résidentiel recherché.",
-          "from": [
-            0,
-            35
-          ],
-          "to": [
-            30,
-            30
-          ],
-          "zoom": [
-            1.12,
-            1.04
-          ]
-        }
-      ]
+      "date": "2026-11-28"
     },
     {
       "slug": "duplex-la-marsa",
@@ -181,10 +128,7 @@
         "exact": false
       },
       "links": [],
-      "date": "2026-11-25",
-      "photoCaptions": [
-        "La cuisine équipée"
-      ]
+      "date": "2026-11-25"
     }
   ]
 }
