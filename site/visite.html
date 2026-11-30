@@ -19,6 +19,7 @@ body{color:#fff;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-
 .scene img.bg{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(28px) brightness(.55);transform:scale(1.1)}
 .scene img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform,object-position}
 .scene .pano{position:absolute;inset:0}
+.scene iframe.sv{position:absolute;inset:0;width:100%;height:100%;border:0}
 .scene .pano canvas{display:block;cursor:grab}
 .shade{position:absolute;inset:0;pointer-events:none;background:
   linear-gradient(180deg,rgba(8,14,36,.7) 0%,rgba(8,14,36,0) 22%,rgba(8,14,36,0) 52%,rgba(8,14,36,.85) 100%)}
@@ -38,6 +39,8 @@ body{color:#fff;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-
 
 /* légende */
 .cap{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:0 max(18px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));max-width:720px}
+.cap.compact h1{font-size:24px}.cap.compact p{display:none}
+.cap.compact{pointer-events:none}.cap.compact .acts{pointer-events:auto}
 .cap .k{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
 .cap h1{font-size:clamp(30px,6vw,52px);line-height:1.04;margin:8px 0 8px;text-shadow:0 2px 20px rgba(0,0,0,.35)}
 .cap p{font-size:16px;opacity:.92;max-width:52ch;line-height:1.5}
@@ -114,7 +117,8 @@ $('hud').hidden = false;
 
 /* Scènes : listing.tour si présent, sinon une scène par photo. */
 const tour = (l.tour && l.tour.length ? l.tour : (l.photos || []).map((p, i) => ({photo: p, title: (l.photoCaptions || [])[i] || ''})));
-const scenes = tour.map((t, i) => ({...t, kind: t.pano ? 'pano' : 'photo', idx: i}));
+const scenes = tour.map((t, i) => ({...t, kind: t.pano ? 'pano' : t.streetview ? 'street' : 'photo', idx: i}));
+if (l.streetview && !tour.some(t => t.streetview)) scenes.push({kind: 'street', streetview: l.streetview, title: 'Dans la rue', text: 'Vue Google Street View du quartier. Glissez pour regarder autour.'});
 scenes.push({kind: 'end'});
 
 /* Mouvement de caméra par défaut : alterne zoom avant / balayage. */
@@ -134,6 +138,8 @@ const els = scenes.map((sc, i) => {
     st.textContent = `@keyframes ${name}{from{object-position:${m.from[0]}% ${m.from[1]}%;transform:scale(${m.zoom[0]})}to{object-position:${m.to[0]}% ${m.to[1]}%;transform:scale(${m.zoom[1]})}}`;
     document.head.appendChild(st);
     d.innerHTML = `<img class="bg" src="${esc(sc.photo)}" alt=""><img class="ph" src="${esc(sc.photo)}" alt="${esc(sc.title || l.title)}" data-anim="${name}"><div class="shade"></div>`;
+  } else if (sc.kind === 'street'){
+    d.innerHTML = `<iframe class="sv" data-src="${esc(sc.streetview)}" title="Google Street View" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>`;
   } else if (sc.kind === 'pano'){
     d.innerHTML = `<div class="pano"></div><div class="shade"></div>`;
   } else {
@@ -202,7 +208,7 @@ function caption(i){
     ${sc.text ? `<p>${esc(sc.text)}</p>` : (i === 0 && l.description && l.description[0] ? `<p>${esc(l.description[0])}</p>` : '')}
     ${sc.kind === 'pano' ? '<span class="hint">Glissez pour regarder autour</span>' : ''}
     <div class="acts"><a class="btn btn-wa btn-sm" href="${S.waLink(agent, l)}" target="_blank" rel="noopener">${S.ICON.wa} Visiter</a>
-    ${sc.kind === 'pano' ? '<button class="btn btn-glass btn-sm" type="button" id="nx">Suivant →</button>' : ''}</div></div>`;
+    ${sc.kind !== 'photo' ? '<button class="btn btn-glass btn-sm" type="button" id="nx">Suivant →</button>' : ''}</div></div>`;
   const nx = $('nx'); if (nx) nx.onclick = () => go(cur + 1);
 }
 async function go(i){
@@ -217,7 +223,9 @@ async function go(i){
   caption(i);
   const end = scenes[i].kind === 'end';
   $('hud').style.opacity = end ? .0 : 1; $('hud').style.pointerEvents = end ? 'none' : '';
-  $('tl').hidden = $('tr').hidden = end || scenes[i].kind === 'pano';
+  $('tl').hidden = $('tr').hidden = end || scenes[i].kind !== 'photo';
+  const fr = els[i].querySelector('iframe.sv'); if (fr && !fr.src) fr.src = fr.dataset.src;
+  $('cap').classList.toggle('compact', scenes[i].kind === 'street');
   if (end){ const rp = $('replay'); if (rp) rp.onclick = () => go(0); }
   if (scenes[i].kind === 'pano'){ const p = await mountPano(i); if (cur === i) p.active = true; }
   try { history.replaceState(null, '', `?b=${encodeURIComponent(l.slug)}#s${i + 1}`); } catch (e) {}

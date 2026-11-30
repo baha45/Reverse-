@@ -60,6 +60,8 @@
 .sim .res{margin-top:18px;padding:16px;border-radius:14px;background:rgba(255,255,255,.1)}
 .sim .res b{font-size:24px;display:block}
 .plot svg{width:100%;max-width:250px;height:auto}
+.sv{margin-top:18px;height:380px;border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+.sv iframe{width:100%;height:100%;border:0}
 #map{height:380px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#dfe6ee}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .note{font-size:13px;color:var(--muted);margin-top:10px}
@@ -209,6 +211,7 @@
           <h2 class="serif">${esc(l.area || l.city)}</h2>
           <div id="map"></div>
           <p class="note">${l.location && l.location.exact ? 'Emplacement du bien.' : 'Secteur approximatif. L’emplacement exact est communiqué lors de la visite.'}</p>
+          ${l.streetview ? `<div class="sv"><iframe src="${esc(l.streetview)}" title="Google Street View" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div><p class="note">Google Street View : glissez pour regarder autour.</p>` : ''}
         </div>
       </div>
       <aside>${S.isClosed(l) ? `<div class="panel"><b>Ce bien a été ${S.STATUS[l.status].toLowerCase()}.</b><p class="note">Vous cherchez un bien similaire ? <a href="${esc(agent.tally)}" target="_blank" rel="noopener">Décrivez votre projet</a>.</p></div>` : pricePanel}</aside>

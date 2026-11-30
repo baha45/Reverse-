@@ -96,6 +96,8 @@ pre{background:#0f1730;color:#cfe0ff;border-radius:14px;padding:14px;font:12px/1
           <label class="check" style="align-self:end"><input id="exact" type="checkbox"> Afficher l’emplacement exact</label>
         </div>
         <span class="warn" id="maps-msg"></span>
+        <label>Google Street View <small>(facultatif) Dans Google Maps, ouvrez Street View devant le bien, puis Partager → Intégrer une carte → Copier le code HTML, et collez-le ici.</small><textarea id="sv" style="min-height:60px" placeholder="&lt;iframe src=&quot;https://www.google.com/maps/embed?pb=…&quot; …&gt;&lt;/iframe&gt;"></textarea></label>
+        <span class="warn" id="sv-msg"></span>
       </fieldset>
 
       <fieldset id="plot-fs">
@@ -155,6 +157,13 @@ pre{background:#0f1730;color:#cfe0ff;border-radius:14px;padding:14px;font:12px/1
     else $('maps-msg').textContent = 'Coordonnées introuvables dans ce lien. Sur Google Maps, faites un appui long sur le lieu puis copiez les chiffres affichés.';
   }
 
+  function svUrl(){
+    const v = $('sv').value.trim(); $('sv-msg').textContent = '';
+    if (!v) return null;
+    const m = v.match(/https:\/\/www\.google\.com\/maps\/embed\?[^"'\s<>]+/);
+    if (!m){ $('sv-msg').textContent = 'Collez le code « Intégrer une carte » de Google Maps (il commence par <iframe src="https://www.google.com/maps/embed…).'; return null; }
+    return m[0].replace(/&amp;/g, '&');
+  }
   function buildTour(slug){
     const ph = $('photos').value.split('\n').map(x => x.trim()).filter(Boolean).map(x => x.includes('/') ? x : `biens/${slug}/${x}`);
     const caps = $('captions').value.split('\n').map(x => x.trim());
@@ -192,6 +201,7 @@ pre{background:#0f1730;color:#cfe0ff;border-radius:14px;padding:14px;font:12px/1
       photos: $('photos').value.split('\n').map(x => x.trim()).filter(Boolean).map(x => x.includes('/') ? x : `biens/${slug}/${x}`),
       photoCaptions: $('captions').value.split('\n').map(x => x.trim()),
       tour: buildTour(slug),
+      streetview: svUrl(),
       plot: num('front') && num('depth') ? {front: num('front'), depth: num('depth')} : null,
       location: lat !== null && lng !== null ? {lat, lng, radius: 400, exact: $('exact').checked} : null,
       links: editing ? editing.links || [] : [],
@@ -217,6 +227,7 @@ pre{background:#0f1730;color:#cfe0ff;border-radius:14px;padding:14px;font:12px/1
     set('features', (l.features || []).join(', '));
     set('photos', (l.photos || []).join('\n'));
     set('captions', (l.photoCaptions || []).join('\n'));
+    set('sv', l.streetview || '');
     set('panos', (l.tour || []).filter(t => t.pano).map(t => `${t.pano.split('/').pop()} | ${t.title || ''}`).join('\n'));
     set('lat', l.location && l.location.lat); set('lng', l.location && l.location.lng); $('exact').checked = !!(l.location && l.location.exact);
     set('front', l.plot && l.plot.front); set('depth', l.plot && l.plot.depth); set('maps', '');
