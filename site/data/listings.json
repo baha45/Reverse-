@@ -25,24 +25,113 @@
         "Magnifique terrain idéalement situé sur les hauteurs de Gammarth, bénéficiant d’un emplacement privilégié et d’une belle vue dégagée sur le Grand Tunis.",
         "D’une superficie de 904 m², ce terrain offre de belles possibilités de construction pour concrétiser votre projet de villa dans un cadre agréable et recherché."
       ],
-      "price": { "amount": 3400, "unit": "m2" },
+      "price": {
+        "amount": 3400,
+        "unit": "m2"
+      },
       "surface": 904,
       "rooms": null,
       "specs": [
-        { "label": "Superficie", "value": "904 m²" },
-        { "label": "Façade", "value": "17,35 m" },
-        { "label": "Profondeur", "value": "42,20 m" },
-        { "label": "Prix au m²", "value": "3 400 DT" }
+        {
+          "label": "Superficie",
+          "value": "904 m²"
+        },
+        {
+          "label": "Façade",
+          "value": "17,35 m"
+        },
+        {
+          "label": "Profondeur",
+          "value": "42,20 m"
+        },
+        {
+          "label": "Prix au m²",
+          "value": "3 400 DT"
+        }
       ],
-      "features": ["Vue dégagée", "Quartier résidentiel", "Idéal villa", "Voie goudronnée"],
-      "photos": ["biens/terrain-gammarth/vue.jpg"],
-      "plot": { "front": 17.35, "depth": 42.2 },
-      "location": { "lat": 36.8985, "lng": 10.3070, "radius": 420, "exact": false },
+      "features": [
+        "Vue dégagée",
+        "Quartier résidentiel",
+        "Idéal villa",
+        "Voie goudronnée"
+      ],
+      "photos": [
+        "biens/terrain-gammarth/vue.jpg"
+      ],
+      "plot": {
+        "front": 17.35,
+        "depth": 42.2
+      },
+      "location": {
+        "lat": 36.8985,
+        "lng": 10.307,
+        "radius": 420,
+        "exact": false
+      },
       "links": [
-        { "label": "Voir le terrain en 3D avec une villa", "href": "visualisation.html" },
-        { "label": "Survoler le quartier (satellite 3D)", "href": "vue-reelle.html" }
+        {
+          "label": "Voir le terrain en 3D avec une villa",
+          "href": "visualisation.html"
+        },
+        {
+          "label": "Survoler le quartier (satellite 3D)",
+          "href": "vue-reelle.html"
+        }
       ],
-      "date": "2026-11-28"
+      "date": "2026-11-28",
+      "tour": [
+        {
+          "photo": "biens/terrain-gammarth/vue.jpg",
+          "title": "Le terrain",
+          "text": "904 m² en bordure de voie goudronnée, au cœur d’un quartier de villas.",
+          "from": [
+            20,
+            70
+          ],
+          "to": [
+            45,
+            60
+          ],
+          "zoom": [
+            1.02,
+            1.12
+          ]
+        },
+        {
+          "photo": "biens/terrain-gammarth/vue.jpg",
+          "title": "La vue",
+          "text": "Une vue dégagée sur le lac et le Grand Tunis.",
+          "from": [
+            60,
+            30
+          ],
+          "to": [
+            95,
+            25
+          ],
+          "zoom": [
+            1.1,
+            1.25
+          ]
+        },
+        {
+          "photo": "biens/terrain-gammarth/vue.jpg",
+          "title": "Le voisinage",
+          "text": "Villas blanches, pins et cyprès : un cadre résidentiel recherché.",
+          "from": [
+            0,
+            35
+          ],
+          "to": [
+            30,
+            30
+          ],
+          "zoom": [
+            1.12,
+            1.04
+          ]
+        }
+      ]
     },
     {
       "slug": "duplex-la-marsa",
@@ -58,20 +147,44 @@
         "Duplex S+3 à louer à La Marsa, avec cuisine équipée aux finitions contemporaines.",
         "Contactez-moi pour le loyer, la surface et les disponibilités de visite."
       ],
-      "price": { "onRequest": true, "unit": "mois" },
+      "price": {
+        "onRequest": true,
+        "unit": "mois"
+      },
       "surface": null,
       "rooms": "S+3",
       "specs": [
-        { "label": "Type", "value": "Duplex" },
-        { "label": "Pièces", "value": "S+3" },
-        { "label": "Ville", "value": "La Marsa" }
+        {
+          "label": "Type",
+          "value": "Duplex"
+        },
+        {
+          "label": "Pièces",
+          "value": "S+3"
+        },
+        {
+          "label": "Ville",
+          "value": "La Marsa"
+        }
       ],
-      "features": ["Cuisine équipée"],
-      "photos": ["biens/duplex-la-marsa/cuisine.jpg"],
+      "features": [
+        "Cuisine équipée"
+      ],
+      "photos": [
+        "biens/duplex-la-marsa/cuisine.jpg"
+      ],
       "plot": null,
-      "location": { "lat": 36.8782, "lng": 10.3247, "radius": 900, "exact": false },
+      "location": {
+        "lat": 36.8782,
+        "lng": 10.3247,
+        "radius": 900,
+        "exact": false
+      },
       "links": [],
-      "date": "2026-11-25"
+      "date": "2026-11-25",
+      "photoCaptions": [
+        "La cuisine équipée"
+      ]
     }
   ]
 }

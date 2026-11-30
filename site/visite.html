@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1430">
+<title>Visite immersive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+html,body{height:100%;background:#0b1430;overflow:hidden;overscroll-behavior:none}
+body{color:#fff;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.stage{position:fixed;inset:0;overflow:hidden;touch-action:none}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;pointer-events:none}
+.scene.on{opacity:1;pointer-events:auto}
+.scene img.bg{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(28px) brightness(.55);transform:scale(1.1)}
+.scene img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform,object-position}
+.scene .pano{position:absolute;inset:0}
+.scene .pano canvas{display:block;cursor:grab}
+.shade{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(180deg,rgba(8,14,36,.7) 0%,rgba(8,14,36,0) 22%,rgba(8,14,36,0) 52%,rgba(8,14,36,.85) 100%)}
+
+/* barre du haut */
+.hud-top{position:fixed;left:0;right:0;top:0;z-index:5;padding:calc(10px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 0 max(14px,env(safe-area-inset-left,0px))}
+.bars{display:flex;gap:4px}
+.bars span{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+.bars i{display:block;height:100%;width:0;background:#fff}
+.who{display:flex;align-items:center;gap:10px;margin-top:12px}
+.who .mono{width:34px;height:34px;font-size:12px;border:2px solid rgba(255,255,255,.7)}
+.who b{font-size:14px;display:block;line-height:1.2}
+.who small{font-size:12px;opacity:.8}
+.who .x{margin-left:auto;display:flex;gap:6px}
+.ic{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer;text-decoration:none}
+.ic svg{width:20px;height:20px}
+
+/* légende */
+.cap{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:0 max(18px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));max-width:720px}
+.cap .k{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.cap h1{font-size:clamp(30px,6vw,52px);line-height:1.04;margin:8px 0 8px;text-shadow:0 2px 20px rgba(0,0,0,.35)}
+.cap p{font-size:16px;opacity:.92;max-width:52ch;line-height:1.5}
+.cap .acts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.cap .btn-glass{background:rgba(255,255,255,.16);backdrop-filter:blur(8px);color:#fff}
+.cap-in{animation:capin .7s ease both}
+@keyframes capin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hint{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;background:rgba(0,0,0,.35);padding:7px 12px;border-radius:999px}
+
+/* zones de tap */
+.tap{position:fixed;top:90px;bottom:180px;z-index:3}
+.tap.l{left:0;width:30%}.tap.r{right:0;width:70%}
+.paused-tag{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:6;background:rgba(0,0,0,.45);padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.paused .paused-tag{opacity:1}
+
+/* écran final */
+.end{position:absolute;inset:0;display:grid;place-items:center;padding:110px max(18px,env(safe-area-inset-right,0px)) 40px max(18px,env(safe-area-inset-left,0px))}
+.end .box{background:rgba(255,255,255,.96);color:var(--ink);border-radius:26px;padding:28px;width:min(440px,100%);box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.end .box h2{color:var(--navy);margin:4px 0 6px;font-size:26px}
+.end .price{font-size:30px;font-weight:700;color:var(--navy);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.end .price small{font-size:14px;color:var(--muted);font-weight:600}
+.end .mini{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:14px;margin:8px 0 18px}
+.end .stack{display:grid;gap:10px}
+.end .stack .btn{width:100%}
+.end .more{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.end .more a{font-size:13px;font-weight:600;color:var(--navy)}
+.replay{margin-top:14px;background:none;border:0;color:var(--muted);font:600 13px Inter,sans-serif;cursor:pointer}
+
+.err{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
+@media (prefers-reduced-motion:reduce){ .scene img.ph{animation:none!important} .scene{transition:none} }
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<div class="hud-top" id="hud" hidden>
+  <div class="bars" id="bars"></div>
+  <div class="who">
+    <div class="mono" id="mono"></div>
+    <div><b id="who-t"></b><small id="who-s"></small></div>
+    <div class="x">
+      <button class="ic" id="pause" type="button" aria-label="Pause"></button>
+      <a class="ic" id="close" href="index.html" aria-label="Fermer la visite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    </div>
+  </div>
+</div>
+<button class="tap l" id="tl" type="button" aria-label="Scène précédente" style="background:none;border:0"></button>
+<button class="tap r" id="tr" type="button" aria-label="Scène suivante" style="background:none;border:0"></button>
+<div class="cap" id="cap"></div>
+<div class="paused-tag">En pause</div>
+
+<script src="assets/site.js"></script>
+<script type="module">
+const S = window.Site, $ = id => document.getElementById(id), esc = S.esc;
+const DUR = 6500;
+const ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg>';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let data;
+try { data = await S.load(); } catch (e) { document.body.innerHTML = `<div class="err">${esc(e.message)}</div>`; throw e; }
+const {agent, listings} = data;
+const slug = new URLSearchParams(location.search).get('b');
+const l = listings.find(x => x.slug === slug);
+if (!l){ document.body.innerHTML = `<div class="err"><div><p style="margin-bottom:16px">Cette visite n’existe pas.</p><a class="btn btn-wa" href="index.html" style="background:#fff;color:#16307a">Voir les biens</a></div></div>`; throw new Error('not found'); }
+
+document.title = `Visite · ${l.title}`;
+const back = `bien.html?b=${encodeURIComponent(l.slug)}`;
+$('close').href = back;
+$('mono').textContent = agent.initials;
+$('who-t').textContent = l.title;
+$('who-s').textContent = `${l.area || l.city} · Réf. ${l.ref}`;
+$('hud').hidden = false;
+
+/* Scènes : listing.tour si présent, sinon une scène par photo. */
+const tour = (l.tour && l.tour.length ? l.tour : (l.photos || []).map((p, i) => ({photo: p, title: (l.photoCaptions || [])[i] || ''})));
+const scenes = tour.map((t, i) => ({...t, kind: t.pano ? 'pano' : 'photo', idx: i}));
+scenes.push({kind: 'end'});
+
+/* Mouvement de caméra par défaut : alterne zoom avant / balayage. */
+function motion(t, i){
+  const from = t.from || (i % 2 ? [20, 50] : [50, 60]);
+  const to = t.to || (i % 2 ? [80, 45] : [50, 40]);
+  const zoom = t.zoom || (i % 2 ? [1.08, 1.12] : [1.02, 1.16]);
+  return {from, to, zoom};
+}
+
+const stage = $('stage');
+const els = scenes.map((sc, i) => {
+  const d = document.createElement('div'); d.className = 'scene';
+  if (sc.kind === 'photo'){
+    const m = motion(sc, i), name = `kb${i}`;
+    const st = document.createElement('style');
+    st.textContent = `@keyframes ${name}{from{object-position:${m.from[0]}% ${m.from[1]}%;transform:scale(${m.zoom[0]})}to{object-position:${m.to[0]}% ${m.to[1]}%;transform:scale(${m.zoom[1]})}}`;
+    document.head.appendChild(st);
+    d.innerHTML = `<img class="bg" src="${esc(sc.photo)}" alt=""><img class="ph" src="${esc(sc.photo)}" alt="${esc(sc.title || l.title)}" data-anim="${name}"><div class="shade"></div>`;
+  } else if (sc.kind === 'pano'){
+    d.innerHTML = `<div class="pano"></div><div class="shade"></div>`;
+  } else {
+    const p = S.priceMain(l);
+    const mini = [l.type, l.rooms, l.surface ? `${S.nf(l.surface)} m²` : null, l.city].filter(Boolean).map(esc).join(' · ');
+    const more = (l.links || []).map(k => `<a href="${esc(k.href)}">${esc(k.label)} →</a>`).join('');
+    d.innerHTML = `<img class="bg" src="${esc((l.photos || [])[0] || '')}" alt=""><div class="end"><div class="box">
+      <div class="eyebrow">${S.txLabel(l)} · Réf. ${esc(l.ref)}</div>
+      <h2 class="serif">${esc(l.title)}</h2>
+      <div class="price">${S.isClosed(l) ? S.STATUS[l.status] : `${esc(p.main)} <small>${esc(p.sub)}</small>`}</div>
+      <div class="mini">${mini}</div>
+      <div class="stack">
+        <a class="btn btn-wa" href="${S.waLink(agent, l)}" target="_blank" rel="noopener">${S.ICON.wa} Réserver une visite</a>
+        <a class="btn btn-ghost" href="tel:+${agent.phone}">${S.ICON.phone} ${esc(agent.phoneDisplay)}</a>
+        <a class="btn btn-ghost" href="${back}">Voir l’annonce complète</a>
+      </div>
+      ${more ? `<div class="more">${more}</div>` : ''}
+      <button class="replay" id="replay" type="button">↺ Revoir la visite</button>
+    </div></div>`;
+  }
+  stage.appendChild(d); return d;
+});
+$('bars').innerHTML = scenes.slice(0, -1).map(() => '<span><i></i></span>').join('');
+const bars = [...$('bars').querySelectorAll('i')];
+
+/* Panorama 360° (photo équirectangulaire), chargé seulement si nécessaire. */
+const panos = {};
+async function mountPano(i){
+  if (panos[i]) return panos[i];
+  const THREE = await import('three');
+  const host = els[i].querySelector('.pano');
+  const r = new THREE.WebGLRenderer({antialias: true});
+  r.setPixelRatio(Math.min(devicePixelRatio, 2)); host.appendChild(r.domElement);
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(75, 1, .1, 100);
+  const tex = await new THREE.TextureLoader().loadAsync(scenes[i].pano); tex.colorSpace = THREE.SRGBColorSpace;
+  const g = new THREE.SphereGeometry(10, 64, 32); g.scale(-1, 1, 1);
+  scene.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({map: tex})));
+  let lon = scenes[i].heading || 0, lat = 0, drag = null, auto = true, fov = 75;
+  const size = () => { r.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); };
+  size(); addEventListener('resize', size);
+  const c = r.domElement;
+  c.addEventListener('pointerdown', e => { drag = {x: e.clientX, y: e.clientY, lon, lat}; auto = false; c.setPointerCapture(e.pointerId); e.stopPropagation(); });
+  c.addEventListener('pointermove', e => { if (!drag) return; lon = drag.lon - (e.clientX - drag.x) * .15; lat = Math.max(-80, Math.min(80, drag.lat + (e.clientY - drag.y) * .15)); });
+  c.addEventListener('pointerup', () => drag = null);
+  c.addEventListener('wheel', e => { fov = Math.max(35, Math.min(90, fov + e.deltaY * .03)); cam.fov = fov; cam.updateProjectionMatrix(); }, {passive: true});
+  const api = {active: false};
+  r.setAnimationLoop(() => {
+    if (!api.active) return;
+    if (auto && !reduce) lon += .03;
+    const phi = THREE.MathUtils.degToRad(90 - lat), th = THREE.MathUtils.degToRad(lon);
+    cam.lookAt(Math.sin(phi) * Math.cos(th), Math.cos(phi), Math.sin(phi) * Math.sin(th));
+    r.render(scene, cam);
+  });
+  return panos[i] = api;
+}
+
+/* Lecture */
+let cur = -1, t0 = 0, elapsed = 0, paused = false, raf = 0;
+function caption(i){
+  const sc = scenes[i], cap = $('cap');
+  if (sc.kind === 'end'){ cap.innerHTML = ''; return; }
+  const n = scenes.length - 1;
+  cap.innerHTML = `<div class="cap-in">
+    <div class="k">${i + 1} / ${n}${sc.kind === 'pano' ? ' · 360°' : ''}</div>
+    <h1 class="serif">${esc(sc.title || l.headline || l.title)}</h1>
+    ${sc.text ? `<p>${esc(sc.text)}</p>` : (i === 0 && l.description && l.description[0] ? `<p>${esc(l.description[0])}</p>` : '')}
+    ${sc.kind === 'pano' ? '<span class="hint">Glissez pour regarder autour</span>' : ''}
+    <div class="acts"><a class="btn btn-wa btn-sm" href="${S.waLink(agent, l)}" target="_blank" rel="noopener">${S.ICON.wa} Visiter</a>
+    ${sc.kind === 'pano' ? '<button class="btn btn-glass btn-sm" type="button" id="nx">Suivant →</button>' : ''}</div></div>`;
+  const nx = $('nx'); if (nx) nx.onclick = () => go(cur + 1);
+}
+async function go(i){
+  if (i < 0) i = 0;
+  if (i >= scenes.length) i = scenes.length - 1;
+  const prev = cur; cur = i; elapsed = 0; t0 = performance.now();
+  els.forEach((e, k) => e.classList.toggle('on', k === i));
+  if (prev >= 0 && panos[prev]) panos[prev].active = false;
+  const img = els[i].querySelector('img.ph');
+  if (img){ img.style.animation = 'none'; void img.offsetWidth; if (!reduce) img.style.animation = `${img.dataset.anim} ${DUR + 900}ms ease-out forwards`; }
+  bars.forEach((b, k) => b.style.width = k < i ? '100%' : '0');
+  caption(i);
+  const end = scenes[i].kind === 'end';
+  $('hud').style.opacity = end ? .0 : 1; $('hud').style.pointerEvents = end ? 'none' : '';
+  $('tl').hidden = $('tr').hidden = end || scenes[i].kind === 'pano';
+  if (end){ const rp = $('replay'); if (rp) rp.onclick = () => go(0); }
+  if (scenes[i].kind === 'pano'){ const p = await mountPano(i); if (cur === i) p.active = true; }
+  try { history.replaceState(null, '', `?b=${encodeURIComponent(l.slug)}#s${i + 1}`); } catch (e) {}
+}
+function tick(now){
+  raf = requestAnimationFrame(tick);
+  const sc = scenes[cur]; if (!sc || sc.kind !== 'photo') return;
+  if (paused) { t0 = now - elapsed; return; }
+  elapsed = now - t0;
+  bars[cur].style.width = Math.min(100, elapsed / DUR * 100) + '%';
+  if (elapsed >= DUR) go(cur + 1);
+}
+function setPaused(v){
+  paused = v; document.body.classList.toggle('paused', v);
+  $('pause').innerHTML = v ? ICON_PLAY : ICON_PAUSE; $('pause').setAttribute('aria-label', v ? 'Lecture' : 'Pause');
+  els.forEach(e => { const im = e.querySelector('img.ph'); if (im) im.style.animationPlayState = v ? 'paused' : 'running'; });
+}
+
+/* Commandes : tap gauche/droite, appui long = pause, swipe, clavier. */
+let hold = null, sx = 0, sy = 0, held = false;
+function bindTap(el, dir){
+  el.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; held = false; hold = setTimeout(() => { held = true; setPaused(true); }, 260); });
+  el.addEventListener('pointerup', e => {
+    clearTimeout(hold);
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (held){ setPaused(false); return; }
+    if (dy > 90 && Math.abs(dx) < 60){ location.href = back; return; }
+    if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); else go(cur + dir);
+  });
+  el.addEventListener('pointercancel', () => { clearTimeout(hold); if (held) setPaused(false); });
+}
+bindTap($('tl'), -1); bindTap($('tr'), 1);
+$('pause').onclick = () => setPaused(!paused);
+addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') go(cur + 1);
+  else if (e.key === 'ArrowLeft') go(cur - 1);
+  else if (e.key === ' ') { e.preventDefault(); setPaused(!paused); }
+  else if (e.key === 'Escape') location.href = back;
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) setPaused(true); });
+
+setPaused(false);
+const start = Math.max(0, (parseInt(location.hash.replace('#s', ''), 10) || 1) - 1);
+go(Math.min(start, scenes.length - 1));
+raf = requestAnimationFrame(tick);
+window.__ready = true;
+</script>
+</body>
+</html>

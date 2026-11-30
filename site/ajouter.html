@@ -83,6 +83,8 @@ pre{background:#0f1730;color:#cfe0ff;border-radius:14px;padding:14px;font:12px/1
       <fieldset>
         <legend>Photos</legend>
         <label>Noms des photos <small>Une par ligne, dans l’ordre d’affichage. À déposer dans <b id="folder">biens/…/</b></small><textarea id="photos" style="min-height:80px" placeholder="facade.jpg&#10;salon.jpg&#10;cuisine.jpg"></textarea></label>
+        <label>Légendes pour la visite immersive <small>Une par ligne, dans le même ordre que les photos. Ex. Le séjour</small><textarea id="captions" style="min-height:80px" placeholder="La façade&#10;Le séjour&#10;La cuisine"></textarea></label>
+        <label>Photos 360° <small>(facultatif) Une par ligne : nom du fichier | titre. Prises avec le mode panorama 360° du téléphone.</small><textarea id="panos" style="min-height:60px" placeholder="salon-360.jpg | Le séjour en 360°"></textarea></label>
       </fieldset>
 
       <fieldset>
@@ -153,6 +155,17 @@ pre{background:#0f1730;color:#cfe0ff;border-radius:14px;padding:14px;font:12px/1
     else $('maps-msg').textContent = 'Coordonnées introuvables dans ce lien. Sur Google Maps, faites un appui long sur le lieu puis copiez les chiffres affichés.';
   }
 
+  function buildTour(slug){
+    const ph = $('photos').value.split('\n').map(x => x.trim()).filter(Boolean).map(x => x.includes('/') ? x : `biens/${slug}/${x}`);
+    const caps = $('captions').value.split('\n').map(x => x.trim());
+    const pans = $('panos').value.split('\n').map(x => x.trim()).filter(Boolean).map(line => {
+      const [f, t] = line.split('|').map(x => x.trim());
+      return {pano: f.includes('/') ? f : `biens/${slug}/${f}`, title: t || 'Vue à 360°'};
+    });
+    if (editing && editing.tour && !pans.length && !$('captions').value.trim()) return editing.tour;
+    if (!pans.length) return null;
+    return [...ph.map((p, i) => ({photo: p, title: caps[i] || ''})), ...pans];
+  }
   function build(){
     const title = $('title').value.trim(), city = $('city').value.trim();
     let slug = editing ? editing.slug : (slugify(`${title} ${city}`) || 'nouveau-bien');
@@ -177,6 +190,8 @@ pre{background:#0f1730;color:#cfe0ff;border-radius:14px;padding:14px;font:12px/1
       surface, rooms: $('rooms').value.trim() || null, specs,
       features: $('features').value.split(',').map(x => x.trim()).filter(Boolean),
       photos: $('photos').value.split('\n').map(x => x.trim()).filter(Boolean).map(x => x.includes('/') ? x : `biens/${slug}/${x}`),
+      photoCaptions: $('captions').value.split('\n').map(x => x.trim()),
+      tour: buildTour(slug),
       plot: num('front') && num('depth') ? {front: num('front'), depth: num('depth')} : null,
       location: lat !== null && lng !== null ? {lat, lng, radius: 400, exact: $('exact').checked} : null,
       links: editing ? editing.links || [] : [],
@@ -201,6 +216,8 @@ pre{background:#0f1730;color:#cfe0ff;border-radius:14px;padding:14px;font:12px/1
     set('extra', (l.specs || []).filter(s => !AUTO.includes(s.label)).map(s => `${s.label} : ${s.value}`).join('\n'));
     set('features', (l.features || []).join(', '));
     set('photos', (l.photos || []).join('\n'));
+    set('captions', (l.photoCaptions || []).join('\n'));
+    set('panos', (l.tour || []).filter(t => t.pano).map(t => `${t.pano.split('/').pop()} | ${t.title || ''}`).join('\n'));
     set('lat', l.location && l.location.lat); set('lng', l.location && l.location.lng); $('exact').checked = !!(l.location && l.location.exact);
     set('front', l.plot && l.plot.front); set('depth', l.plot && l.plot.depth); set('maps', '');
     build();
