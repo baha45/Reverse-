@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visualisation 3D · Terrain Gammarth</title>
+<meta name="description" content="Visualisez le terrain de 904 m² sur les hauteurs de Gammarth en 3D, avec un exemple de villa, piscine et jardin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<style>
+:root{--navy:#16307a;--navy-2:#0f2259;--sky:#3d7be0;--ink:#141a2b;--muted:#5b6478;--line:#e3e6ee;--wa:#1fa855;--shadow:0 10px 30px -12px rgba(15,34,89,.3)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.serif{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+.top{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.back{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14px;color:var(--navy)}
+.back svg{width:18px;height:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn-wa{background:var(--wa);color:#fff}
+.btn svg{width:18px;height:18px}
+
+header.intro{padding:40px 0 24px}
+.eyebrow{color:var(--sky);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,48px);color:var(--navy);line-height:1.08;margin:8px 0 10px}
+h2{font-size:clamp(26px,3.6vw,36px);color:var(--navy);line-height:1.1;margin:8px 0 10px}
+.sub{color:var(--muted);font-size:17px;max-width:680px;line-height:1.55}
+
+/* 3D viewer */
+.viewer{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);height:min(74vh,680px);min-height:460px;background:linear-gradient(#bcd6f5,#eaf2fb)}
+#scene{position:absolute;inset:0;z-index:0}
+#scene canvas{display:block;touch-action:none}
+.lbl{font:600 12px Inter,sans-serif;color:var(--navy);background:rgba(255,255,255,.92);padding:4px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.15);white-space:nowrap;pointer-events:none}
+.lbl.view{background:var(--navy);color:#fff}
+.lbl.street{background:#2b2f3a;color:#fff}
+.panel{position:absolute;z-index:3;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-radius:16px;box-shadow:var(--shadow)}
+.scen{top:14px;left:14px;padding:6px;display:flex;gap:4px;flex-wrap:wrap;max-width:calc(100% - 28px)}
+.scen button,.cams button{border:0;background:transparent;font:600 13px Inter,sans-serif;color:var(--muted);padding:9px 13px;border-radius:11px;cursor:pointer}
+.scen button.on{background:var(--navy);color:#fff}
+.cams{top:14px;right:14px;padding:6px;display:flex;flex-direction:column;gap:2px}
+.cams button{text-align:left}
+.cams button:hover,.scen button:not(.on):hover{background:#eef2fa;color:var(--navy)}
+.sun{left:14px;bottom:14px;padding:12px 16px;width:min(300px,calc(100% - 28px))}
+.sun label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px}
+.sun label output{color:var(--navy)}
+.sun input{width:100%;accent-color:var(--navy)}
+.hint{position:absolute;right:14px;bottom:14px;z-index:3;font-size:12px;color:var(--muted);background:rgba(255,255,255,.85);padding:6px 10px;border-radius:999px}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.stat{border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.stat small{color:var(--muted);font-size:13px;display:block}
+.stat b{font-size:22px;color:var(--navy);letter-spacing:-.01em}
+.desc{margin-top:14px;color:var(--muted);font-size:15px;min-height:24px}
+
+section{padding:56px 0}
+.map-grid{display:grid;grid-template-columns:1.4fr .6fr;gap:24px;margin-top:24px}
+#map{height:460px;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#dfe6ee}
+.side{display:flex;flex-direction:column;gap:12px}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.card b{display:block;color:var(--navy);margin-bottom:4px}
+.card span{color:var(--muted);font-size:14px;line-height:1.5}
+.dist{list-style:none}
+.dist li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.dist li:last-child{border:0}
+.dist li em{font-style:normal;color:var(--muted)}
+.layer{display:flex;gap:6px}
+.layer button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px;font:600 13px Inter,sans-serif;color:var(--muted);cursor:pointer}
+.layer button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.zone-pin{background:var(--navy);color:#fff;font:700 12px Inter,sans-serif;padding:6px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.3);transform:translate(-50%,-130%)}
+.note{font-size:13px;color:var(--muted);margin-top:16px;line-height:1.5}
+
+.cta{background:var(--navy);color:#fff;border-radius:28px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta h2{color:#fff;margin:0}
+.cta p{opacity:.8;margin-top:6px}
+footer{padding:28px 0 40px;color:var(--muted);font-size:13px;text-align:center}
+
+@media (max-width:860px){
+  .stats{grid-template-columns:1fr 1fr}
+  .map-grid{grid-template-columns:1fr}
+  #map{height:380px}
+  .cams{top:auto;bottom:96px;left:14px;right:14px;flex-direction:row;overflow-x:auto;scrollbar-width:none}
+  .cams button{white-space:nowrap;flex:none}
+  .hint{display:none}
+  .viewer{height:78vh}
+}
+@media (max-width:520px){
+  .wrap{padding:0 16px}
+  .scen button,.cams button{padding:8px 10px;font-size:12px}
+  .cta{padding:28px 22px}
+  .cta .btn{width:100%}
+}
+</style>
+<script type="importmap">
+{"imports":{"three":"./vendor/three/three.module.min.js"}}
+</script>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <a class="back" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>Retour à l’annonce</a>
+  <a class="btn btn-wa wa" href="#" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.9-1.5-4-3.4-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+    Visite
+  </a>
+</div></div>
+
+<header class="intro"><div class="wrap">
+  <div class="eyebrow">Visualisation 3D · Hauteurs de Gammarth</div>
+  <h1 class="serif">Imaginez votre villa sur ces 904 m².</h1>
+  <p class="sub">Faites pivoter la scène, changez de projet et suivez la course du soleil pour voir comment la parcelle peut accueillir votre maison, votre jardin et votre piscine.</p>
+</div></header>
+
+<div class="wrap">
+  <div class="viewer">
+    <div id="scene"></div>
+    <div class="panel scen" id="scen">
+      <button data-s="nu">Terrain nu</button>
+      <button data-s="r1" class="on">Villa R+1 &amp; piscine</button>
+      <button data-s="pp">Villa plain-pied</button>
+    </div>
+    <div class="panel cams" id="cams">
+      <button data-c="aerial">Vue aérienne</button>
+      <button data-c="street">Depuis la rue</button>
+      <button data-c="garden">Côté jardin</button>
+      <button data-c="terrace">Depuis la terrasse</button>
+    </div>
+    <div class="panel sun">
+      <label>Ensoleillement <output id="o-hour">15 h 00</output></label>
+      <input type="range" id="hour" min="7" max="19.5" step="0.25" value="15">
+    </div>
+    <div class="hint">Glissez pour tourner · Pincez pour zoomer</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><small>Terrain</small><b>904 m²</b></div>
+    <div class="stat"><small>Emprise au sol</small><b id="s-emp">—</b></div>
+    <div class="stat"><small>Surface habitable</small><b id="s-hab">—</b></div>
+    <div class="stat"><small>Jardin &amp; extérieurs</small><b id="s-jar">—</b></div>
+  </div>
+  <p class="desc" id="desc"></p>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Sur la carte</div>
+    <h2 class="serif">Les hauteurs de Gammarth, vues du ciel.</h2>
+    <p class="sub">Le terrain se situe dans le secteur résidentiel des hauteurs de Gammarth, avec une vue dégagée vers le lac et le Grand Tunis.</p>
+    <div class="map-grid">
+      <div id="map"></div>
+      <div class="side">
+        <div class="layer"><button data-l="sat" class="on">Satellite</button><button data-l="plan">Plan</button></div>
+        <div class="card">
+          <b>Secteur du terrain</b>
+          <span>L’emplacement exact est communiqué lors de la visite. La zone entourée indique le secteur.</span>
+        </div>
+        <div class="card">
+          <b>Distances à vol d’oiseau</b>
+          <ul class="dist" id="dist"></ul>
+        </div>
+      </div>
+    </div>
+    <p class="note">Visualisation indicative : la villa, la piscine et l’aménagement sont des exemples d’implantation et ne constituent pas un permis de bâtir. Forme de la parcelle établie à partir de la superficie (904 m²), de la façade (17,35 m) et de la profondeur (42,20 m). Les règles d’urbanisme applicables sont à vérifier auprès de la municipalité.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="cta">
+    <div>
+      <h2 class="serif">Envie de voir la vue en vrai ?</h2>
+      <p>Mariem Nasfi · Conseillère en Immobilier · 26 539 914</p>
+    </div>
+    <a class="btn btn-wa wa" href="#" target="_blank" rel="noopener" style="padding:14px 24px;font-size:15px">Réserver une visite sur WhatsApp</a>
+  </div>
+</div>
+<footer>© 2026 Mariem Nasfi · Zephyr Immo · Informations non contractuelles.</footer>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script>
+/* ===== Paramètres à ajuster par la conseillère =====
+   ZONE: centre du secteur affiché sur la carte (lat, lng). Remplacez par la position GPS exacte
+   du terrain si vous souhaitez l'afficher, et passez EXACT à true pour afficher un repère précis. */
+window.LISTING = {
+  zone: [36.9195, 10.2805], zoneRadius: 650, exact: false,
+  phone: '21626539914',
+  message: "Bonjour Mariem, j'ai vu la visualisation 3D du terrain de 904 m² à Gammarth. J'aimerais organiser une visite."
+};
+</script>
+
+<script>
+(() => {
+  const L_ = window.LISTING;
+  document.querySelectorAll('.wa').forEach(a => a.href = `https://wa.me/${L_.phone}?text=${encodeURIComponent(L_.message)}`);
+
+  const map = L.map('map', {scrollWheelZoom:false}).setView(L_.zone, 14);
+  const sat = L.layerGroup([
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, attribution:'Imagerie © Esri'}),
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {maxZoom:19})
+  ]).addTo(map);
+  const plan = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'});
+
+  document.querySelectorAll('.layer button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.layer button').forEach(x => x.classList.toggle('on', x === b));
+    if (b.dataset.l === 'sat'){ map.removeLayer(plan); sat.addTo(map); } else { map.removeLayer(sat); plan.addTo(map); }
+  });
+
+  if (L_.exact){
+    L.marker(L_.zone).addTo(map).bindPopup('<b>Terrain 904 m²</b><br>Hauteurs de Gammarth').openPopup();
+  } else {
+    L.circle(L_.zone, {radius:L_.zoneRadius, color:'#ffffff', weight:2, dashArray:'6 6', fillColor:'#3d7be0', fillOpacity:.22}).addTo(map);
+  }
+  L.marker(L_.zone, {icon:L.divIcon({className:'', html:'<div class="zone-pin">Terrain · 904 m²</div>', iconSize:[0,0]})}).addTo(map);
+
+  const places = [
+    ['Plage de Gammarth', [36.9175, 10.2935]],
+    ['La Marsa', [36.8782, 10.3247]],
+    ['Sidi Bou Saïd', [36.8687, 10.3416]],
+    ['Les Berges du Lac', [36.8380, 10.2400]],
+    ['Aéroport Tunis-Carthage', [36.8510, 10.2272]],
+    ['Centre de Tunis', [36.8008, 10.1815]],
+  ];
+  const ul = document.getElementById('dist');
+  places.forEach(([n, ll]) => {
+    const km = map.distance(L_.zone, ll) / 1000;
+    ul.insertAdjacentHTML('beforeend', `<li>${n}<em>≈ ${km.toFixed(1).replace('.', ',')} km</em></li>`);
+    L.circleMarker(ll, {radius:5, color:'#fff', weight:2, fillColor:'#16307a', fillOpacity:1}).addTo(map).bindTooltip(n);
+  });
+})();
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from './vendor/three/OrbitControls.js';
+import { CSS2DRenderer, CSS2DObject } from './vendor/three/CSS2DRenderer.js';
+
+/* ---------- Parcelle (mètres) ----------
+   Rue le long de z = 0, la parcelle s'étend vers -z (côté vue).
+   Façade 17,35 m, profondeur 42,20 m, superficie 904 m² ⇒ largeur arrière 25,49 m. */
+const FRONT = 17.35, DEPTH = 42.2, AREA = 904;
+const BACK = 2 * AREA / DEPTH - FRONT;           // 25.49
+const P = [[0,0],[FRONT,0],[FRONT,-DEPTH],[FRONT-BACK,-DEPTH]];
+const CX = (FRONT - BACK/2) / 2 + 2;              // recentrage approx.
+const pts = P.map(([x,z]) => [x - CX, z + DEPTH/2]);
+const widthAt = d => FRONT + (BACK - FRONT) * d / DEPTH;   // largeur à la profondeur d
+const leftAt  = d => pts[1][0] - widthAt(d);               // x du bord gauche
+const RIGHT = pts[1][0];
+const zAt = d => DEPTH/2 - d;                              // profondeur -> z
+
+const host = document.getElementById('scene');
+const renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+host.appendChild(renderer.domElement);
+const labels = new CSS2DRenderer();
+labels.domElement.style.cssText = 'position:absolute;inset:0;pointer-events:none';
+host.appendChild(labels.domElement);
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0xd9e7f5, 260, 1300);
+const camera = new THREE.PerspectiveCamera(42, 1, 0.5, 3000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI * 0.48;
+controls.minDistance = 12; controls.maxDistance = 220;
+
+/* ciel */
+const sky = new THREE.Mesh(new THREE.SphereGeometry(1800, 32, 16), new THREE.ShaderMaterial({
+  side: THREE.BackSide, depthWrite:false, fog:false,
+  uniforms:{ top:{value:new THREE.Color(0x4d8fe0)}, bot:{value:new THREE.Color(0xe8f1fb)} },
+  vertexShader:'varying float h; void main(){ h = normalize(position).y; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+  fragmentShader:'uniform vec3 top; uniform vec3 bot; varying float h; void main(){ gl_FragColor = vec4(mix(bot, top, pow(max(h,0.),.6)),1.); }'
+}));
+scene.add(sky);
+
+const hemi = new THREE.HemisphereLight(0xdfeeff, 0x8a7a5a, 0.9);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff1dc, 2.6);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, {left:-45, right:45, top:45, bottom:-45, near:1, far:300});
+sun.shadow.bias = -0.0004;
+scene.add(sun, sun.target);
+
+const M = (color, o = {}) => new THREE.MeshStandardMaterial({color, roughness:.9, ...o});
+const mat = {
+  ground: M(0xa29d70), grass: M(0x7fa154), dry: M(0xb9a876), road: M(0x4a4d55, {roughness:.95}),
+  walk: M(0xcfc8ba), wall: M(0xf3efe6), white: M(0xfbfaf7, {roughness:.7}), slab: M(0xe6e1d6),
+  glass: M(0x7fa8c8, {roughness:.1, metalness:.3}), wood: M(0x9a6b45), stone: M(0xd8cdb8),
+  pool: M(0x3fb5d8, {roughness:.08, metalness:.1}), deck: M(0xb8875a), dark: M(0x2b2f3a),
+  leaf: M(0x4d7a3a), leaf2: M(0x3b6b45), trunk: M(0x6b4f35), lake: M(0x6fa7cf, {roughness:.25}), city: M(0xe9e4da)
+};
+
+const box = (w,h,d,m,x,y,z,parent=scene) => {
+  const g = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), m);
+  g.position.set(x,y,z); g.castShadow = g.receiveShadow = true; parent.add(g); return g;
+};
+
+/* sol environnant, pente douce vers la vue */
+const terrain = new THREE.Mesh(new THREE.PlaneGeometry(900, 900, 60, 60), mat.ground);
+terrain.rotation.x = -Math.PI/2; terrain.position.y = -0.05; terrain.receiveShadow = true;
+scene.add(terrain);
+const vg = terrain.geometry.attributes.position;
+for (let i = 0; i < vg.count; i++){
+  const x = vg.getX(i), y = vg.getY(i);        // y du plan = -z monde
+  const z = -y;
+  let h = 0;
+  if (z < -40) h = (z + 40) * 0.12;            // descente au-delà de la parcelle
+  if (z > 30) h = (z - 30) * 0.05;             // remonte derrière la rue
+  h += Math.sin(x*0.05)*0.4*Math.min(1, Math.abs(z)/60);
+  vg.setZ(i, h);
+}
+terrain.geometry.computeVertexNormals();
+
+/* lac et ville au loin */
+const lake = new THREE.Mesh(new THREE.PlaneGeometry(1600, 420), mat.lake);
+lake.rotation.x = -Math.PI/2; lake.position.set(-80, -62, -760); scene.add(lake);
+const rnd = (s => () => (s = (s*16807) % 2147483647) / 2147483647)(7);
+for (let i = 0; i < 160; i++){
+  const x = -700 + rnd()*1300, z = -560 - rnd()*90, h = 4 + rnd()*14;
+  box(8+rnd()*14, h, 8+rnd()*12, mat.city, x, -50 + h/2 - (z+560)*0.05, z).castShadow = false;
+}
+for (let i = 0; i < 40; i++){
+  const x = -700 + rnd()*1300, z = -990 - rnd()*140, h = 8 + rnd()*40;
+  box(14+rnd()*20, h, 14, mat.city, x, -62 + h/2, z).castShadow = false;
+}
+
+/* quartier en contrebas : villas et végétation sur la pente */
+const slopeY = z => (z < -40 ? (z + 40) * 0.12 : 0);
+for (let i = 0; i < 140; i++){
+  const z = -75 - rnd()*420, x = -420 + rnd()*820, w = 9 + rnd()*9, d = 8 + rnd()*8, h = rnd() < .5 ? 3.4 : 6.8;
+  const b = box(w, h, d, mat.white, x, slopeY(z) + h/2 - 0.5, z); b.castShadow = z > -160;
+  b.rotation.y = (rnd() - .5) * .3;
+}
+const treeGeo = new THREE.IcosahedronGeometry(2.4, 0), cyGeo = new THREE.ConeGeometry(1.1, 7, 6);
+for (let i = 0; i < 260; i++){
+  const z = -50 - rnd()*480, x = -450 + rnd()*900, cy = rnd() < .35;
+  const t = new THREE.Mesh(cy ? cyGeo : treeGeo, cy ? mat.leaf2 : mat.leaf);
+  t.position.set(x, slopeY(z) + (cy ? 3.2 : 1.8), z); t.castShadow = z > -140; scene.add(t);
+}
+
+/* rue + trottoir */
+box(400, 0.1, 9, mat.road, 0, 0.0, DEPTH/2 + 6);
+box(400, 0.25, 2.2, mat.walk, 0, 0.12, DEPTH/2 + 1.1);
+for (let x = -190; x < 200; x += 8) box(3.5, 0.11, 0.2, M(0xf2f2f2), x, 0.02, DEPTH/2 + 6);
+
+/* parcelle */
+const shape = new THREE.Shape(pts.map(([x,z]) => new THREE.Vector2(x, -z)));
+const parcelTop = new THREE.Mesh(new THREE.ShapeGeometry(shape), mat.dry);
+parcelTop.rotation.x = -Math.PI/2; parcelTop.position.y = 0.03; parcelTop.receiveShadow = true;
+scene.add(parcelTop);
+const outline = new THREE.LineLoop(
+  new THREE.BufferGeometry().setFromPoints(pts.map(([x,z]) => new THREE.Vector3(x, 0.12, z))),
+  new THREE.LineBasicMaterial({color:0xffffff})
+);
+scene.add(outline);
+/* bornes aux angles */
+pts.forEach(([x,z]) => box(0.35, 0.9, 0.35, M(0xffffff, {emissive:0x335599, emissiveIntensity:.25}), x, 0.45, z));
+
+/* villas voisines */
+const neighbour = (x, z, w, d, floors) => {
+  box(w, 3.4*floors, d, mat.white, x, 1.7*floors, z);
+  box(w+0.6, 0.35, d+0.6, mat.slab, x, 3.4*floors + 0.17, z);
+};
+neighbour(RIGHT + 22, 6, 15, 13, 2); neighbour(RIGHT + 24, -14, 11, 9, 1);
+neighbour(leftAt(10) - 20, 4, 14, 12, 2); neighbour(leftAt(30) - 22, -18, 12, 10, 1);
+neighbour(-15, DEPTH/2 + 26, 16, 12, 2); neighbour(18, DEPTH/2 + 28, 13, 11, 2);
+
+/* arbres */
+const tree = (x, z, s = 1, parent = scene, kind = 'round') => {
+  const g = new THREE.Group(); g.position.set(x, 0, z); parent.add(g);
+  const t = new THREE.Mesh(new THREE.CylinderGeometry(.15*s, .22*s, 2.2*s, 6), mat.trunk);
+  t.position.y = 1.1*s; t.castShadow = true; g.add(t);
+  let c;
+  if (kind === 'cypress'){ c = new THREE.Mesh(new THREE.ConeGeometry(1*s, 7*s, 8), mat.leaf2); c.position.y = 5*s; }
+  else { c = new THREE.Mesh(new THREE.IcosahedronGeometry(2*s, 1), mat.leaf); c.position.y = 3.4*s; c.scale.y = .85; }
+  c.castShadow = true; g.add(c); return g;
+};
+[[RIGHT+8,16],[RIGHT+10,-6,'cypress'],[RIGHT+12,-26],[leftAt(5)-8,12,'cypress'],[leftAt(25)-9,-8],[leftAt(40)-10,-28,'cypress'],
+ [-40,-40],[45,-45,'cypress'],[-60,10],[60,20],[0,-70,'cypress'],[30,-80],[-30,-90,'cypress']]
+ .forEach(([x,z,k]) => tree(x, z, 1 + rnd()*.4, scene, k));
+
+/* ---------- Projets ---------- */
+const project = new THREE.Group(); scene.add(project);
+
+function lawn(parent){
+  // pelouse = parcelle légèrement plus haute
+  const m = new THREE.Mesh(new THREE.ShapeGeometry(shape), mat.grass);
+  m.rotation.x = -Math.PI/2; m.position.y = 0.05; m.receiveShadow = true; parent.add(m);
+  // muret périmétrique (sauf portail)
+  for (let i = 0; i < 4; i++){
+    const [x1,z1] = pts[i], [x2,z2] = pts[(i+1)%4];
+    const len = Math.hypot(x2-x1, z2-z1), ang = Math.atan2(z2-z1, x2-x1);
+    const w = box(len, 1.2, 0.25, mat.wall, (x1+x2)/2, 0.6, (z1+z2)/2, parent);
+    w.rotation.y = -ang;
+    if (i === 0) { w.scale.x = 0.55; w.position.x = x1 + len*0.55/2; } // portail
+  }
+  box(FRONT*0.45 - 0.4, 1.6, 0.12, mat.dark, pts[0][0] + FRONT*0.55 + FRONT*0.225, 0.8, DEPTH/2, parent); // portail
+  // allée
+  box(3.2, 0.08, 6, mat.stone, RIGHT - 4.2, 0.09, zAt(3), parent);
+}
+
+function villa(parent, twoFloors){
+  const xR = RIGHT - 3, xL = twoFloors ? xR - 14 : xR - 15.5;
+  const w = xR - xL, cx = (xL + xR) / 2;
+  const d0 = 6, d1 = twoFloors ? 18 : 20;   // profondeur du bâti
+  const dd = d1 - d0, cz = zAt((d0+d1)/2);
+  const fh = 3.3;
+  // RDC
+  box(w, fh, dd, mat.white, cx, fh/2 + 0.05, cz, parent);
+  // baies vitrées côté jardin / vue
+  box(w*0.78, fh*0.72, 0.15, mat.glass, cx, fh*0.42, zAt(d1) - 0.06, parent);
+  box(3, fh*0.6, 0.15, mat.glass, xL + 2.6, fh*0.4, zAt(d0) + 0.06, parent);
+  box(0.15, fh*0.5, dd*0.5, mat.glass, xL - 0.06, fh*0.45, cz, parent);
+  // auvent d'entrée
+  box(4, 0.25, 2.4, mat.slab, xR - 2.5, fh - 0.2, zAt(d0) + 1.2, parent);
+  let hab = w * dd;
+  if (twoFloors){
+    const uw = w - 2, ud = dd - 3;
+    const ux = cx - 1, uz = zAt(d0 + ud/2);
+    box(uw, fh, ud, mat.white, ux, fh*1.5 + 0.05, uz, parent);
+    box(uw*0.7, fh*0.7, 0.15, mat.glass, ux, fh*1.42, zAt(d0+ud) - 0.06, parent);
+    box(uw+0.8, 0.3, ud+0.8, mat.slab, ux, fh*2 + 0.2, uz, parent);
+    // garde-corps terrasse étage
+    box(w, 1, 0.08, mat.glass, cx, fh + 0.55, zAt(d1) + 0.05, parent);
+    hab += uw * ud;
+  }
+  box(w + 0.6, 0.3, dd + 0.6, mat.slab, cx, fh + 0.15, cz, parent);
+  // pergola + terrasse
+  const tz0 = d1, tz1 = d1 + 4;
+  box(w, 0.12, tz1 - tz0, mat.deck, cx, 0.1, zAt((tz0+tz1)/2), parent);
+  for (let i = 0; i <= 7; i++) box(0.12, 0.18, tz1 - tz0, mat.wood, xL + 0.3 + i*(w-0.6)/7, fh - 0.2, zAt((tz0+tz1)/2), parent);
+  [[xL+0.3],[xR-0.3]].forEach(([x]) => box(0.18, fh-0.2, 0.18, mat.wood, x, (fh-0.2)/2, zAt(tz1-0.2), parent));
+  // piscine
+  const pw = 4.5, pl = 11, pz = d1 + 7.5;
+  const pcx = Math.min(RIGHT - 3 - pw/2, cx + 1);
+  box(pl + 2.4, 0.14, pw + 2.4, mat.stone, pcx - 2, 0.1, zAt(pz + pw/2), parent).rotation.y = 0;
+  const pool = box(pl, 0.16, pw, mat.pool, pcx - 2, 0.2, zAt(pz + pw/2), parent);
+  pool.castShadow = false;
+  // transats
+  [-1.2, 1.2].forEach(o => box(0.8, 0.35, 2, M(0xffffff), pcx - 2 - pl/2 + 1.5 + o, 0.35, zAt(pz + pw + 2.2), parent));
+  // arbres du jardin
+  tree(leftAt(30) + 3, zAt(30), 0.9, parent);
+  tree(leftAt(39) + 4, zAt(39), 1.1, parent, 'cypress');
+  tree(RIGHT - 2.5, zAt(39), 0.8, parent, 'cypress');
+  tree(leftAt(8) + 2.5, zAt(4), 0.8, parent);
+  // stationnement
+  box(5.5, 0.08, 5, mat.stone, RIGHT - 3.5 - 3 - 4, 0.08, zAt(3), parent);
+  const emp = w * dd;
+  const ext = AREA - emp - pl*pw;
+  return {emp, hab, ext, pool: pl*pw};
+}
+
+const SCEN = {
+  nu: () => ({emp:0, hab:0, ext:AREA, desc:'La parcelle telle qu’elle se présente : 904 m² dégagés, façade sur rue goudronnée, vue ouverte vers le lac et le Grand Tunis.'}),
+  r1: g => { lawn(g); const r = villa(g, true); return {...r, desc:`Exemple : villa contemporaine R+1 en retrait de la rue, terrasse sous pergola et piscine de ${Math.round(r.pool)} m² orientées vers la vue.`}; },
+  pp: g => { lawn(g); const r = villa(g, false); return {...r, desc:'Exemple : villa de plain-pied, tout sur un niveau, avec terrasse couverte et piscine face au panorama.'}; },
+};
+const fmt = n => n ? `${Math.round(n).toLocaleString('fr-FR')} m²` : '—';
+function setScenario(k){
+  project.traverse(o => { if (o.geometry) o.geometry.dispose(); });
+  project.clear();
+  const r = SCEN[k](project);
+  parcelTop.visible = k === 'nu';
+  document.getElementById('s-emp').textContent = k === 'nu' ? '—' : fmt(r.emp);
+  document.getElementById('s-hab').textContent = k === 'nu' ? '—' : `≈ ${fmt(r.hab)}`;
+  document.getElementById('s-jar').textContent = fmt(r.ext);
+  document.getElementById('desc').textContent = r.desc;
+  document.querySelectorAll('#scen button').forEach(b => b.classList.toggle('on', b.dataset.s === k));
+}
+document.querySelectorAll('#scen button').forEach(b => b.onclick = () => setScenario(b.dataset.s));
+
+/* étiquettes */
+const label = (text, x, y, z, cls = '') => {
+  const d = document.createElement('div'); d.className = 'lbl ' + cls; d.textContent = text;
+  const o = new CSS2DObject(d); o.position.set(x, y, z); scene.add(o); return o;
+};
+label('Façade 17,35 m', (pts[0][0]+pts[1][0])/2, 1.8, DEPTH/2 + 0.6);
+label('Profondeur 42,20 m', RIGHT + 1.2, 1.8, 0);
+label('904 m²', leftAt(21) + widthAt(21)/2 - 2, 9, 0);
+label('Rue', -30, 0.6, DEPTH/2 + 6, 'street');
+label('Vue sur le lac & le Grand Tunis', -2, 3, -DEPTH/2 - 14, 'view');
+
+/* soleil (orientation indicative : vue vers le sud-ouest) */
+const hourEl = document.getElementById('hour'), hourOut = document.getElementById('o-hour');
+function setSun(h){
+  const t = (h - 6) / 14;                       // 0 lever -> 1 coucher
+  const az = Math.PI * (0.25 + t * 1.0);        // de l'est vers l'ouest
+  const el = Math.sin(t * Math.PI) * 1.05 + 0.05;
+  const r = 120;
+  sun.position.set(Math.cos(az) * r * Math.cos(el), Math.sin(el) * r, -Math.sin(az) * r * 0.6 + 40);
+  const warm = 1 - Math.sin(t * Math.PI);
+  sun.color.setHSL(0.09, 0.6 + warm*0.3, 0.92 - warm*0.25);
+  sun.intensity = 0.8 + Math.sin(t * Math.PI) * 2.2;
+  hemi.intensity = 0.45 + Math.sin(t * Math.PI) * 0.6;
+  sky.material.uniforms.bot.value.setHSL(0.08 + (1-warm)*0.5, 0.55, 0.88 - warm*0.08);
+  hourOut.textContent = `${Math.floor(h)} h ${String(Math.round((h % 1) * 60)).padStart(2, '0')}`;
+}
+hourEl.addEventListener('input', () => setSun(+hourEl.value));
+
+/* caméras */
+const CAMS = {
+  aerial: {p:[-38, 46, 78], t:[2, 0, -14]},
+  street: {p:[-4, 2.4, DEPTH/2 + 13], t:[4, 3.5, -4]},
+  garden: {p:[leftAt(40) + 4, 7, -DEPTH/2 - 10], t:[2, 2, 4]},
+  terrace: {p:[RIGHT - 8, 5.6, zAt(17.2)], t:[RIGHT - 16, -5, zAt(17.2) - 70]},
+};
+let anim = null;
+function goCam(k, instant){
+  const c = CAMS[k];
+  const p = new THREE.Vector3(...c.p), t = new THREE.Vector3(...c.t);
+  if (instant){ camera.position.copy(p); controls.target.copy(t); return; }
+  anim = {p0:camera.position.clone(), t0:controls.target.clone(), p, t, s:performance.now()};
+}
+document.querySelectorAll('#cams button').forEach(b => b.onclick = () => goCam(b.dataset.c));
+
+function resize(){
+  const w = host.clientWidth, h = host.clientHeight;
+  renderer.setSize(w, h); labels.setSize(w, h);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  CAMS.aerial.p = w < 600 ? [-45, 70, 105] : [-38, 46, 78];
+}
+new ResizeObserver(resize).observe(host);
+resize();
+
+setScenario('r1'); setSun(15); goCam('aerial', true);
+
+renderer.setAnimationLoop(now => {
+  if (anim){
+    const k = Math.min(1, (now - anim.s) / 1100), e = k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3)/2;
+    camera.position.lerpVectors(anim.p0, anim.p, e);
+    controls.target.lerpVectors(anim.t0, anim.t, e);
+    if (k === 1) anim = null;
+  }
+  controls.update();
+  renderer.render(scene, camera);
+  labels.render(scene, camera);
+});
+window.__ready = true;
+</script>
+</body>
+</html>
