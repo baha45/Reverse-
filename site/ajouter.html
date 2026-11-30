@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Ajouter un bien</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+body{background:var(--soft)}
+.layout{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:start;padding:28px 0 60px}
+.layout > *{min-width:0}
+h1{font-size:clamp(26px,4vw,36px);color:var(--navy);margin:6px 0 6px}
+form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;display:grid;gap:22px}
+fieldset{border:0;display:grid;gap:14px}
+legend{font-weight:700;color:var(--navy);margin-bottom:10px;font-size:15px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+label{display:grid;gap:6px;font-size:13px;font-weight:600;color:#2a3247}
+label small{font-weight:400;color:var(--muted);display:inline}
+label{align-content:start}
+input,select,textarea{font:500 15px Inter,sans-serif;border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+.check{display:flex;align-items:center;gap:8px;font-weight:500}
+.check input{width:auto}
+.side{position:sticky;top:84px;display:grid;gap:16px}
+.box{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px}
+.box h3{font-size:15px;color:var(--navy);margin-bottom:10px}
+pre{background:#0f1730;color:#cfe0ff;border-radius:14px;padding:14px;font:12px/1.5 ui-monospace,Menlo,monospace;max-height:340px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.steps{padding-left:18px;color:var(--muted);font-size:14px;display:grid;gap:6px}
+.ok{color:var(--ok);font-size:13px;font-weight:600;min-height:18px}
+.warn{color:var(--warn);font-size:13px}
+@media (max-width:900px){ .layout{grid-template-columns:1fr} .side{position:static} }
+</style>
+</head>
+<body>
+<div id="top"></div>
+<div class="wrap layout">
+  <div>
+    <div class="eyebrow">Espace conseillère</div>
+    <h1 class="serif">Ajouter ou modifier un bien</h1>
+    <p class="sub" style="margin-bottom:20px">Remplissez la fiche, vérifiez l’aperçu, puis copiez le résultat. Chaque bien obtient sa propre page.</p>
+
+    <form id="f" autocomplete="off">
+      <fieldset>
+        <legend>Partir d’un bien existant</legend>
+        <label>Modifier une annonce en ligne <select id="edit"><option value="">Nouveau bien</option></select></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>L’essentiel</legend>
+        <div class="row">
+          <label>Transaction <select id="transaction"><option value="vente">À vendre</option><option value="location">À louer</option></select></label>
+          <label>Type de bien <select id="type"><option>Appartement</option><option>Villa</option><option>Duplex</option><option>Terrain</option><option>Studio</option><option>Bureau</option><option>Local commercial</option></select></label>
+          <label>Statut <select id="status"><option value="disponible">Disponible</option><option value="reserve">Réservé</option><option value="vendu">Vendu</option><option value="loue">Loué</option></select></label>
+        </div>
+        <label>Titre de l’annonce <input id="title" required placeholder="Ex. Villa S+4 avec piscine"></label>
+        <div class="row">
+          <label>Ville <input id="city" required placeholder="Ex. La Marsa"></label>
+          <label>Quartier <small>(facultatif)</small><input id="area" placeholder="Ex. Marsa Corniche"></label>
+        </div>
+        <label>Accroche <small>(une phrase, facultatif)</small><input id="headline" placeholder="Ex. La mer au bout du jardin."></label>
+        <label>Description <small>Laissez une ligne vide entre deux paragraphes.</small><textarea id="description"></textarea></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Prix et surfaces</legend>
+        <div class="row">
+          <label>Montant (DT) <input id="amount" type="number" min="0" step="1" inputmode="numeric"></label>
+          <label>Le montant est <select id="unit"><option value="total">Prix total</option><option value="m2">Par m²</option><option value="mois">Par mois</option></select></label>
+          <label class="check" style="align-self:end"><input id="onRequest" type="checkbox"> Prix sur demande</label>
+        </div>
+        <div class="row">
+          <label>Surface (m²) <input id="surface" type="number" min="0" step="1" inputmode="numeric"></label>
+          <label>Pièces <small>(ex. S+3)</small><input id="rooms"></label>
+        </div>
+        <label>Autres caractéristiques <small>Une par ligne, format « Libellé : valeur ». Ex. Étage : 2e avec ascenseur</small><textarea id="extra" style="min-height:80px"></textarea></label>
+        <label>Atouts <small>Séparés par des virgules. Ex. Piscine, Vue mer, Garage</small><input id="features"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Photos</legend>
+        <label>Noms des photos <small>Une par ligne, dans l’ordre d’affichage. À déposer dans <b id="folder">biens/…/</b></small><textarea id="photos" style="min-height:80px" placeholder="facade.jpg&#10;salon.jpg&#10;cuisine.jpg"></textarea></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Localisation</legend>
+        <label>Lien Google Maps ou coordonnées <small>Collez un lien de partage Google Maps, ou « 36.8985, 10.3070 »</small><input id="maps"></label>
+        <div class="row">
+          <label>Latitude <input id="lat" type="number" step="any"></label>
+          <label>Longitude <input id="lng" type="number" step="any"></label>
+          <label class="check" style="align-self:end"><input id="exact" type="checkbox"> Afficher l’emplacement exact</label>
+        </div>
+        <span class="warn" id="maps-msg"></span>
+      </fieldset>
+
+      <fieldset id="plot-fs">
+        <legend>Terrain <small style="font-weight:400;color:var(--muted)">(facultatif, pour dessiner le plan)</small></legend>
+        <div class="row">
+          <label>Façade (m) <input id="front" type="number" step="0.01"></label>
+          <label>Profondeur (m) <input id="depth" type="number" step="0.01"></label>
+        </div>
+      </fieldset>
+    </form>
+  </div>
+
+  <div class="side">
+    <div class="box"><h3>Aperçu de la carte</h3><div id="preview"></div></div>
+    <div class="box">
+      <h3>Résultat</h3>
+      <pre id="out"></pre>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn btn-navy btn-sm" id="copy" type="button">Copier</button>
+        <button class="btn btn-ghost btn-sm" id="copyall" type="button">Copier le fichier complet</button>
+      </div>
+      <div class="ok" id="copied" role="status"></div>
+    </div>
+    <div class="box">
+      <h3>Mise en ligne</h3>
+      <ol class="steps">
+        <li>Déposez les photos dans le dossier indiqué.</li>
+        <li>Remplacez <code>data/listings.json</code> par « fichier complet ».</li>
+        <li>Publiez : la page est en ligne à l’adresse <b id="url">bien.html?b=…</b></li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<script src="assets/site.js"></script>
+<script>
+(async () => {
+  const S = window.Site, $ = id => document.getElementById(id);
+  const data = await S.load();
+  $('top').outerHTML = S.topbar(data.agent, `<a class="btn btn-ghost btn-sm" href="index.html">Voir le site</a>`);
+  data.listings.forEach(l => $('edit').insertAdjacentHTML('beforeend', `<option value="${S.esc(l.slug)}">${S.esc(l.ref)} · ${S.esc(l.title)}</option>`));
+
+  const slugify = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+  const nextRef = () => {
+    const n = Math.max(0, ...data.listings.map(l => parseInt(String(l.ref).replace(/\D/g, ''), 10) || 0)) + 1;
+    return 'ZI-' + String(n).padStart(3, '0');
+  };
+  const num = id => { const v = $(id).value.trim(); return v === '' ? null : Number(v); };
+  const AUTO = ['Superficie', 'Surface', 'Pièces', 'Prix au m²', 'Façade', 'Profondeur'];
+  let editing = null;
+
+  function parseMaps(){
+    const v = $('maps').value.trim(); $('maps-msg').textContent = '';
+    if (!v) return;
+    const m = v.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) || v.match(/[?&](?:q|query|ll)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/) || v.match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/);
+    if (m){ $('lat').value = (+m[1]).toFixed(6); $('lng').value = (+m[2]).toFixed(6); }
+    else $('maps-msg').textContent = 'Coordonnées introuvables dans ce lien. Sur Google Maps, faites un appui long sur le lieu puis copiez les chiffres affichés.';
+  }
+
+  function build(){
+    const title = $('title').value.trim(), city = $('city').value.trim();
+    let slug = editing ? editing.slug : (slugify(`${title} ${city}`) || 'nouveau-bien');
+    if (!editing) { const base = slug; let k = 2; while (data.listings.some(x => x.slug === slug)) slug = `${base}-${k++}`; }
+    const surface = num('surface'), amount = num('amount'), unit = $('unit').value;
+    const specs = [];
+    if (surface) specs.push({label: $('type').value === 'Terrain' ? 'Superficie' : 'Surface', value: `${S.nf(surface)} m²`});
+    if ($('rooms').value.trim()) specs.push({label: 'Pièces', value: $('rooms').value.trim()});
+    if (num('front')) specs.push({label: 'Façade', value: `${String(num('front')).replace('.', ',')} m`});
+    if (num('depth')) specs.push({label: 'Profondeur', value: `${String(num('depth')).replace('.', ',')} m`});
+    if (unit === 'm2' && amount && !$('onRequest').checked) specs.push({label: 'Prix au m²', value: `${S.nf(amount)} DT`});
+    $('extra').value.split('\n').map(x => x.trim()).filter(Boolean).forEach(line => {
+      const i = line.indexOf(':'); if (i > 0) specs.push({label: line.slice(0, i).trim(), value: line.slice(i + 1).trim()});
+    });
+    const lat = num('lat'), lng = num('lng');
+    const l = {
+      slug, ref: editing ? editing.ref : nextRef(), status: $('status').value,
+      transaction: $('transaction').value, type: $('type').value,
+      title, city, area: $('area').value.trim() || city, headline: $('headline').value.trim(),
+      description: $('description').value.split(/\n\s*\n/).map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean),
+      price: $('onRequest').checked || !amount ? {onRequest: true, unit} : {amount, unit},
+      surface, rooms: $('rooms').value.trim() || null, specs,
+      features: $('features').value.split(',').map(x => x.trim()).filter(Boolean),
+      photos: $('photos').value.split('\n').map(x => x.trim()).filter(Boolean).map(x => x.includes('/') ? x : `biens/${slug}/${x}`),
+      plot: num('front') && num('depth') ? {front: num('front'), depth: num('depth')} : null,
+      location: lat !== null && lng !== null ? {lat, lng, radius: 400, exact: $('exact').checked} : null,
+      links: editing ? editing.links || [] : [],
+      date: editing ? editing.date : new Date().toISOString().slice(0, 10),
+    };
+    $('folder').textContent = `biens/${slug}/`;
+    $('url').textContent = `bien.html?b=${slug}`;
+    $('out').textContent = JSON.stringify(l, null, 2);
+    $('preview').innerHTML = title ? S.card(l).replace(/href="[^"]*"/, 'href="#" onclick="return false"') : '<p class="note">Saisissez un titre pour voir l’aperçu.</p>';
+    $('plot-fs').hidden = $('type').value !== 'Terrain';
+    return l;
+  }
+
+  function load(l){
+    editing = l;
+    const set = (id, v) => { $(id).value = v ?? ''; };
+    set('transaction', l.transaction); set('type', l.type); set('status', l.status);
+    set('title', l.title); set('city', l.city); set('area', l.area === l.city ? '' : l.area); set('headline', l.headline);
+    set('description', (l.description || []).join('\n\n'));
+    set('amount', l.price && l.price.amount); set('unit', (l.price && l.price.unit) || 'total'); $('onRequest').checked = !!(l.price && l.price.onRequest);
+    set('surface', l.surface); set('rooms', l.rooms);
+    set('extra', (l.specs || []).filter(s => !AUTO.includes(s.label)).map(s => `${s.label} : ${s.value}`).join('\n'));
+    set('features', (l.features || []).join(', '));
+    set('photos', (l.photos || []).join('\n'));
+    set('lat', l.location && l.location.lat); set('lng', l.location && l.location.lng); $('exact').checked = !!(l.location && l.location.exact);
+    set('front', l.plot && l.plot.front); set('depth', l.plot && l.plot.depth); set('maps', '');
+    build();
+  }
+
+  $('edit').onchange = () => {
+    const l = data.listings.find(x => x.slug === $('edit').value);
+    if (l) load(l); else { editing = null; $('f').reset(); build(); }
+  };
+  $('maps').addEventListener('change', () => { parseMaps(); build(); });
+  $('f').addEventListener('input', build);
+
+  const copy = async (text) => {
+    try { await navigator.clipboard.writeText(text); $('copied').textContent = 'Copié dans le presse-papiers.'; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents($('out')); getSelection().removeAllRanges(); getSelection().addRange(r); $('copied').textContent = 'Sélectionné : copiez avec Ctrl+C.'; }
+  };
+  $('copy').onclick = () => copy($('out').textContent);
+  $('copyall').onclick = () => {
+    const l = build();
+    const listings = editing ? data.listings.map(x => x.slug === editing.slug ? l : x) : [...data.listings, l];
+    copy(JSON.stringify({...data, listings}, null, 2));
+  };
+
+  // exemple pré-rempli pour montrer le fonctionnement
+  $('title').value = 'Appartement S+2 lumineux'; $('city').value = 'La Marsa'; $('type').value = 'Appartement';
+  $('description').value = 'Exemple : appartement S+2 au 2e étage, proche des commerces.\n\nRemplacez ce texte par la description du bien.';
+  $('amount').value = '420000'; $('surface').value = '110'; $('rooms').value = 'S+2';
+  build();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+{
+  "agent": {
+    "name": "Mariem Nasfi",
+    "title": "Conseillère en Immobilier",
+    "agency": "Zephyr Immo",
+    "initials": "MN",
+    "phone": "21626539914",
+    "phoneDisplay": "26 539 914",
+    "tally": "https://tally.so/r/4aKQLB",
+    "instagram": "https://www.instagram.com/mariem.nasfi.zephyrimmo/",
+    "tagline": "Je comprends vos besoins et vous accompagne à chaque étape de votre projet."
+  },
+  "listings": [
+    {
+      "slug": "terrain-gammarth",
+      "ref": "ZI-001",
+      "status": "disponible",
+      "transaction": "vente",
+      "type": "Terrain",
+      "title": "Terrain de 904 m² avec vue sur le Grand Tunis",
+      "city": "Gammarth",
+      "area": "Hauteurs de Gammarth",
+      "headline": "Votre villa, face au Grand Tunis.",
+      "description": [
+        "Magnifique terrain idéalement situé sur les hauteurs de Gammarth, bénéficiant d’un emplacement privilégié et d’une belle vue dégagée sur le Grand Tunis.",
+        "D’une superficie de 904 m², ce terrain offre de belles possibilités de construction pour concrétiser votre projet de villa dans un cadre agréable et recherché."
+      ],
+      "price": { "amount": 3400, "unit": "m2" },
+      "surface": 904,
+      "rooms": null,
+      "specs": [
+        { "label": "Superficie", "value": "904 m²" },
+        { "label": "Façade", "value": "17,35 m" },
+        { "label": "Profondeur", "value": "42,20 m" },
+        { "label": "Prix au m²", "value": "3 400 DT" }
+      ],
+      "features": ["Vue dégagée", "Quartier résidentiel", "Idéal villa", "Voie goudronnée"],
+      "photos": ["biens/terrain-gammarth/vue.jpg"],
+      "plot": { "front": 17.35, "depth": 42.2 },
+      "location": { "lat": 36.8985, "lng": 10.3070, "radius": 420, "exact": false },
+      "links": [
+        { "label": "Voir le terrain en 3D avec une villa", "href": "visualisation.html" },
+        { "label": "Survoler le quartier (satellite 3D)", "href": "vue-reelle.html" }
+      ],
+      "date": "2026-11-28"
+    },
+    {
+      "slug": "duplex-la-marsa",
+      "ref": "ZI-002",
+      "status": "disponible",
+      "transaction": "location",
+      "type": "Duplex",
+      "title": "Duplex S+3 à louer",
+      "city": "La Marsa",
+      "area": "La Marsa",
+      "headline": "Un duplex S+3 à La Marsa.",
+      "description": [
+        "Duplex S+3 à louer à La Marsa, avec cuisine équipée aux finitions contemporaines.",
+        "Contactez-moi pour le loyer, la surface et les disponibilités de visite."
+      ],
+      "price": { "onRequest": true, "unit": "mois" },
+      "surface": null,
+      "rooms": "S+3",
+      "specs": [
+        { "label": "Type", "value": "Duplex" },
+        { "label": "Pièces", "value": "S+3" },
+        { "label": "Ville", "value": "La Marsa" }
+      ],
+      "features": ["Cuisine équipée"],
+      "photos": ["biens/duplex-la-marsa/cuisine.jpg"],
+      "plot": null,
+      "location": { "lat": 36.8782, "lng": 10.3247, "radius": 900, "exact": false },
+      "links": [],
+      "date": "2026-11-25"
+    }
+  ]
+}

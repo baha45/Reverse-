@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Biens à vendre et à louer · Mariem Nasfi</title>
+<meta name="description" content="Terrains, appartements et villas à vendre et à louer à Gammarth, La Marsa et dans le Grand Tunis.">
+<meta property="og:title" content="Mariem Nasfi · Biens à vendre et à louer">
+<meta property="og:image" content="biens/terrain-gammarth/vue.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.hub-hero{padding:44px 0 26px}
+.hub-hero h1{font-size:clamp(32px,5.4vw,56px);line-height:1.04;color:var(--navy);margin:10px 0 12px;max-width:760px}
+.counts{display:flex;flex-wrap:wrap;gap:26px;margin-top:22px}
+.counts b{display:block;font-size:26px;color:var(--navy);font-variant-numeric:tabular-nums}
+.counts small{color:var(--muted);font-size:13px}
+.toolbar{position:sticky;top:64px;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:26px}
+.toolbar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.search{flex:1 1 220px;max-width:340px;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font:500 14px Inter,sans-serif;background:var(--soft)}
+select.chip{appearance:none;padding-right:30px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235b6478' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center}
+section{padding:10px 0 56px}
+.result-n{color:var(--muted);font-size:14px;margin-bottom:14px}
+.ask{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;background:var(--sand);border-radius:24px;padding:30px 32px;margin-top:40px}
+.ask h3{font-size:22px;color:var(--navy)}
+.ask p{color:var(--muted);margin-top:4px}
+@media (max-width:640px){ .ask{grid-template-columns:1fr} .toolbar{top:64px} }
+</style>
+</head>
+<body>
+<div id="top"></div>
+
+<div class="wrap hub-hero">
+  <div class="eyebrow">Gammarth · La Marsa · Grand Tunis</div>
+  <h1 class="serif" id="hub-title">Trouvez le bien qui vous ressemble.</h1>
+  <p class="sub" id="hub-sub">Terrains, appartements et villas sélectionnés, avec toutes les informations utiles et une réponse rapide sur WhatsApp.</p>
+  <div class="counts" id="counts"></div>
+</div>
+
+<div class="toolbar"><div class="wrap">
+  <div class="chips" id="tx">
+    <button class="chip on" data-tx="">Tout</button>
+    <button class="chip" data-tx="vente">À vendre</button>
+    <button class="chip" data-tx="location">À louer</button>
+  </div>
+  <div class="chips">
+    <select class="chip" id="type" aria-label="Type de bien"><option value="">Tous les types</option></select>
+    <input class="search" id="q" type="search" placeholder="Ville, quartier, référence…" aria-label="Rechercher">
+  </div>
+</div></div>
+
+<section><div class="wrap">
+  <div class="result-n" id="n"></div>
+  <div class="grid" id="grid"></div>
+
+  <div id="closed-wrap" hidden>
+    <h2 class="serif" style="margin-top:56px">Vendus &amp; loués récemment</h2>
+    <p class="sub" style="margin-bottom:22px">Quelques biens accompagnés jusqu’à la signature.</p>
+    <div class="grid" id="closed"></div>
+  </div>
+
+  <div class="ask">
+    <div>
+      <h3 class="serif">Vous ne trouvez pas votre bien ?</h3>
+      <p>Décrivez votre projet en 2 minutes, je vous propose des biens adaptés, y compris hors annonces.</p>
+    </div>
+    <a class="btn btn-navy" id="tally" href="#" target="_blank" rel="noopener">Décrire mon projet</a>
+  </div>
+</div></section>
+
+<div class="wrap" id="agent"></div>
+<footer><div class="wrap" id="foot"></div></footer>
+<a class="float-wa" id="fwa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"></a>
+
+<script src="assets/site.js"></script>
+<script>
+(async () => {
+  const S = window.Site;
+  let data;
+  try { data = await S.load(); }
+  catch (e) { document.getElementById('grid').innerHTML = `<div class="empty">${S.esc(e.message)}</div>`; return; }
+  const {agent, listings} = data;
+
+  document.getElementById('top').outerHTML = S.topbar(agent);
+  document.getElementById('agent').innerHTML = S.agentBlock(agent, null);
+  document.getElementById('tally').href = agent.tally;
+  document.getElementById('foot').textContent = `© ${new Date().getFullYear()} ${agent.name} · ${agent.title} · ${agent.agency} · Informations non contractuelles.`;
+  const fwa = document.getElementById('fwa'); fwa.href = S.waLink(agent, null); fwa.innerHTML = S.ICON.wa;
+
+  const open = listings.filter(l => !S.isClosed(l)).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  const closed = listings.filter(S.isClosed);
+  const nV = open.filter(l => l.transaction === 'vente').length, nL = open.filter(l => l.transaction === 'location').length;
+  document.getElementById('counts').innerHTML =
+    `<div><b>${nV}</b><small>à vendre</small></div><div><b>${nL}</b><small>à louer</small></div>` +
+    (closed.length ? `<div><b>${closed.length}</b><small>vendus / loués</small></div>` : '');
+
+  const typeSel = document.getElementById('type');
+  [...new Set(open.map(l => l.type))].sort().forEach(t => typeSel.insertAdjacentHTML('beforeend', `<option>${S.esc(t)}</option>`));
+
+  const state = {tx: '', type: '', q: ''};
+  try { Object.assign(state, JSON.parse(sessionStorage.getItem('hub') || '{}')); } catch (e) {}
+
+  function render(){
+    const q = state.q.trim().toLowerCase();
+    const list = open.filter(l =>
+      (!state.tx || l.transaction === state.tx) &&
+      (!state.type || l.type === state.type) &&
+      (!q || [l.title, l.city, l.area, l.ref, l.type, l.rooms].join(' ').toLowerCase().includes(q)));
+    document.getElementById('grid').innerHTML = list.length ? list.map(S.card).join('')
+      : `<div class="empty">Aucun bien ne correspond pour le moment. <a href="${S.esc(agent.tally)}" target="_blank" rel="noopener">Décrivez votre recherche</a> et je vous préviens dès qu’un bien arrive.</div>`;
+    document.getElementById('n').textContent = `${list.length} bien${list.length > 1 ? 's' : ''}`;
+    document.querySelectorAll('#tx .chip').forEach(b => b.classList.toggle('on', b.dataset.tx === state.tx));
+    typeSel.value = state.type; document.getElementById('q').value = state.q;
+    try { sessionStorage.setItem('hub', JSON.stringify(state)); } catch (e) {}
+  }
+  document.querySelectorAll('#tx .chip').forEach(b => b.onclick = () => { state.tx = b.dataset.tx; render(); });
+  typeSel.onchange = () => { state.type = typeSel.value; render(); };
+  document.getElementById('q').oninput = e => { state.q = e.target.value; render(); };
+  render();
+
+  if (closed.length){
+    document.getElementById('closed-wrap').hidden = false;
+    document.getElementById('closed').innerHTML = closed.map(S.card).join('');
+  }
+})();
+</script>
+</body>
+</html>
