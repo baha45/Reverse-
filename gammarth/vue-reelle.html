@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vue réelle 3D · Gammarth</title>
+<meta name="description" content="Survolez en 3D les hauteurs de Gammarth : imagerie satellite, relief et bâtiments réels, et la vue vers le lac et le Grand Tunis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+<style>
+:root{--navy:#16307a;--navy-2:#0f2259;--sky:#3d7be0;--ink:#141a2b;--muted:#5b6478;--line:#e3e6ee;--wa:#1fa855;--shadow:0 10px 30px -12px rgba(15,34,89,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#0b1430;-webkit-font-smoothing:antialiased;overflow:hidden}
+#map{position:fixed;inset:0}
+.serif{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+
+.top{position:fixed;top:14px;left:14px;right:14px;z-index:5;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
+.top > *{pointer-events:auto}
+.card{background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-radius:18px;box-shadow:var(--shadow)}
+.title{padding:14px 18px;max-width:380px}
+.title a{display:inline-flex;align-items:center;gap:6px;color:var(--navy);font-size:13px;font-weight:600;text-decoration:none;margin-bottom:6px}
+.title a svg{width:16px;height:16px}
+.title h1{font-size:22px;color:var(--navy);line-height:1.15}
+.title p{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.45}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:11px 18px;font:600 14px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:var(--shadow)}
+.btn svg{width:18px;height:18px}
+
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:30px;z-index:5;padding:6px;display:flex;gap:4px;max-width:calc(100% - 28px);overflow-x:auto;scrollbar-width:none}
+.dock button{flex:none;border:0;background:transparent;font:600 13px Inter,sans-serif;color:var(--muted);padding:11px 15px;border-radius:13px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.dock button svg{width:16px;height:16px}
+.dock button.on{background:var(--navy);color:#fff}
+.dock button:not(.on):hover{background:#eef2fa;color:var(--navy)}
+
+.caption{position:fixed;left:14px;bottom:98px;z-index:5;padding:12px 16px;max-width:340px;font-size:13px;color:var(--muted);line-height:1.5;transition:opacity .3s}
+.caption b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+
+.loading{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#0b1430;color:#fff;transition:opacity .6s}
+.loading.done{opacity:0;pointer-events:none}
+.loading div{text-align:center}
+.spin{width:42px;height:42px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:#fff;margin:0 auto 14px;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+
+.place{width:max-content;background:#fff;color:var(--navy);font:600 12px Inter,sans-serif;padding:5px 10px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.3);white-space:nowrap;display:flex;align-items:center;gap:6px}
+.place i{width:7px;height:7px;border-radius:50%;background:var(--sky)}
+.zone{width:max-content;background:var(--navy);color:#fff;font:700 13px Inter,sans-serif;padding:8px 13px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.4);white-space:nowrap;position:relative}
+.zone::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:var(--navy);transform:translateX(-50%) rotate(45deg);border-radius:2px}
+.zone small{display:block;font-weight:500;opacity:.8;font-size:11px}
+.maplibregl-ctrl-attrib{font-size:10px}
+
+@media (max-width:640px){
+  .title{max-width:none;flex:1}
+  .title h1{font-size:18px}
+  .title p{display:none}
+  .top .btn span{display:none}
+  .top .btn{padding:11px}
+  .caption{right:14px;max-width:none;bottom:92px}
+  .dock button{padding:10px 12px;font-size:12px}
+  .maplibregl-ctrl-top-right{top:110px}
+}
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div class="loading" id="loading"><div><div class="spin"></div><div class="serif" style="font-size:20px">Chargement de la vue 3D…</div><div style="opacity:.7;font-size:13px;margin-top:6px">Imagerie satellite &amp; relief réels</div></div></div>
+
+<div class="top">
+  <div class="card title">
+    <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>Retour à l’annonce</a>
+    <h1 class="serif">Les hauteurs de Gammarth, en vrai.</h1>
+    <p>Imagerie satellite, relief et bâtiments réels. Faites pivoter avec deux doigts ou clic droit.</p>
+  </div>
+  <a class="btn btn-wa" id="wa" href="#" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.9-1.5-4-3.4-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+    <span>Visiter</span>
+  </a>
+</div>
+
+<div class="card caption" id="caption"></div>
+
+<div class="card dock" id="dock">
+  <button data-v="view" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></svg>La vue</button>
+  <button data-v="tour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Survol</button>
+  <button data-v="hill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20l6-10 4 6 3-4 5 8z"/></svg>La colline</button>
+  <button data-v="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>Vue du ciel</button>
+</div>
+
+<script src="vendor/maplibre/maplibre-gl.js"></script>
+<script>
+/* ===== Paramètres =====
+   ZONE : secteur du terrain, sur le versant ouest de la colline de Gammarth (relief réel ≈ 60–90 m),
+   orienté vers le lac et le Grand Tunis. Remplacez par la position GPS exacte du terrain si connue
+   et passez EXACT à true pour afficher un repère précis au lieu du secteur. */
+const LISTING = {
+  zone: [10.3070, 36.8985],   // [lng, lat]
+  radius: 420,                // m
+  exact: false,
+  phone: '21626539914',
+  message: "Bonjour Mariem, j'ai vu la vue 3D des hauteurs de Gammarth. J'aimerais visiter le terrain de 904 m²."
+};
+const PLACES = [
+  ['Lac de Tunis', [10.2560, 36.8330]],
+  ['Centre de Tunis', [10.1815, 36.8008]],
+  ['La Marsa', [10.3247, 36.8782]],
+  ['Sidi Bou Saïd', [10.3416, 36.8687]],
+  ['Aéroport Tunis-Carthage', [10.2272, 36.8510]],
+  ['Plage de Gammarth', [10.2935, 36.9175]],
+];
+
+document.getElementById('wa').href = `https://wa.me/${LISTING.phone}?text=${encodeURIComponent(LISTING.message)}`;
+
+function circle([lng, lat], r, n = 72){
+  const c = [], dLat = r / 111320, dLng = r / (111320 * Math.cos(lat * Math.PI / 180));
+  for (let i = 0; i <= n; i++){ const a = i / n * 2 * Math.PI; c.push([lng + dLng * Math.cos(a), lat + dLat * Math.sin(a)]); }
+  return {type:'Feature', geometry:{type:'Polygon', coordinates:[c]}};
+}
+
+const map = new maplibregl.Map({
+  container: 'map',
+  attributionControl: {compact: true},
+  maxPitch: 85,
+  center: LISTING.zone, zoom: 14, pitch: 70, bearing: -125,
+  style: {
+    version: 8,
+    sources: {
+      sat: {type:'raster', tileSize:256, maxzoom:19,
+        tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+        attribution:'Imagerie © Esri, Maxar, Earthstar Geographics'},
+      dem: {type:'raster-dem', encoding:'terrarium', tileSize:256, maxzoom:15,
+        tiles:['https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png'],
+        attribution:'Relief © Mapzen, AWS Terrain Tiles'},
+      dem2: {type:'raster-dem', encoding:'terrarium', tileSize:256, maxzoom:15,
+        tiles:['https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png']},
+      omt: {type:'vector', url:'https://tiles.openfreemap.org/planet',
+        attribution:'© OpenMapTiles © OpenStreetMap'},
+      zone: {type:'geojson', data: circle(LISTING.zone, LISTING.radius)},
+    },
+    layers: [
+      {id:'sat', type:'raster', source:'sat', paint:{'raster-saturation':0.08, 'raster-contrast':0.06}},
+      {id:'shade', type:'hillshade', source:'dem2', paint:{'hillshade-exaggeration':0.25, 'hillshade-shadow-color':'#1b2440'}},
+      {id:'zone-fill', type:'fill', source:'zone', paint:{'fill-color':'#3d7be0', 'fill-opacity':0.22}},
+      {id:'zone-line', type:'line', source:'zone', paint:{'line-color':'#ffffff', 'line-width':2.5, 'line-dasharray':[2,1.5]}},
+      {id:'buildings', type:'fill-extrusion', source:'omt', 'source-layer':'building', minzoom:13,
+        paint:{
+          'fill-extrusion-color':'#f1ece2',
+          'fill-extrusion-height':['min', ['coalesce', ['get','render_height'], 7], 45],
+          'fill-extrusion-base':['min', ['coalesce', ['get','render_min_height'], 0], 40],
+          'fill-extrusion-opacity':['interpolate', ['linear'], ['zoom'], 13, 0, 14.5, 0.85]
+        }},
+    ],
+    terrain: {source:'dem', exaggeration:1.5},
+    sky: {
+      'sky-color':'#5d9be6', 'horizon-color':'#dcebfa', 'fog-color':'#e6eef7',
+      'sky-horizon-blend':0.6, 'horizon-fog-blend':0.7, 'fog-ground-blend':0.25,
+      'atmosphere-blend':['interpolate',['linear'],['zoom'],0,1,12,1,16,0.4]
+    }
+  }
+});
+window.map = map;
+map.addControl(new maplibregl.NavigationControl({visualizePitch:true}), 'top-right');
+map.scrollZoom.setWheelZoomRate(1/300);
+
+/* repères */
+const el = (cls, html) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; return d; };
+new maplibregl.Marker({element: el('zone', LISTING.exact ? 'Terrain · 904 m²' : 'Terrain · 904 m²<small>Secteur, emplacement exact à la visite</small>'), anchor:'bottom', offset:[0,-6]})
+  .setLngLat(LISTING.zone).addTo(map);
+PLACES.forEach(([n, ll]) => new maplibregl.Marker({element: el('place', `<i></i>${n}`), anchor:'bottom'}).setLngLat(ll).addTo(map));
+
+/* vues */
+const CAP = {
+  view: ['La vue depuis le secteur', 'Le regard porte au-dessus des villas vers le lac de Tunis et la ville. Relief et imagerie satellite réels.'],
+  tour: ['Survol du quartier', 'Un tour complet autour des hauteurs de Gammarth, quartier résidentiel de villas entre mer et lac.'],
+  hill: ['La colline de Gammarth', 'Le secteur se situe sur le versant ouest, à environ 60–90 m d’altitude, au-dessus de la plaine et du lac.'],
+  top: ['Vue du ciel', 'Le secteur du terrain (cercle) et les repères alentour : La Marsa, Sidi Bou Saïd, le lac et l’aéroport.'],
+};
+let spinning = false, spinBearing = 0;
+function setCap(k){ document.getElementById('caption').innerHTML = `<b>${CAP[k][0]}</b>${CAP[k][1]}`; }
+function lookFrom(fromLL, fromAltAboveGround, toLL, toAlt, opts = {}){
+  const ground = map.queryTerrainElevation(fromLL) ?? 70;
+  const cam = map.calculateCameraOptionsFromTo(
+    new maplibregl.LngLat(...fromLL), ground + fromAltAboveGround,
+    new maplibregl.LngLat(...toLL), toAlt);
+  map.flyTo({...cam, duration: opts.duration ?? 3500, essential: true, curve: 1.2});
+}
+function go(k){
+  spinning = false;
+  document.querySelectorAll('#dock button').forEach(b => b.classList.toggle('on', b.dataset.v === k));
+  setCap(k);
+  const z = LISTING.zone;
+  if (k === 'view') lookFrom(z, 14, [10.2450, 36.8330], 0);
+  if (k === 'hill') lookFrom([10.281, 36.884], 260, [10.309, 36.8985], 70);
+  if (k === 'top') map.flyTo({center:[10.285, 36.879], zoom: map.getContainer().clientWidth < 640 ? 11.7 : 12.4, pitch: 0, bearing: 0, duration: 3000});
+  if (k === 'tour'){
+    map.flyTo({center: z, zoom: 15.4, pitch: 72, bearing: map.getBearing(), duration: 2200});
+    map.once('moveend', () => { spinning = true; spinBearing = map.getBearing(); requestAnimationFrame(spin); });
+  }
+}
+function spin(){
+  if (!spinning) return;
+  spinBearing = (spinBearing + 0.08) % 360;
+  map.jumpTo({bearing: spinBearing});
+  requestAnimationFrame(spin);
+}
+map.on('mousedown', () => spinning = false);
+map.on('touchstart', () => spinning = false);
+document.querySelectorAll('#dock button').forEach(b => b.onclick = () => go(b.dataset.v));
+
+map.on('load', () => {
+  setCap('view');
+  // attendre le relief avant de calculer la caméra
+  const start = () => { go('view'); setTimeout(() => document.getElementById('loading').classList.add('done'), 600); };
+  if (map.isSourceLoaded('dem')) start(); else map.once('idle', start);
+  window.__ready = true;
+});
+setTimeout(() => document.getElementById('loading').classList.add('done'), 12000); // filet de sécurité
+map.on('error', e => console.warn('map', e && e.error && e.error.message));
+</script>
+</body>
+</html>
