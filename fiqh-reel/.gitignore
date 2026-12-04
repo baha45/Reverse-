@@ -1,0 +1,10 @@
+node_modules/
+footage/*.mp4
+blender/render/
+build/cap_png/
+build/*.png
+build/frames.txt
+build/filter.txt
+build/n.txt
+*.mp4
+*.blend1
