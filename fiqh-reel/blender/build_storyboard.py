@@ -1,4 +1,4 @@
-"""Grey 3D storyboard for the prayer-rows reel (Blender 5.2, bpy).  python3 build_storyboard.py  -> storyboard_grey.blend
+"""Low-poly grey 3D storyboard for the prayer-rows reel (Blender 5.2, bpy).  python3 build_storyboard.py  -> storyboard_grey.blend
 One continuous scene, 49.6 s at 30 fps. Qibla is +Y; the imam's right is +X (screen right, seen from behind).
 Collections: SET / FIGURES / MARKS. Every figure has a root empty named in UPPERCASE: move that."""
 import bpy, math, os
@@ -17,7 +17,7 @@ def mat(name, v, rough=0.9):
 M = dict(floor=mat("floor", 0.62), carpet=mat("carpet", 0.42), wall=mat("wall", 0.5), fig=mat("figure", 0.6), imam=mat("imam", 0.09),
          woman=mat("woman", 0.3), child=mat("child", 0.6), mark=mat("mark", 0.03), ring=mat("ring", 0.9), ball=mat("ball", 0.2))
 
-def put(o, c, parent=None, m=None, smooth=True):
+def put(o, c, parent=None, m=None, smooth=False):  # low poly: flat faces by default
     for old in list(o.users_collection): old.objects.unlink(o)
     COL[c].objects.link(o)
     if parent: o.parent = parent
@@ -28,9 +28,9 @@ def put(o, c, parent=None, m=None, smooth=True):
 def empty(name, loc, c, parent=None):
     e = bpy.data.objects.new(name, None); e.empty_display_size = 0.2; e.location = loc; COL[c].objects.link(e); e.parent = parent; return e
 def cyl(name, loc, r, h, c, parent=None, m="fig", rot=(0, 0, 0)):
-    bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=r, depth=h, location=loc, rotation=rot); o = bpy.context.object; o.name = name; return put(o, c, parent, m)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=r, depth=h, location=loc, rotation=rot); o = bpy.context.object; o.name = name; return put(o, c, parent, m)
 def sph(name, loc, r, c, parent=None, m="fig", sc=(1, 1, 1)):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=r, location=loc); o = bpy.context.object; o.name = name; o.scale = sc; return put(o, c, parent, m)
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=r, location=loc); o = bpy.context.object; o.name = name; o.scale = sc; return put(o, c, parent, m)
 def box(name, loc, size, c, parent=None, m="mark", rot=(0, 0, 0)):
     bpy.ops.mesh.primitive_cube_add(size=1, location=loc, rotation=rot); o = bpy.context.object; o.name = name; o.scale = size; return put(o, c, parent, m, False)
 def key(o, prop, t, value=None):
@@ -40,8 +40,7 @@ def key(o, prop, t, value=None):
 # ---------- set
 box("Floor", (0, 0, -0.05), (40, 40, 0.1), "SET", m="floor"); box("Carpet", (0, 0.1, 0.005), (5.2, 6.2, 0.02), "SET", m="carpet")
 box("Qibla_wall", (0, 3.6, 1.2), (5.2, 0.2, 2.4), "SET", m="wall"); box("Mihrab", (0, 3.48, 0.8), (1.1, 0.1, 1.6), "SET", m="carpet")
-a = cyl("Mihrab_arch", (0, 3.47, 1.6), 0.55, 0.13, "SET", m="carpet", rot=(math.radians(90), 0, 0))
-for p_ in a.data.polygons: p_.use_smooth = False
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.55, depth=0.13, location=(0, 3.47, 1.6), rotation=(math.radians(90), 0, 0)); put(bpy.context.object, "SET", None, "carpet").name = "Mihrab_arch"
 
 # ---------- figures
 FIG = {}
@@ -49,7 +48,7 @@ def figure(name, x, y, kind="man", scale=1.0):
     m = dict(man="fig", imam="imam", woman="woman", child="child")[kind]
     root = empty(name.upper(), (x, y, 0), "FIGURES"); root.scale = (scale,) * 3
     if kind == "woman":
-        bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=0.3, radius2=0.1, depth=0.6, location=(0, 0, 0.3)); put(bpy.context.object, "FIGURES", root, m).name = name + "_dress"
+        bpy.ops.mesh.primitive_cone_add(vertices=7, radius1=0.3, radius2=0.1, depth=0.6, location=(0, 0, 0.3)); put(bpy.context.object, "FIGURES", root, m).name = name + "_dress"
     else:
         for sx in (-1, 1): cyl(f"{name}_leg{sx}", (sx * 0.09, 0, 0.275), 0.04, 0.55, "FIGURES", root, m)
     up = empty(name + "_upper", (0, 0, 0.55), "FIGURES", root)
@@ -87,7 +86,7 @@ def mark_pop(o, t_in, t_out, d=0.25):
     s = tuple(o.scale); key(o, "scale", 0, (0.001,) * 3); key(o, "scale", t_in, (0.001,) * 3); key(o, "scale", t_in + d, s)
     if t_out: key(o, "scale", t_out, s); key(o, "scale", t_out + d, (0.001,) * 3)
 def ring(name, x, y, t_in, t_out):
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.3, minor_radius=0.03, location=(x, y, 0.04)); o = put(bpy.context.object, "MARKS", None, "ring"); o.name = name; mark_pop(o, t_in, t_out); return o
+    bpy.ops.mesh.primitive_torus_add(major_segments=10, minor_segments=4, major_radius=0.3, minor_radius=0.035, location=(x, y, 0.04)); o = put(bpy.context.object, "MARKS", None, "ring"); o.name = name; mark_pop(o, t_in, t_out); return o
 def row_line(name, y, t_in, t_out, w=2.2):
     o = box(name, (0, y - 0.28, 0.03), (w, 0.07, 0.03), "MARKS", m="ring"); mark_pop(o, t_in, t_out); return o
 
@@ -108,7 +107,7 @@ figure("man_d", -1.3, -1.8); figure("wife", 1.3, -1.8, "woman"); show("man_d", 1
 walk("man_d", 16.5, 17.5, *RIGHT); walk("wife", 17.5, 18.5, 0, -0.3)
 heart = empty("HEART", (0, 0.5, 2.05), "MARKS")
 for sx in (-1, 1): sph(f"heart_{sx}", (sx * 0.085, 0, 0.06), 0.11, "MARKS", heart, "mark")
-bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=0.185, radius2=0, depth=0.26, location=(0, 0, -0.1), rotation=(math.pi, 0, 0)); put(bpy.context.object, "MARKS", heart, "mark").name = "heart_tip"
+bpy.ops.mesh.primitive_cone_add(vertices=6, radius1=0.185, radius2=0, depth=0.26, location=(0, 0, -0.1), rotation=(math.pi, 0, 0)); put(bpy.context.object, "MARKS", heart, "mark").name = "heart_tip"
 mark_pop(heart, 18.7, 20.2); hide("man_d", 20.5); hide("wife", 20.5)
 # 20.5-30  an adult and a boy behind you: both stand behind you if the boy understands
 figure("adult", -1.3, -1.8); figure("boy", 1.3, -1.8, "child", 0.6); show("adult", 22.0); show("boy", 23.0)
@@ -121,7 +120,7 @@ key(ball, "location", 32.3, (1.1, -0.5, 0.12)); key(ball, "location", 33.4, (1.7
 takbir("imam", 34.0, 35.4); takbir("adult", 34.1, 35.5)
 r = FIG["boy"]["root"]
 for t, p in ((35.6, (0.45, 0, 0)), (36.1, (-0.2, -0.1, 0.55)), (36.5, (-0.75, 0.15, 0)), (37.0, (-0.2, 0.9, 0)), (37.5, (0.25, 1.2, 0.6)), (37.9, (0.6, 0.7, 0)), (38.4, (0.45, 0.1, 0.3)), (38.8, (0.45, 0, 0))): key(r, "location", t, p)
-xm = empty("NO_MARK", (0, -0.1, 1.75), "MARKS")
+xm = empty("NO_MARK", (0.45, -0.15, 1.15), "MARKS")  # above the boy
 for a in (0.785, -0.785): box(f"no_{a:.0f}{'a' if a > 0 else 'b'}", (0, 0, 0), (0.75, 0.07, 0.11), "MARKS", xm, "mark", (0, a, 0))
 mark_pop(xm, 39.0, 40.6)
 # 40-49.6  don't make a row with him: stand beside the imam; the boy can come as a third and play as he likes
@@ -136,7 +135,7 @@ w = bpy.data.worlds.new("World"); S.world = w; w.use_nodes = True; w.node_tree.n
 cd = bpy.data.cameras.new("Camera"); cd.lens = 42; cam = bpy.data.objects.new("Camera", cd); COL["SET"].objects.link(cam); S.camera = cam
 aim = empty("CAMERA_AIM", (0, 0.35, 0.5), "SET"); tr = cam.constraints.new("TRACK_TO"); tr.target = aim; tr.track_axis = "TRACK_NEGATIVE_Z"; tr.up_axis = "UP_Y"
 cam.location = (0, -4.9, 6.2); cam.keyframe_insert("location", frame=1); cam.location = (0.4, -4.6, 5.9); cam.keyframe_insert("location", frame=S.frame_end)
-R = S.render; R.resolution_x, R.resolution_y, R.resolution_percentage = 1440, 1094, 50; R.engine = "CYCLES"; S.cycles.device = "CPU"; S.cycles.samples = 8; S.cycles.max_bounces = 3
+R = S.render; R.resolution_x, R.resolution_y, R.resolution_percentage = 1440, 1094, 50; R.engine = "CYCLES"; S.cycles.device = "CPU"; S.cycles.samples = 4; S.cycles.max_bounces = 2
 try: S.cycles.use_denoising = True; S.view_settings.view_transform = "Standard"
 except Exception: pass
 R.image_settings.file_format = "PNG"; R.filepath = "//render/f_"
