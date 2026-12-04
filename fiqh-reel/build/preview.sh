@@ -1,6 +1,7 @@
 #!/bin/bash
-# Storyboard preview: speaker square on top, captions, grey 3D storyboard card.  bash build/preview.sh [out.mp4]
-set -e; cd "$(dirname "$0")/.."; OUT=${1:-preview_storyboard.mp4}; D=49.6
+# Reel preview: speaker square on top, captions, projection card.  bash build/preview.sh [out.mp4] [projection.mp4]
+# Without a projection video it uses the Blender storyboard frames in blender/render/.
+set -e; cd "$(dirname "$0")/.."; OUT=${1:-preview_storyboard.mp4}; PJ=$2; D=49.6
 python3 - <<'PY'
 import glob, os, json
 from PIL import Image, ImageDraw
@@ -9,7 +10,7 @@ def mask(w,h,r,n):
 def border(w,h,r,n,t=4):
     s=4; m=Image.new("RGBA",(w*s,h*s),(0,0,0,0)); ImageDraw.Draw(m).rounded_rectangle([t*s//2,t*s//2,w*s-1-t*s//2,h*s-1-t*s//2],r*s,outline=(255,255,255,255),width=t*s); m.resize((w,h),Image.LANCZOS).save(n)
 mask(380,380,40,"build/m_ch.png"); mask(1000,760,44,"build/m_pj.png"); border(384,384,42,"build/b_ch.png"); border(1004,764,46,"build/b_pj.png")
-fr=sorted(glob.glob("blender/render/f*.png")); n=[int(os.path.basename(f)[1:5]) for f in fr]
+fr=sorted(glob.glob("blender/render/f*.png")) or ["none"]; n=[int(os.path.basename(f)[1:5]) if f!="none" else 1 for f in fr]
 with open("build/frames.txt","w") as o:
     for i,f in enumerate(fr):
         nxt=n[i+1] if i+1<len(n) else 1489
@@ -24,6 +25,7 @@ for i,(a,b,_) in enumerate(d):
 open("build/filter.txt","w").write(";".join(f)); open("build/n.txt","w").write(str(len(d)))
 PY
 N=$(cat build/n.txt); IN=""; for i in $(seq 1 $N); do IN="$IN -loop 1 -t $D -r 30 -i build/cap_png/C$(printf %02d $i).png"; done
-ffmpeg -v error -y -i footage/source.mp4 -f concat -safe 0 -i build/frames.txt -loop 1 -t $D -r 30 -i build/m_ch.png -loop 1 -t $D -r 30 -i build/m_pj.png \
+if [ -n "$PJ" ]; then SRC="-i $PJ"; else SRC="-f concat -safe 0 -i build/frames.txt"; fi
+ffmpeg -v error -y -i footage/source.mp4 $SRC -loop 1 -t $D -r 30 -i build/m_ch.png -loop 1 -t $D -r 30 -i build/m_pj.png \
   -loop 1 -t $D -r 30 -i build/b_ch.png -loop 1 -t $D -r 30 -i build/b_pj.png $IN -filter_complex_script build/filter.txt -map "[v$N]" -map 0:a \
   -c:v libx264 -crf 19 -preset medium -pix_fmt yuv420p -c:a aac -b:a 160k -t $D -movflags +faststart "$OUT"; echo done

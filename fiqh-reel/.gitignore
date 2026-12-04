@@ -8,3 +8,6 @@ build/filter.txt
 build/n.txt
 *.mp4
 *.blend1
+.hyperframes/
+projection/.hyperframes/
+projection/node_modules/
