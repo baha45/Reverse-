@@ -1,0 +1,351 @@
+[
+  {
+    "ayah": 41,
+    "tabari": "خيرٌ لكم من التثاقل إلى الأرض إذا استنفرتم، والخلودِ إليها، والرضا بالقليل من متاع الحياة الدنيا عِوضًا من الآخرة",
+    "meaning": "Believers are told to march out in every condition, light or heavy, young or old, rich or poor, and to strive with wealth and self; that is better than clinging to the earth.",
+    "beats": [
+      {
+        "from": "",
+        "idea": "A mixed band of young, elderly and poor believers all set out together along the plain.",
+        "bg": "plain",
+        "els": [
+          {"id": "young", "type": "group", "look": "believer", "n": 3, "x": 22, "face": "right"},
+          {"id": "old", "type": "group", "look": "elder", "n": 2, "x": 46, "face": "right", "hold": "staff"},
+          {"id": "poor", "type": "group", "look": "poor", "n": 2, "x": 70, "face": "right"}
+        ],
+        "acts": [
+          {"at": 0.1, "who": "young", "do": "stand"},
+          {"at": 0.3, "who": "old", "do": "nod"},
+          {"at": 0.5, "who": "young", "do": "exit_right"},
+          {"at": 0.6, "who": "old", "do": "exit_right"},
+          {"at": 0.7, "who": "poor", "do": "exit_right"}
+        ]
+      },
+      {
+        "from": "وَجَاهِدُوا بِأَمْوَالِكُمْ وَأَنفُسِكُمْ",
+        "idea": "One believer hands over coins while another sits clinging to the ground; the marchers leave and the sitter is left behind.",
+        "bg": "desert",
+        "els": [
+          {"id": "giver", "type": "group", "look": "rich", "n": 1, "x": 25, "face": "right", "hold": "bag"},
+          {"id": "marchers", "type": "group", "look": "believer", "n": 3, "x": 50, "face": "right"},
+          {"id": "sitter", "type": "group", "look": "neutral", "n": 1, "x": 78, "face": "left"},
+          {"id": "gold", "type": "prop", "kind": "coins", "x": 38, "y": "ground"}
+        ],
+        "acts": [
+          {"at": 0.1, "who": "giver", "do": "give", "to": "marchers"},
+          {"at": 0.3, "who": "gold", "do": "glow"},
+          {"at": 0.4, "who": "sitter", "do": "sit"},
+          {"at": 0.6, "who": "marchers", "do": "exit_right"},
+          {"at": 0.8, "who": "sitter", "do": "hide_face"}
+        ]
+      }
+    ]
+  },
+  {
+    "ayah": 42,
+    "tabari": "ولكنك استنفرتهم إلى موضع بعيد، وكلفتهم سفرًا شاقًّا عليهم، لأنك استنهضتهم في وقت الحرّ، وزمان القَيْظ",
+    "meaning": "Had the call been to a near gain and an easy trip they would have followed, but the journey was far and in the heat, and they will swear falsely that they were unable.",
+    "beats": [
+      {
+        "from": "",
+        "idea": "Under a scorching sun a long empty path stretches away while the hypocrites sit down, unwilling to go.",
+        "bg": "desert",
+        "els": [
+          {"id": "heat", "type": "prop", "kind": "sun", "x": 50, "y": "sky", "size": "l"},
+          {"id": "road", "type": "prop", "kind": "path", "x": 80},
+          {"id": "stayers", "type": "group", "look": "hypocrite", "n": 3, "x": 28, "face": "right"}
+        ],
+        "acts": [
+          {"at": 0.1, "who": "heat", "do": "grow"},
+          {"at": 0.3, "who": "stayers", "do": "shake_no"},
+          {"at": 0.5, "who": "heat", "do": "pulse"},
+          {"at": 0.7, "who": "stayers", "do": "sit"}
+        ]
+      },
+      {
+        "from": "وَسَيَحْلِفُونَ بِاللَّهِ لَوِ",
+        "idea": "The same people swear an oath that they were unable, yet their dark core is revealed and a bag of means sits beside them.",
+        "bg": "town",
+        "els": [
+          {"id": "oathers", "type": "group", "look": "hypocrite", "n": 3, "x": 35, "face": "right"},
+          {"id": "means", "type": "prop", "kind": "bag", "x": 65},
+          {"id": "doubt", "type": "prop", "kind": "bubble", "sym": "x", "x": 80, "y": "mid"}
+        ],
+        "acts": [
+          {"at": 0.1, "who": "oathers", "do": "swear"},
+          {"at": 0.4, "who": "means", "do": "glow"},
+          {"at": 0.6, "who": "oathers", "do": "reveal"},
+          {"at": 0.75, "who": "doubt", "do": "pulse"}
+        ]
+      }
+    ]
+  },
+  {
+    "ayah": 43,
+    "tabari": "حتى تعرف مَن له العذر منهم في تخلفه، ومن لا عذر له منهم",
+    "meaning": "Permission to stay behind was given before it was clear who had a true excuse and who was lying; a gentle rebuke that he should have waited until the truthful were distinguished from the liars.",
+    "beats": [
+      {
+        "from": "",
+        "idea": "A sincere believing group and a hypocrite group stand apart; a beam of light spreads between them and exposes the hypocrites' dark core.",
+        "bg": "town",
+        "els": [
+          {"id": "truthful", "type": "group", "look": "believer", "n": 2, "x": 25, "face": "right"},
+          {"id": "liars", "type": "group", "look": "hypocrite", "n": 3, "x": 72, "face": "left"},
+          {"id": "clarity", "type": "prop", "kind": "light", "x": 50, "y": "sky"},
+          {"id": "query", "type": "prop", "kind": "bubble", "sym": "?", "x": 50, "y": "mid"}
+        ],
+        "acts": [
+          {"at": 0.1, "who": "query", "do": "pulse"},
+          {"at": 0.3, "who": "clarity", "do": "spread"},
+          {"at": 0.5, "who": "truthful", "do": "nod"},
+          {"at": 0.65, "who": "liars", "do": "reveal"},
+          {"at": 0.8, "who": "query", "do": "disappear"}
+        ]
+      }
+    ]
+  },
+  {
+    "ayah": 44,
+    "tabari": "فإنه لا يستأذنك في ذلك إلا منافق لا يؤمن بالله واليوم الآخر",
+    "meaning": "True believers never ask leave to avoid striving with their wealth and selves; asking to stay behind without excuse is a sign of hypocrites, and Allah knows the God-fearing.",
+    "beats": [
+      {
+        "from": "",
+        "idea": "Believers set off willingly with bags and banners without asking anyone, while a hypocrite group stays behind with a doubtful sign.",
+        "bg": "plain",
+        "els": [
+          {"id": "willing", "type": "group", "look": "believer", "n": 4, "x": 30, "face": "right", "hold": "banner"},
+          {"id": "askers", "type": "group", "look": "hypocrite", "n": 2, "x": 75, "face": "left"},
+          {"id": "nope", "type": "prop", "kind": "bubble", "sym": "x", "x": 60, "y": "mid"}
+        ],
+        "acts": [
+          {"at": 0.1, "who": "willing", "do": "raise_hands"},
+          {"at": 0.3, "who": "askers", "do": "whisper"},
+          {"at": 0.45, "who": "nope", "do": "pulse"},
+          {"at": 0.6, "who": "willing", "do": "exit_right"},
+          {"at": 0.8, "who": "askers", "do": "sit"}
+        ]
+      }
+    ]
+  },
+  {
+    "ayah": 45,
+    "tabari": "في شكهم متحيِّرون، وفي ظلمة الحيرة متردِّدون، لا يعرفون حقًّا من باطل",
+    "meaning": "Only those who do not truly believe in Allah and the Last Day ask to stay behind; their hearts are in doubt and they waver in their uncertainty.",
+    "beats": [
+      {
+        "from": "",
+        "idea": "In a dim void a hypocrite group paces back and forth, unable to choose, beside a doubting heart.",
+        "bg": "void",
+        "els": [
+          {"id": "waverers", "type": "group", "look": "hypocrite", "n": 3, "x": 35, "face": "right"},
+          {"id": "doubting", "type": "prop", "kind": "heart", "x": 70, "y": "mid"},
+          {"id": "unsure", "type": "prop", "kind": "bubble", "sym": "?", "x": 55, "y": "sky"}
+        ],
+        "acts": [
+          {"at": 0.1, "who": "waverers", "do": "walk", "to": 30},
+          {"at": 0.3, "who": "unsure", "do": "pulse"},
+          {"at": 0.45, "who": "waverers", "do": "turn"},
+          {"at": 0.55, "who": "waverers", "do": "walk", "to": 45},
+          {"at": 0.7, "who": "doubting", "do": "dim"},
+          {"at": 0.8, "who": "waverers", "do": "tremble"}
+        ]
+      }
+    ]
+  },
+  {
+    "ayah": 46,
+    "tabari": "فثقَّل عليهم الخروجَ حتى استخفُّوا القعودَ في منازلهم خِلافك، واستثقلوا السفر والخروج معك",
+    "meaning": "Had they truly wished to go they would have prepared for it, but Allah disliked their going, made it heavy for them, and they were told to sit with those who sit.",
+    "beats": [
+      {
+        "from": "",
+        "idea": "A hypocrite group stays idle with nothing prepared while an empty bag lies beside them.",
+        "bg": "town",
+        "els": [
+          {"id": "idlers", "type": "group", "look": "hypocrite", "n": 3, "x": 35, "face": "right"},
+          {"id": "nothing", "type": "prop", "kind": "bag", "x": 65, "size": "s"},
+          {"id": "no", "type": "prop", "kind": "cross", "x": 65, "y": "mid", "hidden": true}
+        ],
+        "acts": [
+          {"at": 0.2, "who": "idlers", "do": "shake_no"},
+          {"at": 0.4, "who": "no", "do": "appear"},
+          {"at": 0.6, "who": "idlers", "do": "sit"}
+        ]
+      },
+      {
+        "from": "وَلَٰكِن كَرِهَ اللَّهُ",
+        "idea": "Believers march out of the picture while the hypocrites are held back and sit among women, children and the weak.",
+        "bg": "camp",
+        "els": [
+          {"id": "goers", "type": "group", "look": "believer", "n": 3, "x": 20, "face": "right"},
+          {"id": "held", "type": "group", "look": "hypocrite", "n": 2, "x": 50, "face": "right"},
+          {"id": "weak", "type": "group", "look": "woman", "n": 2, "x": 75, "face": "left"},
+          {"id": "heavy", "type": "prop", "kind": "chain", "x": 60}
+        ],
+        "acts": [
+          {"at": 0.1, "who": "goers", "do": "exit_right"},
+          {"at": 0.35, "who": "heavy", "do": "glow"},
+          {"at": 0.5, "who": "held", "do": "sit"},
+          {"at": 0.7, "who": "weak", "do": "sit"}
+        ]
+      }
+    ]
+  },
+  {
+    "ayah": 47,
+    "tabari": "لم يزيدوكم بخروجهم فيكم إلا فسادًا وضرًّا",
+    "meaning": "Had the hypocrites marched with the believers they would only have added corruption, hurrying among their ranks to stir up discord, with some among the believers listening to them.",
+    "beats": [
+      {
+        "from": "",
+        "idea": "Hypocrites hurry in among a believing group and whisper, and the believers' unity begins to shake.",
+        "bg": "camp",
+        "els": [
+          {"id": "ranks", "type": "group", "look": "believer", "n": 4, "x": 25, "face": "right", "hold": "banner"},
+          {"id": "meddlers", "type": "group", "look": "hypocrite", "n": 2, "x": 75, "face": "left", "hidden": true},
+          {"id": "discord", "type": "prop", "kind": "bubble", "sym": "!", "x": 50, "y": "mid", "hidden": true}
+        ],
+        "acts": [
+          {"at": 0.1, "who": "meddlers", "do": "enter_right"},
+          {"at": 0.3, "who": "meddlers", "do": "walk", "to": 50},
+          {"at": 0.45, "who": "meddlers", "do": "whisper"},
+          {"at": 0.55, "who": "discord", "do": "appear"},
+          {"at": 0.75, "who": "ranks", "do": "tremble"}
+        ]
+      },
+      {
+        "from": "وَفِيكُم سَمَّاعُونَ لَهُمْ",
+        "idea": "A listener among the believers carries their talk across to a hypocrite group that waits.",
+        "bg": "night",
+        "els": [
+          {"id": "spy", "type": "group", "look": "neutral", "n": 1, "x": 30, "face": "right"},
+          {"id": "waiting", "type": "group", "look": "hypocrite", "n": 2, "x": 70, "face": "left"},
+          {"id": "news", "type": "prop", "kind": "bubble", "sym": "dots", "x": 50, "y": "mid", "hidden": true}
+        ],
+        "acts": [
+          {"at": 0.15, "who": "spy", "do": "whisper"},
+          {"at": 0.35, "who": "news", "do": "appear"},
+          {"at": 0.5, "who": "news", "do": "move", "to": 65},
+          {"at": 0.7, "who": "waiting", "do": "nod"}
+        ]
+      }
+    ]
+  },
+  {
+    "ayah": 48,
+    "tabari": "والمنافقون بظهور أمر الله ونصره إياك كارهون",
+    "meaning": "They had sought to sow discord before, as at Uhud when Ibn Ubayy withdrew with his people, and plotted against the message until the truth came and Allah's religion prevailed, to their dislike.",
+    "beats": [
+      {
+        "from": "",
+        "idea": "A hypocrite group turns away and leaves a standing believing group, scheming to divide them.",
+        "bg": "mountain",
+        "els": [
+          {"id": "steadfast", "type": "group", "look": "believer", "n": 4, "x": 30, "face": "right", "hold": "banner"},
+          {"id": "defectors", "type": "group", "look": "hypocrite", "n": 3, "x": 70, "face": "left"}
+        ],
+        "acts": [
+          {"at": 0.1, "who": "defectors", "do": "whisper"},
+          {"at": 0.4, "who": "defectors", "do": "turn_away"},
+          {"at": 0.6, "who": "defectors", "do": "exit_right"},
+          {"at": 0.75, "who": "steadfast", "do": "stand"}
+        ]
+      },
+      {
+        "from": "حَتَّىٰ جَاءَ الْحَقُّ وَظَهَرَ",
+        "idea": "Light spreads and the mosque stands clear while the hypocrites cover their faces in dislike.",
+        "bg": "sacred",
+        "els": [
+          {"id": "truth", "type": "prop", "kind": "light", "x": 50, "y": "sky"},
+          {"id": "house", "type": "prop", "kind": "masjid", "x": 50, "hidden": true},
+          {"id": "resenters", "type": "group", "look": "hypocrite", "n": 3, "x": 22, "face": "right"},
+          {"id": "gladly", "type": "group", "look": "believer", "n": 3, "x": 80, "face": "left"}
+        ],
+        "acts": [
+          {"at": 0.1, "who": "truth", "do": "spread"},
+          {"at": 0.3, "who": "house", "do": "appear"},
+          {"at": 0.5, "who": "gladly", "do": "raise_hands"},
+          {"at": 0.65, "who": "resenters", "do": "hide_face"}
+        ]
+      }
+    ]
+  },
+  {
+    "ayah": 49,
+    "tabari": "وإن النار لمطيفة بمن كفر بالله وجحد آياته وكذَّب رسله، محدقة بهم، جامعة لهم جميعًا يوم القيامة",
+    "meaning": "One of the hypocrites, Jadd ibn Qays, asked to be excused so as not to be tempted by the women of the Romans; Allah says they have already fallen into temptation, and Hell encircles the disbelievers.",
+    "beats": [
+      {
+        "from": "",
+        "idea": "A man holds up a hand to decline and gestures at a heart sign as his excuse, shaking his head.",
+        "bg": "town",
+        "els": [
+          {"id": "excuser", "type": "group", "look": "hypocrite", "n": 1, "x": 35, "face": "right"},
+          {"id": "lure", "type": "prop", "kind": "bubble", "sym": "heart", "x": 62, "y": "mid"}
+        ],
+        "acts": [
+          {"at": 0.1, "who": "excuser", "do": "raise_hands"},
+          {"at": 0.3, "who": "lure", "do": "pulse"},
+          {"at": 0.5, "who": "excuser", "do": "shake_no"},
+          {"at": 0.7, "who": "excuser", "do": "sit"}
+        ]
+      },
+      {
+        "from": "أَلَا فِي الْفِتْنَةِ سَقَطُوا",
+        "idea": "The excuse-makers fall down and hide their faces while a great fire rises all around, far from them.",
+        "bg": "void",
+        "els": [
+          {"id": "fallen", "type": "group", "look": "hypocrite", "n": 2, "x": 28, "face": "right"},
+          {"id": "blaze", "type": "prop", "kind": "fire", "x": 80, "size": "l", "hidden": true}
+        ],
+        "acts": [
+          {"at": 0.15, "who": "fallen", "do": "fall"},
+          {"at": 0.4, "who": "blaze", "do": "appear"},
+          {"at": 0.6, "who": "blaze", "do": "grow"},
+          {"at": 0.75, "who": "fallen", "do": "hide_face"}
+        ]
+      }
+    ]
+  },
+  {
+    "ayah": 50,
+    "tabari": "ويرتدُّوا عن محمد وهم فرحون بما أصاب محمدًا وأصحابه من المصيبة",
+    "meaning": "When good comes to the believers it grieves the hypocrites, and when hardship strikes they say they took precautions beforehand and turn away rejoicing.",
+    "beats": [
+      {
+        "from": "",
+        "idea": "Believers rejoice beside a garden and light while the hypocrites are distressed and hide their faces.",
+        "bg": "garden",
+        "els": [
+          {"id": "joyful", "type": "group", "look": "believer", "n": 3, "x": 28, "face": "right"},
+          {"id": "blessing", "type": "prop", "kind": "light", "x": 28, "y": "sky"},
+          {"id": "sulkers", "type": "group", "look": "hypocrite", "n": 2, "x": 75, "face": "left"}
+        ],
+        "acts": [
+          {"at": 0.1, "who": "blessing", "do": "glow"},
+          {"at": 0.3, "who": "joyful", "do": "raise_hands"},
+          {"at": 0.55, "who": "sulkers", "do": "hide_face"},
+          {"at": 0.75, "who": "sulkers", "do": "weep"}
+        ]
+      },
+      {
+        "from": "وَإِن تُصِبْكَ مُصِيبَةٌ",
+        "idea": "A cloud darkens over the believers who bow in hardship, while the hypocrites laugh and walk away pleased.",
+        "bg": "plain",
+        "els": [
+          {"id": "trouble", "type": "prop", "kind": "cloud", "x": 28, "y": "sky"},
+          {"id": "struck", "type": "group", "look": "believer", "n": 3, "x": 28, "face": "right"},
+          {"id": "gloaters", "type": "group", "look": "hypocrite", "n": 2, "x": 72, "face": "left"}
+        ],
+        "acts": [
+          {"at": 0.1, "who": "trouble", "do": "grow"},
+          {"at": 0.3, "who": "struck", "do": "bow"},
+          {"at": 0.5, "who": "gloaters", "do": "laugh"},
+          {"at": 0.75, "who": "gloaters", "do": "exit_right"}
+        ]
+      }
+    ]
+  }
+]

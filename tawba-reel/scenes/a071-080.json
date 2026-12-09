@@ -1,0 +1,984 @@
+[
+ {
+  "ayah": 71,
+  "tabari": "أن بعضهم أنصارُ بعض وأعوانهم",
+  "meaning": "Believing men and women are helpers of one another: they call people to faith and the good, pray, give zakat and obey, and those are the ones God will have mercy on.",
+  "beats": [
+   {
+    "from": "",
+    "idea": "Believers stand together and call a group of opposers toward faith.",
+    "bg": "town",
+    "els": [
+     {
+      "id": "a",
+      "type": "group",
+      "look": "believer",
+      "n": 2,
+      "x": 20,
+      "face": "right"
+     },
+     {
+      "id": "b",
+      "type": "group",
+      "look": "woman",
+      "n": 2,
+      "x": 42,
+      "face": "right"
+     },
+     {
+      "id": "c",
+      "type": "group",
+      "look": "opposer",
+      "n": 2,
+      "x": 78,
+      "face": "left"
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.1,
+      "who": "a",
+      "do": "raise_hands"
+     },
+     {
+      "at": 0.3,
+      "who": "b",
+      "do": "nod"
+     },
+     {
+      "at": 0.7,
+      "who": "c",
+      "do": "lighten"
+     }
+    ]
+   },
+   {
+    "from": "وَيُقِيمُونَ الصَّلَاةَ وَيُؤْتُونَ",
+    "idea": "Some believers pray while another gives from his bag to the poor.",
+    "bg": "sacred",
+    "els": [
+     {
+      "id": "pr",
+      "type": "group",
+      "look": "believer",
+      "n": 3,
+      "x": 22,
+      "face": "right"
+     },
+     {
+      "id": "gv",
+      "type": "group",
+      "look": "believer",
+      "n": 1,
+      "x": 52,
+      "face": "right",
+      "hold": "bag"
+     },
+     {
+      "id": "po",
+      "type": "group",
+      "look": "poor",
+      "n": 2,
+      "x": 80,
+      "face": "left"
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.1,
+      "who": "pr",
+      "do": "pray"
+     },
+     {
+      "at": 0.4,
+      "who": "gv",
+      "do": "give",
+      "to": "po"
+     },
+     {
+      "at": 0.7,
+      "who": "po",
+      "do": "nod"
+     }
+    ]
+   },
+   {
+    "from": "أُولَٰئِكَ سَيَرْحَمُهُمُ اللَّهُ",
+    "idea": "Light of mercy spreads over the believers while the hypocrites hide their faces.",
+    "bg": "garden",
+    "els": [
+     {
+      "id": "bel",
+      "type": "group",
+      "look": "believer",
+      "n": 4,
+      "x": 35,
+      "face": "right"
+     },
+     {
+      "id": "mercy",
+      "type": "prop",
+      "kind": "light",
+      "x": 60,
+      "y": "sky",
+      "hidden": true
+     },
+     {
+      "id": "hyp",
+      "type": "group",
+      "look": "hypocrite",
+      "n": 2,
+      "x": 84,
+      "face": "left"
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.2,
+      "who": "mercy",
+      "do": "appear"
+     },
+     {
+      "at": 0.4,
+      "who": "bel",
+      "do": "raise_hands"
+     },
+     {
+      "at": 0.5,
+      "who": "mercy",
+      "do": "spread"
+     },
+     {
+      "at": 0.7,
+      "who": "hyp",
+      "do": "hide_face"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ayah": 72,
+  "tabari": "ورضَى الله عنهم أكبر من ذلك كله",
+  "meaning": "God promises the believers gardens with rivers, lasting good dwellings, and His pleasure, which is greater than all of it, and that is the great triumph.",
+  "beats": [
+   {
+    "from": "",
+    "idea": "Believers walk happily toward gardens watered by a river.",
+    "bg": "garden",
+    "els": [
+     {
+      "id": "bel",
+      "type": "group",
+      "look": "believer",
+      "n": 3,
+      "x": 22,
+      "face": "right"
+     },
+     {
+      "id": "riv",
+      "type": "prop",
+      "kind": "river",
+      "x": 52
+     },
+     {
+      "id": "gar",
+      "type": "prop",
+      "kind": "garden",
+      "x": 82,
+      "size": "l"
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.1,
+      "who": "bel",
+      "do": "walk",
+      "to": 34
+     },
+     {
+      "at": 0.4,
+      "who": "riv",
+      "do": "glow"
+     },
+     {
+      "at": 0.6,
+      "who": "gar",
+      "do": "grow"
+     }
+    ]
+   },
+   {
+    "from": "وَرِضْوَانٌ مِّنَ اللَّهِ أَكْبَرُ",
+    "idea": "A great light of divine pleasure descends and widens over the praying believers.",
+    "bg": "void",
+    "els": [
+     {
+      "id": "mercy",
+      "type": "prop",
+      "kind": "light",
+      "x": 50,
+      "y": "sky",
+      "size": "l",
+      "hidden": true
+     },
+     {
+      "id": "bel",
+      "type": "group",
+      "look": "believer",
+      "n": 4,
+      "x": 50,
+      "face": "right"
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.2,
+      "who": "mercy",
+      "do": "appear"
+     },
+     {
+      "at": 0.4,
+      "who": "bel",
+      "do": "pray"
+     },
+     {
+      "at": 0.6,
+      "who": "mercy",
+      "do": "spread"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ayah": 73,
+  "tabari": "واشدد عليهم بالجهاد والقتال والإرْهاب",
+  "meaning": "The command is to strive against the disbelievers with arms and against the hypocrites as well, with firmness, and their refuge is Hell, an evil destination.",
+  "beats": [
+   {
+    "from": "",
+    "idea": "A banner-bearing believer group advances toward an opposer group.",
+    "bg": "desert",
+    "els": [
+     {
+      "id": "bel",
+      "type": "group",
+      "look": "believer",
+      "n": 4,
+      "x": 22,
+      "face": "right",
+      "hold": "banner"
+     },
+     {
+      "id": "opp",
+      "type": "group",
+      "look": "opposer",
+      "n": 4,
+      "x": 78,
+      "face": "left",
+      "hold": "banner"
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.2,
+      "who": "bel",
+      "do": "walk",
+      "to": 36
+     },
+     {
+      "at": 0.5,
+      "who": "opp",
+      "do": "walk",
+      "to": 66
+     },
+     {
+      "at": 0.7,
+      "who": "opp",
+      "do": "tremble"
+     }
+    ]
+   },
+   {
+    "from": "وَالْمُنَافِقِينَ وَاغْلُظْ عَلَيْهِمْ",
+    "idea": "The believers stand firm with shields while the hypocrites' dark core is exposed.",
+    "bg": "town",
+    "els": [
+     {
+      "id": "bel",
+      "type": "group",
+      "look": "believer",
+      "n": 4,
+      "x": 24,
+      "face": "right",
+      "hold": "shield"
+     },
+     {
+      "id": "hyp",
+      "type": "group",
+      "look": "hypocrite",
+      "n": 3,
+      "x": 72,
+      "face": "left"
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.3,
+      "who": "hyp",
+      "do": "reveal"
+     },
+     {
+      "at": 0.5,
+      "who": "bel",
+      "do": "point"
+     },
+     {
+      "at": 0.7,
+      "who": "hyp",
+      "do": "tremble"
+     }
+    ]
+   },
+   {
+    "from": "وَمَأْوَاهُمْ جَهَنَّمُ",
+    "idea": "Fire rises ahead of the disbelievers, their abode.",
+    "bg": "fire",
+    "els": [
+     {
+      "id": "opp",
+      "type": "group",
+      "look": "opposer",
+      "n": 3,
+      "x": 25,
+      "face": "right"
+     },
+     {
+      "id": "blaze",
+      "type": "prop",
+      "kind": "fire",
+      "x": 72,
+      "size": "l",
+      "hidden": true
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.2,
+      "who": "blaze",
+      "do": "appear"
+     },
+     {
+      "at": 0.5,
+      "who": "blaze",
+      "do": "grow"
+     },
+     {
+      "at": 0.7,
+      "who": "opp",
+      "do": "tremble"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ayah": 74,
+  "tabari": "أنّهم يحلفون بالله كذبًا على كلمة كُفْر تكلموا بها أنهم لم يقولوها",
+  "meaning": "The hypocrites swear falsely that they said nothing, though they did say a word of disbelief; if they repent it is better for them, and if they turn away they face painful punishment in this world and the next with no protector.",
+  "beats": [
+   {
+    "from": "",
+    "idea": "Hypocrites swear innocence, then their false oath is exposed in front of onlookers.",
+    "bg": "town",
+    "els": [
+     {
+      "id": "hyp",
+      "type": "group",
+      "look": "hypocrite",
+      "n": 3,
+      "x": 28,
+      "face": "right"
+     },
+     {
+      "id": "sym",
+      "type": "prop",
+      "kind": "bubble",
+      "sym": "x",
+      "x": 52,
+      "y": "mid",
+      "hidden": true
+     },
+     {
+      "id": "onl",
+      "type": "group",
+      "look": "neutral",
+      "n": 3,
+      "x": 78,
+      "face": "left"
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.1,
+      "who": "hyp",
+      "do": "swear"
+     },
+     {
+      "at": 0.4,
+      "who": "sym",
+      "do": "appear"
+     },
+     {
+      "at": 0.6,
+      "who": "hyp",
+      "do": "reveal"
+     },
+     {
+      "at": 0.7,
+      "who": "onl",
+      "do": "shake_no"
+     }
+    ]
+   },
+   {
+    "from": "وَمَا نَقَمُوا إِلَّا أَنْ",
+    "idea": "Enriched with wealth by God's bounty, they turn their backs in ingratitude.",
+    "bg": "town",
+    "els": [
+     {
+      "id": "ric",
+      "type": "group",
+      "look": "rich",
+      "n": 2,
+      "x": 26,
+      "face": "right",
+      "hold": "bag"
+     },
+     {
+      "id": "cn",
+      "type": "prop",
+      "kind": "coins",
+      "x": 56,
+      "hidden": true
+     },
+     {
+      "id": "msk",
+      "type": "prop",
+      "kind": "mask",
+      "x": 82,
+      "hidden": true
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.2,
+      "who": "cn",
+      "do": "appear"
+     },
+     {
+      "at": 0.4,
+      "who": "msk",
+      "do": "appear"
+     },
+     {
+      "at": 0.6,
+      "who": "ric",
+      "do": "turn_away"
+     }
+    ]
+   },
+   {
+    "from": "فَإِن يَتُوبُوا يَكُ خَيْرًا",
+    "idea": "One group repents and prays in light; another turns away and meets fire.",
+    "bg": "void",
+    "els": [
+     {
+      "id": "rep",
+      "type": "group",
+      "look": "hypocrite",
+      "n": 2,
+      "x": 22,
+      "face": "right"
+     },
+     {
+      "id": "gl",
+      "type": "prop",
+      "kind": "light",
+      "x": 22,
+      "y": "sky",
+      "hidden": true
+     },
+     {
+      "id": "ref",
+      "type": "group",
+      "look": "hypocrite",
+      "n": 2,
+      "x": 62,
+      "face": "left"
+     },
+     {
+      "id": "blaze",
+      "type": "prop",
+      "kind": "fire",
+      "x": 88,
+      "hidden": true
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.2,
+      "who": "gl",
+      "do": "appear"
+     },
+     {
+      "at": 0.3,
+      "who": "rep",
+      "do": "lighten"
+     },
+     {
+      "at": 0.5,
+      "who": "rep",
+      "do": "pray"
+     },
+     {
+      "at": 0.6,
+      "who": "ref",
+      "do": "darken"
+     },
+     {
+      "at": 0.7,
+      "who": "blaze",
+      "do": "appear"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ayah": 75,
+  "tabari": "لئن أعطانا الله من فضله، ورزقنا مالا ووسَّع علينا من عنده",
+  "meaning": "Among the hypocrites are those who made a pledge to God that if He gave them wealth from His bounty they would give charity and be among the righteous.",
+  "beats": [
+   {
+    "from": "",
+    "idea": "A man swears a covenant, with a scroll glowing and coins hoped for at the far side.",
+    "bg": "desert",
+    "els": [
+     {
+      "id": "man",
+      "type": "group",
+      "look": "hypocrite",
+      "n": 1,
+      "x": 24,
+      "face": "right"
+     },
+     {
+      "id": "cov",
+      "type": "prop",
+      "kind": "scroll",
+      "x": 50
+     },
+     {
+      "id": "cn",
+      "type": "prop",
+      "kind": "coins",
+      "x": 78,
+      "hidden": true
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.1,
+      "who": "man",
+      "do": "swear"
+     },
+     {
+      "at": 0.3,
+      "who": "cov",
+      "do": "glow"
+     },
+     {
+      "at": 0.6,
+      "who": "cn",
+      "do": "appear"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ayah": 76,
+  "tabari": "فلم يصدّقوا منه، ولم يصلوا منه قرابةً، ولم ينفقوا منه في حق الله",
+  "meaning": "When God gave them from His bounty they were stingy with it, turned away from their pledge and were heedless.",
+  "beats": [
+   {
+    "from": "",
+    "idea": "A wealthy man clutches his bag and walks away while the poor reach out in need.",
+    "bg": "desert",
+    "els": [
+     {
+      "id": "ric",
+      "type": "group",
+      "look": "rich",
+      "n": 2,
+      "x": 28,
+      "face": "right",
+      "hold": "bag"
+     },
+     {
+      "id": "cn",
+      "type": "prop",
+      "kind": "coins",
+      "x": 54
+     },
+     {
+      "id": "po",
+      "type": "group",
+      "look": "poor",
+      "n": 2,
+      "x": 80,
+      "face": "left",
+      "hold": "bowl"
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.2,
+      "who": "cn",
+      "do": "glow"
+     },
+     {
+      "at": 0.4,
+      "who": "ric",
+      "do": "turn_away"
+     },
+     {
+      "at": 0.6,
+      "who": "po",
+      "do": "weep"
+     },
+     {
+      "at": 0.8,
+      "who": "ric",
+      "do": "exit_left"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ayah": 77,
+  "tabari": "وإخلافهم الوعد الذي وعدُوا الله، ونقضهم عهدَه في قلوبهم",
+  "meaning": "As a result God left hypocrisy in their hearts until the day they meet Him, because they broke their promise to Him and lied.",
+  "beats": [
+   {
+    "from": "",
+    "idea": "A man's heart is locked and a mask appears, hypocrisy settling in until the end.",
+    "bg": "void",
+    "els": [
+     {
+      "id": "man",
+      "type": "group",
+      "look": "hypocrite",
+      "n": 1,
+      "x": 22,
+      "face": "right"
+     },
+     {
+      "id": "ht",
+      "type": "prop",
+      "kind": "heart",
+      "x": 50,
+      "size": "l"
+     },
+     {
+      "id": "msk",
+      "type": "prop",
+      "kind": "mask",
+      "x": 78,
+      "hidden": true
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.2,
+      "who": "ht",
+      "do": "dim"
+     },
+     {
+      "at": 0.4,
+      "who": "msk",
+      "do": "appear"
+     },
+     {
+      "at": 0.6,
+      "who": "ht",
+      "do": "lock"
+     },
+     {
+      "at": 0.7,
+      "who": "man",
+      "do": "darken"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ayah": 78,
+  "tabari": "ألم يعلم هؤلاء المنافقون الذين يكفرون بالله ورسوله سرًّا، ويظهرون الإيمان بهما لأهل الإيمان بهما جهرًا",
+  "meaning": "Do the hypocrites not know that God knows their secrets and their private whispers and is the Knower of the unseen?",
+  "beats": [
+   {
+    "from": "",
+    "idea": "At night hypocrites whisper together while a light from above shines on them, nothing hidden.",
+    "bg": "night",
+    "els": [
+     {
+      "id": "hyp",
+      "type": "group",
+      "look": "hypocrite",
+      "n": 3,
+      "x": 30,
+      "face": "right"
+     },
+     {
+      "id": "lt",
+      "type": "prop",
+      "kind": "light",
+      "x": 70,
+      "y": "sky",
+      "hidden": true
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.1,
+      "who": "hyp",
+      "do": "whisper"
+     },
+     {
+      "at": 0.4,
+      "who": "lt",
+      "do": "appear"
+     },
+     {
+      "at": 0.6,
+      "who": "lt",
+      "do": "spread"
+     },
+     {
+      "at": 0.7,
+      "who": "hyp",
+      "do": "tremble"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ayah": 79,
+  "tabari": "الذين يلمزون المطوّعين في الصدقة على أهل المسكنة والحاجة",
+  "meaning": "Those who taunt the believers giving voluntary charity, and mock those who have only what their effort can afford, will have God requite their mockery and a painful punishment.",
+  "beats": [
+   {
+    "from": "",
+    "idea": "A rich giver and a poor giver bring their gifts while hypocrites laugh at them.",
+    "bg": "town",
+    "els": [
+     {
+      "id": "ric",
+      "type": "group",
+      "look": "rich",
+      "n": 2,
+      "x": 18,
+      "face": "right",
+      "hold": "bag"
+     },
+     {
+      "id": "poo",
+      "type": "group",
+      "look": "poor",
+      "n": 2,
+      "x": 34,
+      "face": "right",
+      "hold": "bowl"
+     },
+     {
+      "id": "pile",
+      "type": "prop",
+      "kind": "coins",
+      "x": 54
+     },
+     {
+      "id": "hyp",
+      "type": "group",
+      "look": "hypocrite",
+      "n": 3,
+      "x": 82,
+      "face": "left"
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.1,
+      "who": "ric",
+      "do": "give",
+      "to": "pile"
+     },
+     {
+      "at": 0.3,
+      "who": "poo",
+      "do": "give",
+      "to": "pile"
+     },
+     {
+      "at": 0.5,
+      "who": "hyp",
+      "do": "laugh"
+     },
+     {
+      "at": 0.7,
+      "who": "hyp",
+      "do": "point"
+     }
+    ]
+   },
+   {
+    "from": "سَخِرَ اللَّهُ مِنْهُمْ وَلَهُمْ",
+    "idea": "Fire rises before the mockers, who hide their faces.",
+    "bg": "fire",
+    "els": [
+     {
+      "id": "hyp",
+      "type": "group",
+      "look": "hypocrite",
+      "n": 3,
+      "x": 28,
+      "face": "right"
+     },
+     {
+      "id": "blaze",
+      "type": "prop",
+      "kind": "fire",
+      "x": 72,
+      "size": "l",
+      "hidden": true
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.2,
+      "who": "blaze",
+      "do": "appear"
+     },
+     {
+      "at": 0.5,
+      "who": "blaze",
+      "do": "grow"
+     },
+     {
+      "at": 0.6,
+      "who": "hyp",
+      "do": "hide_face"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ayah": 80,
+  "tabari": "إن استغفرت لهم، يا محمد، أو لم تستغفر لهم، فلن يغفر الله لهم",
+  "meaning": "Whether or not forgiveness is asked for the hypocrites, even seventy times, God will not forgive them because they disbelieved in God and His Messenger, and God does not guide the rebellious.",
+  "beats": [
+   {
+    "from": "",
+    "idea": "A plea for forgiveness rises as a heart symbol, but the door stays closed and locked.",
+    "bg": "void",
+    "els": [
+     {
+      "id": "hyp",
+      "type": "group",
+      "look": "hypocrite",
+      "n": 2,
+      "x": 20,
+      "face": "right"
+     },
+     {
+      "id": "plea",
+      "type": "prop",
+      "kind": "bubble",
+      "sym": "heart",
+      "x": 46,
+      "y": "mid",
+      "hidden": true
+     },
+     {
+      "id": "dr",
+      "type": "prop",
+      "kind": "door",
+      "x": 74
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.1,
+      "who": "hyp",
+      "do": "raise_hands"
+     },
+     {
+      "at": 0.3,
+      "who": "plea",
+      "do": "appear"
+     },
+     {
+      "at": 0.5,
+      "who": "dr",
+      "do": "close"
+     },
+     {
+      "at": 0.7,
+      "who": "dr",
+      "do": "lock"
+     }
+    ]
+   },
+   {
+    "from": "وَاللَّهُ لَا يَهْدِي الْقَوْمَ",
+    "idea": "The guiding light dims and the rebellious group turns away.",
+    "bg": "night",
+    "els": [
+     {
+      "id": "hyp",
+      "type": "group",
+      "look": "opposer",
+      "n": 2,
+      "x": 40,
+      "face": "right"
+     },
+     {
+      "id": "lt",
+      "type": "prop",
+      "kind": "light",
+      "x": 80,
+      "y": "sky"
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.3,
+      "who": "hyp",
+      "do": "turn_away"
+     },
+     {
+      "at": 0.4,
+      "who": "lt",
+      "do": "dim"
+     }
+    ]
+   }
+  ]
+ }
+]

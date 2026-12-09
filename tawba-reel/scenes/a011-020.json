@@ -1,0 +1,246 @@
+[
+ {"ayah": 11, "tabari": "فهم إخوانكم في الدين الذي أمركم الله به، وهو الإسلام",
+  "meaning": "If the polytheists repent, pray and give zakat, they become brothers of the believers in the religion.",
+  "beats": [
+   {"from": "", "idea": "A dark group turns light, prays, then hands a bag to a poor group.", "bg": "plain",
+    "els": [
+     {"id": "ex", "type": "group", "look": "opposer", "n": 3, "x": 25, "face": "right", "hold": "bag"},
+     {"id": "poor", "type": "group", "look": "poor", "n": 2, "x": 70, "face": "left"},
+     {"id": "lt", "type": "prop", "kind": "light", "x": 25, "y": "sky", "hidden": true}
+    ],
+    "acts": [
+     {"at": 0.1, "who": "ex", "do": "lighten"},
+     {"at": 0.15, "who": "lt", "do": "appear"},
+     {"at": 0.35, "who": "ex", "do": "pray"},
+     {"at": 0.6, "who": "ex", "do": "give", "to": "poor"}
+    ]},
+   {"from": "فَإِخْوَانُكُمْ فِي الدِّينِ", "idea": "Believers and the newly light group stand side by side under shared light.", "bg": "plain",
+    "els": [
+     {"id": "b1", "type": "group", "look": "believer", "n": 3, "x": 30, "face": "right"},
+     {"id": "b2", "type": "group", "look": "believer", "n": 3, "x": 70, "face": "left"},
+     {"id": "lt", "type": "prop", "kind": "light", "x": 50, "y": "sky", "hidden": true}
+    ],
+    "acts": [
+     {"at": 0.1, "who": "lt", "do": "appear"},
+     {"at": 0.3, "who": "b1", "do": "walk", "to": 40},
+     {"at": 0.3, "who": "b2", "do": "walk", "to": 60},
+     {"at": 0.6, "who": "lt", "do": "spread"}
+    ]}
+  ]},
+ {"ayah": 12, "tabari": "فقاتلوا رؤساء الكفر بالله",
+  "meaning": "If the treaty-partners break their pledges and revile the religion, the believers should fight the leaders of disbelief, who have no binding pledge.",
+  "beats": [
+   {"from": "", "idea": "A treaty scroll between two groups is torn by the opposers, who then mock the believers.", "bg": "plain",
+    "els": [
+     {"id": "b", "type": "group", "look": "believer", "n": 3, "x": 25, "face": "right"},
+     {"id": "sc", "type": "prop", "kind": "scroll", "x": 50},
+     {"id": "o", "type": "group", "look": "opposer", "n": 4, "x": 75, "face": "left"}
+    ],
+    "acts": [
+     {"at": 0.1, "who": "sc", "do": "glow"},
+     {"at": 0.35, "who": "sc", "do": "tear"},
+     {"at": 0.6, "who": "o", "do": "laugh"}
+    ]},
+   {"from": "فَقَاتِلُوا أَئِمَّةَ الْكُفْرِ", "idea": "Believers with banners advance on the opposing leaders, who retreat.", "bg": "desert",
+    "els": [
+     {"id": "b", "type": "group", "look": "believer", "n": 5, "x": 25, "face": "right", "hold": "banner"},
+     {"id": "o", "type": "group", "look": "opposer", "n": 2, "x": 75, "face": "left", "hold": "shield"}
+    ],
+    "acts": [
+     {"at": 0.1, "who": "b", "do": "walk", "to": 45},
+     {"at": 0.5, "who": "o", "do": "walk", "to": 88}
+    ]}
+  ]},
+ {"ayah": 13, "tabari": "أتخافونهم على أنفسكم فتتركوا قتالهم خوفًا على أنفسكم منهم",
+  "meaning": "The believers are urged to fight a people who broke their pledges, plotted to expel the Messenger and attacked first, and not to fear them, since God is more deserving of fear.",
+  "beats": [
+   {"from": "", "idea": "The opposers tear a treaty and point at an empty path, plotting expulsion.", "bg": "town",
+    "els": [
+     {"id": "o", "type": "group", "look": "opposer", "n": 4, "x": 30, "face": "right"},
+     {"id": "sc", "type": "prop", "kind": "scroll", "x": 55, "y": "mid"},
+     {"id": "pa", "type": "prop", "kind": "path", "x": 80}
+    ],
+    "acts": [
+     {"at": 0.1, "who": "sc", "do": "tear"},
+     {"at": 0.4, "who": "o", "do": "point"},
+     {"at": 0.7, "who": "o", "do": "whisper"}
+    ]},
+   {"from": "أَتَخْشَوْنَهُمْ ۚ فَاللَّهُ", "idea": "Believers tremble before an opposing group; light from above steadies them.", "bg": "plain",
+    "els": [
+     {"id": "b", "type": "group", "look": "believer", "n": 3, "x": 28, "face": "right"},
+     {"id": "o", "type": "group", "look": "opposer", "n": 4, "x": 72, "face": "left"},
+     {"id": "lt", "type": "prop", "kind": "light", "x": 28, "y": "sky", "hidden": true}
+    ],
+    "acts": [
+     {"at": 0.1, "who": "b", "do": "tremble"},
+     {"at": 0.4, "who": "lt", "do": "appear"},
+     {"at": 0.6, "who": "b", "do": "stand"}
+    ]}
+  ]},
+ {"ayah": 14, "tabari": "ويبرئ داء صدور قوم مؤمنين بالله ورسوله، بقتل هؤلاء المشركين بأيديكم",
+  "meaning": "Fighting them, God punishes them at the believers' hands, disgraces them, grants victory, and heals the hearts of a believing people.",
+  "beats": [
+   {"from": "", "idea": "Believers with banners advance; the opposers are overcome and leave.", "bg": "desert",
+    "els": [
+     {"id": "b", "type": "group", "look": "believer", "n": 5, "x": 25, "face": "right", "hold": "banner"},
+     {"id": "o", "type": "group", "look": "opposer", "n": 4, "x": 75, "face": "left", "hold": "shield"}
+    ],
+    "acts": [
+     {"at": 0.1, "who": "b", "do": "walk", "to": 45},
+     {"at": 0.4, "who": "o", "do": "hide_face"},
+     {"at": 0.65, "who": "o", "do": "exit_right"}
+    ]},
+   {"from": "وَيَشْفِ صُدُورَ قَوْمٍ", "idea": "A wounded-feeling heart glows and calms under light as the believing group relaxes.", "bg": "void",
+    "els": [
+     {"id": "h", "type": "prop", "kind": "heart", "x": 50, "size": "l"},
+     {"id": "lt", "type": "prop", "kind": "light", "x": 50, "y": "sky", "hidden": true},
+     {"id": "b", "type": "group", "look": "believer", "n": 3, "x": 22, "face": "right"}
+    ],
+    "acts": [
+     {"at": 0.1, "who": "h", "do": "dim"},
+     {"at": 0.3, "who": "lt", "do": "appear"},
+     {"at": 0.5, "who": "h", "do": "glow"},
+     {"at": 0.7, "who": "b", "do": "nod"}
+    ]}
+  ]},
+ {"ayah": 15, "tabari": "ويذهب وَجْدَ قلوب هؤلاء القوم المؤمنين من خزاعة",
+  "meaning": "God removes the rage and grief from the believers' hearts, and turns in mercy to whomever He wills, since He is All-Knowing and Wise.",
+  "beats": [
+   {"from": "", "idea": "A heart under a dark cloud clears as the cloud disappears and light comes.", "bg": "void",
+    "els": [
+     {"id": "h", "type": "prop", "kind": "heart", "x": 50, "size": "l"},
+     {"id": "cl", "type": "prop", "kind": "cloud", "x": 50, "y": "sky"},
+     {"id": "lt", "type": "prop", "kind": "light", "x": 70, "y": "sky", "hidden": true}
+    ],
+    "acts": [
+     {"at": 0.2, "who": "cl", "do": "disappear"},
+     {"at": 0.4, "who": "lt", "do": "appear"},
+     {"at": 0.6, "who": "h", "do": "glow"}
+    ]},
+   {"from": "وَيَتُوبُ اللَّهُ عَلَىٰ", "idea": "One of the opposers turns light and prays as light falls on him.", "bg": "plain",
+    "els": [
+     {"id": "o", "type": "group", "look": "opposer", "n": 2, "x": 40, "face": "right"},
+     {"id": "lt", "type": "prop", "kind": "light", "x": 40, "y": "sky", "hidden": true}
+    ],
+    "acts": [
+     {"at": 0.1, "who": "lt", "do": "appear"},
+     {"at": 0.3, "who": "o", "do": "lighten"},
+     {"at": 0.6, "who": "o", "do": "pray"}
+    ]}
+  ]},
+ {"ayah": 16, "tabari": "أن يترككم الله بغير محنة يمتحنكم بها، وبغير اختبار يختبركم به",
+  "meaning": "Do the believers think they will be left untested, before God distinguishes the sincere strivers who took no secret confidants besides God, His Messenger and the believers?",
+  "beats": [
+   {"from": "", "idea": "A group of believers stands under a question symbol, facing a test.", "bg": "plain",
+    "els": [
+     {"id": "b", "type": "group", "look": "believer", "n": 4, "x": 35, "face": "right"},
+     {"id": "q", "type": "prop", "kind": "bubble", "sym": "?", "x": 35, "y": "sky"},
+     {"id": "sc", "type": "prop", "kind": "scale", "x": 75}
+    ],
+    "acts": [
+     {"at": 0.1, "who": "q", "do": "pulse"},
+     {"at": 0.4, "who": "sc", "do": "tilt_left"},
+     {"at": 0.7, "who": "sc", "do": "level"}
+    ]},
+   {"from": "وَلَمْ يَتَّخِذُوا مِن دُونِ", "idea": "An opposer whispers secrets to a believer, who turns away.", "bg": "town",
+    "els": [
+     {"id": "o", "type": "group", "look": "opposer", "n": 1, "x": 35, "face": "right"},
+     {"id": "b", "type": "group", "look": "believer", "n": 1, "x": 65, "face": "left"}
+    ],
+    "acts": [
+     {"at": 0.15, "who": "o", "do": "whisper"},
+     {"at": 0.5, "who": "b", "do": "shake_no"},
+     {"at": 0.7, "who": "b", "do": "turn_away"}
+    ]}
+  ]},
+ {"ayah": 17, "tabari": "إن المساجد إنما تعمر لعبادة الله فيها، لا للكفر به",
+  "meaning": "It is not for polytheists, who bear witness against themselves of disbelief, to maintain God's mosques; their deeds come to nothing and the Fire awaits them.",
+  "beats": [
+   {"from": "", "idea": "Opposers approach the mosque but are turned back from it.", "bg": "sacred",
+    "els": [
+     {"id": "m", "type": "prop", "kind": "masjid", "x": 70, "size": "l"},
+     {"id": "o", "type": "group", "look": "opposer", "n": 4, "x": 25, "face": "right"}
+    ],
+    "acts": [
+     {"at": 0.1, "who": "o", "do": "walk", "to": 42},
+     {"at": 0.45, "who": "o", "do": "turn"},
+     {"at": 0.65, "who": "o", "do": "exit_left"}
+    ]},
+   {"from": "أُولَٰئِكَ حَبِطَتْ أَعْمَالُهُمْ", "idea": "Their stored good deeds crumble to nothing, and a fire burns beside them.", "bg": "fire",
+    "els": [
+     {"id": "c", "type": "prop", "kind": "coins", "x": 30},
+     {"id": "bg", "type": "prop", "kind": "bag", "x": 55},
+     {"id": "f", "type": "prop", "kind": "fire", "x": 80, "size": "m"}
+    ],
+    "acts": [
+     {"at": 0.2, "who": "c", "do": "collapse"},
+     {"at": 0.4, "who": "bg", "do": "burn"},
+     {"at": 0.65, "who": "f", "do": "grow"}
+    ]}
+  ]},
+ {"ayah": 18, "tabari": "فخليق بأولئك الذين هذه صفتهم، أن يكونوا عند الله ممن قد هداه الله للحق",
+  "meaning": "Only the one who believes in God and the Last Day, prays, pays zakat and fears none but God truly maintains God's mosques, and such people are expected to be guided.",
+  "beats": [
+   {"from": "", "idea": "Believers enter the mosque, pray and bow while light shines on them.", "bg": "sacred",
+    "els": [
+     {"id": "m", "type": "prop", "kind": "masjid", "x": 70, "size": "l"},
+     {"id": "b", "type": "group", "look": "believer", "n": 4, "x": 25, "face": "right", "hidden": true},
+     {"id": "lt", "type": "prop", "kind": "light", "x": 45, "y": "sky", "hidden": true}
+    ],
+    "acts": [
+     {"at": 0.1, "who": "b", "do": "enter_left"},
+     {"at": 0.4, "who": "b", "do": "pray"},
+     {"at": 0.6, "who": "lt", "do": "appear"},
+     {"at": 0.75, "who": "b", "do": "prostrate"}
+    ]}
+  ]},
+ {"ayah": 19, "tabari": "وهذا توبيخ من الله تعالى ذكره لقوم افتخروا بالسقاية وسدانة البيت",
+  "meaning": "Giving water to pilgrims and maintaining the Sacred Mosque are not equal to faith in God and the Last Day and striving in His way; God rebukes those who boasted of the former.",
+  "beats": [
+   {"from": "", "idea": "A boastful group with water bowls stands by the Kaaba while a believing group with a banner stands opposite.", "bg": "sacred",
+    "els": [
+     {"id": "o", "type": "group", "look": "opposer", "n": 3, "x": 22, "face": "right", "hold": "bowl"},
+     {"id": "k", "type": "prop", "kind": "kaaba", "x": 50},
+     {"id": "b", "type": "group", "look": "believer", "n": 3, "x": 78, "face": "left", "hold": "banner"}
+    ],
+    "acts": [
+     {"at": 0.2, "who": "o", "do": "raise_hands"},
+     {"at": 0.5, "who": "b", "do": "nod"}
+    ]},
+   {"from": "لَا يَسْتَوُونَ عِندَ اللَّهِ", "idea": "A scale tips: boasting does not equal faith, and light falls on the believers.", "bg": "void",
+    "els": [
+     {"id": "bo", "type": "prop", "kind": "bowl", "x": 30},
+     {"id": "sc", "type": "prop", "kind": "scale", "x": 50},
+     {"id": "b", "type": "group", "look": "believer", "n": 2, "x": 75, "face": "left"}
+    ],
+    "acts": [
+     {"at": 0.2, "who": "sc", "do": "tilt_right"},
+     {"at": 0.5, "who": "bo", "do": "shrink"},
+     {"at": 0.65, "who": "b", "do": "lighten"}
+    ]}
+  ]},
+ {"ayah": 20, "tabari": "وأرفع منزلة عنده، من سُقَاة الحاج وعُمَّار المسجد الحرام، وهم بالله مشركون",
+  "meaning": "Those who believed, migrated and strove with their wealth and lives hold a higher rank with God than the water-givers and mosque-keepers who were polytheists, and they are the successful.",
+  "beats": [
+   {"from": "", "idea": "Believers carrying bags leave their houses along the path.", "bg": "desert",
+    "els": [
+     {"id": "h", "type": "prop", "kind": "house", "x": 20},
+     {"id": "b", "type": "group", "look": "believer", "n": 4, "x": 40, "face": "right", "hold": "bag"}
+    ],
+    "acts": [
+     {"at": 0.1, "who": "b", "do": "walk", "to": 70},
+     {"at": 0.6, "who": "b", "do": "exit_right"}
+    ]},
+   {"from": "أَعْظَمُ دَرَجَةً عِندَ اللَّهِ", "idea": "The believers arrive in a garden with a river, raised in light.", "bg": "garden",
+    "els": [
+     {"id": "b", "type": "group", "look": "believer", "n": 3, "x": 40, "face": "right"},
+     {"id": "r", "type": "prop", "kind": "river", "x": 75},
+     {"id": "lt", "type": "prop", "kind": "light", "x": 40, "y": "sky", "hidden": true}
+    ],
+    "acts": [
+     {"at": 0.1, "who": "lt", "do": "appear"},
+     {"at": 0.3, "who": "b", "do": "raise_hands"},
+     {"at": 0.6, "who": "lt", "do": "spread"}
+    ]}
+  ]}
+]

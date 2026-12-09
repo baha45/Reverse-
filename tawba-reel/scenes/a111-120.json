@@ -1,0 +1,1023 @@
+[
+ {
+  "ayah": 111,
+  "tabari": "إن الله ابتاعَ من المؤمنين أنفسهم وأموالهم بالجنة",
+  "meaning": "God buys the believers' lives and wealth in exchange for Paradise, a true promise in the Torah, Gospel and Quran, so they should rejoice in the bargain.",
+  "beats": [
+   {
+    "from": "",
+    "idea": "Believers hand over their bags and a garden appears as the price.",
+    "bg": "plain",
+    "els": [
+     {
+      "id": "bel",
+      "type": "group",
+      "look": "believer",
+      "n": 3,
+      "x": 30,
+      "face": "right",
+      "hold": "bag"
+     },
+     {
+      "id": "gar",
+      "type": "prop",
+      "kind": "garden",
+      "x": 72,
+      "hidden": true
+     },
+     {
+      "id": "scr",
+      "type": "prop",
+      "kind": "scroll",
+      "x": 50,
+      "y": "mid",
+      "hidden": true
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.1,
+      "who": "scr",
+      "do": "appear"
+     },
+     {
+      "at": 0.3,
+      "who": "bel",
+      "do": "give",
+      "to": "scr"
+     },
+     {
+      "at": 0.55,
+      "who": "gar",
+      "do": "appear"
+     },
+     {
+      "at": 0.75,
+      "who": "gar",
+      "do": "glow"
+     }
+    ]
+   },
+   {
+    "from": "يُقَاتِلُونَ فِي سَبِيلِ",
+    "idea": "Believers with banners advance toward an opposing group.",
+    "bg": "desert",
+    "els": [
+     {
+      "id": "bel2",
+      "type": "group",
+      "look": "believer",
+      "n": 4,
+      "x": 28,
+      "face": "right",
+      "hold": "banner"
+     },
+     {
+      "id": "opp",
+      "type": "group",
+      "look": "opposer",
+      "n": 4,
+      "x": 72,
+      "face": "left",
+      "hold": "shield"
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.2,
+      "who": "bel2",
+      "do": "walk",
+      "to": 42
+     },
+     {
+      "at": 0.5,
+      "who": "opp",
+      "do": "walk",
+      "to": 60
+     }
+    ]
+   },
+   {
+    "from": "فَاسْتَبْشِرُوا بِبَيْعِكُمُ الَّذِي",
+    "idea": "Believers rejoice under light beside a garden.",
+    "bg": "garden",
+    "els": [
+     {
+      "id": "bel3",
+      "type": "group",
+      "look": "believer",
+      "n": 4,
+      "x": 40,
+      "face": "right"
+     },
+     {
+      "id": "li",
+      "type": "prop",
+      "kind": "light",
+      "x": 40,
+      "y": "sky",
+      "hidden": true
+     },
+     {
+      "id": "riv",
+      "type": "prop",
+      "kind": "river",
+      "x": 75
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.1,
+      "who": "li",
+      "do": "appear"
+     },
+     {
+      "at": 0.3,
+      "who": "bel3",
+      "do": "raise_hands"
+     },
+     {
+      "at": 0.6,
+      "who": "bel3",
+      "do": "hop"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ayah": 112,
+  "tabari": "الراجعون مما كرهه الله وسخطه إلى ما يحبُّه ويرضاه",
+  "meaning": "The believers are those who repent, worship, praise, fast, bow and prostrate, enjoin good, forbid evil and keep God's limits; give them glad tidings.",
+  "beats": [
+   {
+    "from": "",
+    "idea": "A darkened group turns to light and then prays.",
+    "bg": "void",
+    "els": [
+     {
+      "id": "tw",
+      "type": "group",
+      "look": "opposer",
+      "n": 3,
+      "x": 35,
+      "face": "right"
+     },
+     {
+      "id": "lt",
+      "type": "prop",
+      "kind": "light",
+      "x": 65,
+      "y": "sky"
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.2,
+      "who": "tw",
+      "do": "turn"
+     },
+     {
+      "at": 0.4,
+      "who": "tw",
+      "do": "lighten"
+     },
+     {
+      "at": 0.7,
+      "who": "tw",
+      "do": "pray"
+     }
+    ]
+   },
+   {
+    "from": "الرَّاكِعُونَ السَّاجِدُونَ الْآمِرُونَ",
+    "idea": "Believers bow and prostrate beside a mosque, then guide a neutral group away from a cross-marked path.",
+    "bg": "town",
+    "els": [
+     {
+      "id": "mq",
+      "type": "prop",
+      "kind": "masjid",
+      "x": 20
+     },
+     {
+      "id": "pr",
+      "type": "group",
+      "look": "believer",
+      "n": 3,
+      "x": 42,
+      "face": "left"
+     },
+     {
+      "id": "ng",
+      "type": "group",
+      "look": "neutral",
+      "n": 2,
+      "x": 78,
+      "face": "left"
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.1,
+      "who": "pr",
+      "do": "bow"
+     },
+     {
+      "at": 0.35,
+      "who": "pr",
+      "do": "prostrate"
+     },
+     {
+      "at": 0.6,
+      "who": "pr",
+      "do": "stand"
+     },
+     {
+      "at": 0.75,
+      "who": "pr",
+      "do": "point"
+     }
+    ]
+   },
+   {
+    "from": "وَبَشِّرِ الْمُؤْمِنِينَ",
+    "idea": "Believers are shown glad tidings of a garden.",
+    "bg": "garden",
+    "els": [
+     {
+      "id": "bl",
+      "type": "group",
+      "look": "believer",
+      "n": 4,
+      "x": 40,
+      "face": "right"
+     },
+     {
+      "id": "gd",
+      "type": "prop",
+      "kind": "garden",
+      "x": 75,
+      "hidden": true
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.2,
+      "who": "gd",
+      "do": "appear"
+     },
+     {
+      "at": 0.5,
+      "who": "bl",
+      "do": "nod"
+     },
+     {
+      "at": 0.75,
+      "who": "bl",
+      "do": "hop"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ayah": 113,
+  "tabari": "من بعد ما ماتوا على شركهم بالله وعبادة الأوثان، وتبين لهم أنهم من أهل النار",
+  "meaning": "Believers must not ask forgiveness for polytheists, even relatives, once it is clear they died in shirk and are people of the Fire.",
+  "beats": [
+   {
+    "from": "",
+    "idea": "A grave with fire beside it; believers stand mourning.",
+    "bg": "night",
+    "els": [
+     {
+      "id": "gv",
+      "type": "prop",
+      "kind": "grave",
+      "x": 65
+     },
+     {
+      "id": "fr",
+      "type": "prop",
+      "kind": "fire",
+      "x": 82,
+      "size": "s",
+      "hidden": true
+     },
+     {
+      "id": "bm",
+      "type": "group",
+      "look": "believer",
+      "n": 3,
+      "x": 30,
+      "face": "right"
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.2,
+      "who": "fr",
+      "do": "appear"
+     },
+     {
+      "at": 0.4,
+      "who": "bm",
+      "do": "bow"
+     }
+    ]
+   },
+   {
+    "from": "أَن يَسْتَغْفِرُوا لِلْمُشْرِكِينَ",
+    "idea": "Believers raise hands to pray, then stop and turn away as a cross-mark appears.",
+    "bg": "night",
+    "els": [
+     {
+      "id": "bm2",
+      "type": "group",
+      "look": "believer",
+      "n": 3,
+      "x": 30,
+      "face": "right"
+     },
+     {
+      "id": "bb",
+      "type": "prop",
+      "kind": "bubble",
+      "sym": "x",
+      "x": 60,
+      "y": "sky",
+      "hidden": true
+     },
+     {
+      "id": "gv2",
+      "type": "prop",
+      "kind": "grave",
+      "x": 78
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.1,
+      "who": "bm2",
+      "do": "raise_hands"
+     },
+     {
+      "at": 0.45,
+      "who": "bb",
+      "do": "appear"
+     },
+     {
+      "at": 0.6,
+      "who": "bm2",
+      "do": "lower_hands"
+     },
+     {
+      "at": 0.8,
+      "who": "bm2",
+      "do": "shake_no"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ayah": 114,
+  "tabari": "إن إبراهيم لدعَّاء لربه، شاكٍ له، حليمٌ عمن سبَّه وناله بالمكروه",
+  "meaning": "Abraham asked forgiveness for his father only because of a promise, and disowned him once it was clear he was an enemy of God; Abraham was tender in supplication and forbearing.",
+  "beats": [
+   {
+    "from": "",
+    "idea": "A lamp-lit empty path with a scroll of promise, then the scroll is put down and the path left.",
+    "bg": "desert",
+    "els": [
+     {
+      "id": "pm",
+      "type": "prop",
+      "kind": "scroll",
+      "x": 35,
+      "y": "mid"
+     },
+     {
+      "id": "pt",
+      "type": "prop",
+      "kind": "path",
+      "x": 65
+     },
+     {
+      "id": "lp",
+      "type": "prop",
+      "kind": "lamp",
+      "x": 50,
+      "y": "mid"
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.2,
+      "who": "pm",
+      "do": "glow"
+     },
+     {
+      "at": 0.5,
+      "who": "pm",
+      "do": "dim"
+     },
+     {
+      "at": 0.7,
+      "who": "lp",
+      "do": "move",
+      "to": 75
+     }
+    ]
+   },
+   {
+    "from": "إِنَّ إِبْرَاهِيمَ لَأَوَّاهٌ",
+    "idea": "No figure: a lamp glows gently under the light — tenderness in supplication and forbearance.",
+    "bg": "void",
+    "els": [
+     {
+      "id": "lg",
+      "type": "prop",
+      "kind": "light",
+      "x": 45,
+      "y": "sky"
+     },
+     {
+      "id": "ht",
+      "type": "prop",
+      "kind": "heart",
+      "x": 75
+     },
+     {
+      "id": "aw",
+      "type": "prop",
+      "kind": "lamp",
+      "x": 50
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.6,
+      "who": "ht",
+      "do": "pulse"
+     },
+     {
+      "at": 0.3,
+      "who": "aw",
+      "do": "glow"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ayah": 115,
+  "tabari": "وما كان الله ليقضي عليكم، في استغفاركم لموتاكم المشركين، بالضلال، بعد إذ رزقكم الهداية",
+  "meaning": "God does not judge people as misguided after guiding them until He makes clear what to avoid; before the prohibition there is no sin.",
+  "beats": [
+   {
+    "from": "",
+    "idea": "Believers pray under light; a scroll with a warning arrives, and they obey.",
+    "bg": "plain",
+    "els": [
+     {
+      "id": "ng2",
+      "type": "group",
+      "look": "believer",
+      "n": 3,
+      "x": 30,
+      "face": "right"
+     },
+     {
+      "id": "lg2",
+      "type": "prop",
+      "kind": "light",
+      "x": 30,
+      "y": "sky"
+     },
+     {
+      "id": "sc2",
+      "type": "prop",
+      "kind": "scroll",
+      "x": 70,
+      "y": "mid",
+      "hidden": true
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.2,
+      "who": "sc2",
+      "do": "appear"
+     },
+     {
+      "at": 0.4,
+      "who": "sc2",
+      "do": "glow"
+     },
+     {
+      "at": 0.6,
+      "who": "ng2",
+      "do": "nod"
+     },
+     {
+      "at": 0.8,
+      "who": "lg2",
+      "do": "spread"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ayah": 116,
+  "tabari": "إن الله، أيها الناس له سلطان السماوات والأرض وملكهما",
+  "meaning": "God owns the heavens and earth and gives life and death, so believers should not fear any king and have no protector or helper besides Him.",
+  "beats": [
+   {
+    "from": "",
+    "idea": "Sun and moons over a land; light spreads while a crowd looks up.",
+    "bg": "plain",
+    "els": [
+     {
+      "id": "sn",
+      "type": "prop",
+      "kind": "sun",
+      "x": 50,
+      "y": "sky"
+     },
+     {
+      "id": "cr",
+      "type": "group",
+      "look": "neutral",
+      "n": 4,
+      "x": 30,
+      "face": "right"
+     },
+     {
+      "id": "tr",
+      "type": "prop",
+      "kind": "tree",
+      "x": 75
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.2,
+      "who": "sn",
+      "do": "glow"
+     },
+     {
+      "at": 0.4,
+      "who": "tr",
+      "do": "grow"
+     },
+     {
+      "at": 0.6,
+      "who": "cr",
+      "do": "raise_hands"
+     }
+    ]
+   },
+   {
+    "from": "وَمَا لَكُم مِّن دُونِ",
+    "idea": "Believers stand firm under light while an opposing group with banners retreats.",
+    "bg": "desert",
+    "els": [
+     {
+      "id": "bf",
+      "type": "group",
+      "look": "believer",
+      "n": 3,
+      "x": 30,
+      "face": "right",
+      "hold": "banner"
+     },
+     {
+      "id": "lt3",
+      "type": "prop",
+      "kind": "light",
+      "x": 30,
+      "y": "sky"
+     },
+     {
+      "id": "of",
+      "type": "group",
+      "look": "opposer",
+      "n": 4,
+      "x": 72,
+      "face": "left",
+      "hold": "banner"
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.2,
+      "who": "lt3",
+      "do": "spread"
+     },
+     {
+      "at": 0.5,
+      "who": "of",
+      "do": "turn"
+     },
+     {
+      "at": 0.7,
+      "who": "of",
+      "do": "exit_right"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ayah": 117,
+  "tabari": "من بعد ما كاد يميل قلوب بعضهم عن الحق، ويشك في دينه ويرتاب",
+  "meaning": "God turned in mercy to the Prophet and the Muhajirun and Ansar who followed him in the hour of hardship at Tabuk, after the hearts of some almost swerved.",
+  "beats": [
+   {
+    "from": "",
+    "idea": "A column of anonymous believers trudges through hot desert with a sun, sharing a bowl.",
+    "bg": "desert",
+    "els": [
+     {
+      "id": "tk",
+      "type": "group",
+      "look": "believer",
+      "n": 5,
+      "x": 35,
+      "face": "right",
+      "hold": "bowl"
+     },
+     {
+      "id": "sn2",
+      "type": "prop",
+      "kind": "sun",
+      "x": 70,
+      "y": "sky"
+     },
+     {
+      "id": "cm",
+      "type": "prop",
+      "kind": "camel",
+      "x": 82
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.1,
+      "who": "sn2",
+      "do": "grow"
+     },
+     {
+      "at": 0.3,
+      "who": "tk",
+      "do": "walk",
+      "to": 55
+     },
+     {
+      "at": 0.6,
+      "who": "tk",
+      "do": "tremble"
+     }
+    ]
+   },
+   {
+    "from": "ثُمَّ تَابَ عَلَيْهِمْ",
+    "idea": "The wavering heart brightens as mercy-light spreads over them.",
+    "bg": "void",
+    "els": [
+     {
+      "id": "hr",
+      "type": "prop",
+      "kind": "heart",
+      "x": 35
+     },
+     {
+      "id": "gl",
+      "type": "prop",
+      "kind": "light",
+      "x": 65,
+      "y": "sky"
+     },
+     {
+      "id": "tf",
+      "type": "group",
+      "look": "hypocrite",
+      "n": 2,
+      "x": 65,
+      "face": "left"
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.2,
+      "who": "hr",
+      "do": "shake"
+     },
+     {
+      "at": 0.4,
+      "who": "gl",
+      "do": "spread"
+     },
+     {
+      "at": 0.6,
+      "who": "tf",
+      "do": "lighten"
+     },
+     {
+      "at": 0.75,
+      "who": "hr",
+      "do": "glow"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ayah": 118,
+  "tabari": "بسعتها، غمًّا وندمًا على تخلفهم عن الجهاد",
+  "meaning": "God also turned to the three who were left behind until the earth felt narrow for them and they knew there is no refuge from God except in Him; then He accepted their repentance.",
+  "beats": [
+   {
+    "from": "",
+    "idea": "No figures: the wide earth closes in — two walls move together around an empty path and a shut door.",
+    "bg": "void",
+    "els": [
+     {
+      "id": "w1",
+      "type": "prop",
+      "kind": "wall",
+      "x": 14,
+      "size": "l"
+     },
+     {
+      "id": "w2",
+      "type": "prop",
+      "kind": "wall",
+      "x": 86,
+      "size": "l"
+     },
+     {
+      "id": "pth",
+      "type": "prop",
+      "kind": "path",
+      "x": 50
+     },
+     {
+      "id": "dr",
+      "type": "prop",
+      "kind": "door",
+      "x": 50,
+      "size": "s"
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.15,
+      "who": "w1",
+      "do": "move",
+      "to": 32
+     },
+     {
+      "at": 0.15,
+      "who": "w2",
+      "do": "move",
+      "to": 68
+     },
+     {
+      "at": 0.5,
+      "who": "dr",
+      "do": "lock"
+     },
+     {
+      "at": 0.7,
+      "who": "pth",
+      "do": "dim"
+     }
+    ]
+   },
+   {
+    "from": "وَظَنُّوا أَن لَّا مَلْجَأَ",
+    "idea": "No figures: no refuge except toward Him — the door opens, light comes down and spreads, the walls draw back.",
+    "bg": "void",
+    "els": [
+     {
+      "id": "w1",
+      "type": "prop",
+      "kind": "wall",
+      "x": 32,
+      "size": "l"
+     },
+     {
+      "id": "w2",
+      "type": "prop",
+      "kind": "wall",
+      "x": 68,
+      "size": "l"
+     },
+     {
+      "id": "dr",
+      "type": "prop",
+      "kind": "door",
+      "x": 50,
+      "size": "s"
+     },
+     {
+      "id": "lg",
+      "type": "prop",
+      "kind": "light",
+      "x": 50,
+      "y": "sky",
+      "hidden": true
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.15,
+      "who": "dr",
+      "do": "open"
+     },
+     {
+      "at": 0.3,
+      "who": "lg",
+      "do": "appear"
+     },
+     {
+      "at": 0.5,
+      "who": "w1",
+      "do": "move",
+      "to": 10
+     },
+     {
+      "at": 0.5,
+      "who": "w2",
+      "do": "move",
+      "to": 90
+     },
+     {
+      "at": 0.65,
+      "who": "lg",
+      "do": "spread"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ayah": 119,
+  "tabari": "وكونوا مع الصادقين في الآخرة باتقاء الله في الدنيا",
+  "meaning": "Believers should fear God and be with the truthful, whose deeds match their words, so they are with them in the Hereafter.",
+  "beats": [
+   {
+    "from": "",
+    "idea": "A group of believers walks together toward a garden, one hypocrite group's mask falls away and joins them.",
+    "bg": "plain",
+    "els": [
+     {
+      "id": "tru",
+      "type": "group",
+      "look": "believer",
+      "n": 3,
+      "x": 55,
+      "face": "right"
+     },
+     {
+      "id": "hyp",
+      "type": "group",
+      "look": "hypocrite",
+      "n": 2,
+      "x": 25,
+      "face": "right"
+     },
+     {
+      "id": "gd3",
+      "type": "prop",
+      "kind": "garden",
+      "x": 85
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.2,
+      "who": "hyp",
+      "do": "reveal"
+     },
+     {
+      "at": 0.4,
+      "who": "hyp",
+      "do": "lighten"
+     },
+     {
+      "at": 0.6,
+      "who": "hyp",
+      "do": "walk",
+      "to": 42
+     },
+     {
+      "at": 0.8,
+      "who": "gd3",
+      "do": "glow"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ayah": 120,
+  "tabari": "لا يدع محسنًا من خلقه أحسن في عمله فأطاعه فيما أمره",
+  "meaning": "It was not right for the people of Madinah and the nearby Bedouin to stay behind and prefer themselves; every thirst, hunger and step in God's way is written as good deeds.",
+  "beats": [
+   {
+    "from": "",
+    "idea": "Some stay seated near houses while a column sets out.",
+    "bg": "town",
+    "els": [
+     {
+      "id": "stay",
+      "type": "group",
+      "look": "neutral",
+      "n": 3,
+      "x": 25,
+      "face": "right"
+     },
+     {
+      "id": "go",
+      "type": "group",
+      "look": "believer",
+      "n": 4,
+      "x": 70,
+      "face": "right",
+      "hold": "banner"
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.1,
+      "who": "stay",
+      "do": "sit"
+     },
+     {
+      "at": 0.3,
+      "who": "go",
+      "do": "exit_right"
+     },
+     {
+      "at": 0.6,
+      "who": "stay",
+      "do": "hide_face"
+     }
+    ]
+   },
+   {
+    "from": "ذَٰلِكَ بِأَنَّهُمْ لَا يُصِيبُهُمْ",
+    "idea": "Marchers endure thirst and hunger; each hardship becomes a glowing mark of reward.",
+    "bg": "desert",
+    "els": [
+     {
+      "id": "mr",
+      "type": "group",
+      "look": "believer",
+      "n": 4,
+      "x": 30,
+      "face": "right",
+      "hold": "bowl"
+     },
+     {
+      "id": "wl",
+      "type": "prop",
+      "kind": "well",
+      "x": 65
+     },
+     {
+      "id": "ck",
+      "type": "prop",
+      "kind": "check",
+      "x": 82,
+      "y": "mid",
+      "hidden": true
+     }
+    ],
+    "acts": [
+     {
+      "at": 0.2,
+      "who": "mr",
+      "do": "walk",
+      "to": 50
+     },
+     {
+      "at": 0.5,
+      "who": "ck",
+      "do": "appear"
+     },
+     {
+      "at": 0.7,
+      "who": "ck",
+      "do": "glow"
+     }
+    ]
+   }
+  ]
+ }
+]

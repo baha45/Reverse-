@@ -1,0 +1,318 @@
+[
+  {
+    "ayah": 51,
+    "tabari": "لن يصيبنا إلا ما كتب الله لنا ... هو ناصرنا على أعدائه ... وعلى الله فليتوكل المؤمنون",
+    "meaning": "Nothing befalls the believers except what Allah has decreed in the Preserved Tablet; He is their helper, so they rely on Him alone.",
+    "beats": [
+      {
+        "from": "",
+        "idea": "A scroll of decree rests above calm believers while light descends on them; hypocrites stand apart, uneasy.",
+        "bg": "void",
+        "els": [
+          {"id": "bel", "type": "group", "look": "believer", "n": 4, "x": 35, "face": "right"},
+          {"id": "hyp", "type": "group", "look": "hypocrite", "n": 2, "x": 80, "face": "left"},
+          {"id": "dec", "type": "prop", "kind": "scroll", "x": 35, "y": "sky", "size": "m"},
+          {"id": "lt", "type": "prop", "kind": "light", "x": 35, "hidden": true}
+        ],
+        "acts": [
+          {"at": 0.1, "who": "dec", "do": "glow"},
+          {"at": 0.35, "who": "lt", "do": "appear"},
+          {"at": 0.5, "who": "bel", "do": "raise_hands"},
+          {"at": 0.7, "who": "hyp", "do": "tremble"}
+        ]
+      }
+    ]
+  },
+  {
+    "ayah": 52,
+    "tabari": "هل تنتظرون بنا إلا إحدى الخلتين اللتين هما أحسن من غيرهما",
+    "meaning": "The hypocrites can only await one of two good outcomes for the believers, victory with reward or martyrdom with Paradise, while the believers await punishment for them.",
+    "beats": [
+      {
+        "from": "",
+        "idea": "Believers stand with a banner between two good ends: a garden on one side and a check mark of victory on the other.",
+        "bg": "plain",
+        "els": [
+          {"id": "bel", "type": "group", "look": "believer", "n": 3, "x": 50, "face": "right", "hold": "banner"},
+          {"id": "gar", "type": "prop", "kind": "garden", "x": 85, "hidden": true},
+          {"id": "chk", "type": "prop", "kind": "check", "x": 15, "y": "mid", "hidden": true}
+        ],
+        "acts": [
+          {"at": 0.2, "who": "chk", "do": "appear"},
+          {"at": 0.4, "who": "gar", "do": "appear"},
+          {"at": 0.7, "who": "bel", "do": "nod"}
+        ]
+      },
+      {
+        "from": "وَنَحْنُ نَتَرَبَّصُ بِكُمْ أَن",
+        "idea": "Hypocrites wait uneasily as fire appears beside them, while the believers watch calmly.",
+        "bg": "desert",
+        "els": [
+          {"id": "hyp", "type": "group", "look": "hypocrite", "n": 3, "x": 30, "face": "right"},
+          {"id": "bel", "type": "group", "look": "believer", "n": 3, "x": 75, "face": "left"},
+          {"id": "fr", "type": "prop", "kind": "fire", "x": 52, "hidden": true}
+        ],
+        "acts": [
+          {"at": 0.2, "who": "fr", "do": "appear"},
+          {"at": 0.5, "who": "hyp", "do": "tremble"},
+          {"at": 0.7, "who": "bel", "do": "nod"}
+        ]
+      }
+    ]
+  },
+  {
+    "ayah": 53,
+    "tabari": "فإنكم إن تنفقوها لن يتقبل الله منكم نفقاتكم، وأنتم في شك من دينكم",
+    "meaning": "Whether the hypocrites spend willingly or unwillingly, Allah will not accept it, because they are doubters who have departed from faith.",
+    "beats": [
+      {
+        "from": "",
+        "idea": "Hypocrites hold out bags of money, but the coins are marked rejected with a cross and shake away.",
+        "bg": "camp",
+        "els": [
+          {"id": "hyp", "type": "group", "look": "hypocrite", "n": 3, "x": 30, "face": "right", "hold": "bag"},
+          {"id": "cn", "type": "prop", "kind": "coins", "x": 65, "hidden": true},
+          {"id": "no", "type": "prop", "kind": "cross", "x": 65, "y": "mid", "hidden": true}
+        ],
+        "acts": [
+          {"at": 0.15, "who": "hyp", "do": "give", "to": "cn"},
+          {"at": 0.35, "who": "cn", "do": "appear"},
+          {"at": 0.55, "who": "no", "do": "appear"},
+          {"at": 0.75, "who": "cn", "do": "shake"}
+        ]
+      }
+    ]
+  },
+  {
+    "ayah": 54,
+    "tabari": "لا يأتونها إلا متثاقلين بها. لأنهم لا يرجون بأدائها ثوابًا، ولا يخافون بتركها عقابًا",
+    "meaning": "Their gifts are refused only because they disbelieve; they come to prayer sluggishly and spend only reluctantly, hoping for no reward and fearing no punishment.",
+    "beats": [
+      {
+        "from": "",
+        "idea": "Believers pray with energy while hypocrites drag their feet toward the masjid, slumped.",
+        "bg": "town",
+        "els": [
+          {"id": "mq", "type": "prop", "kind": "masjid", "x": 85},
+          {"id": "hyp", "type": "group", "look": "hypocrite", "n": 3, "x": 20, "face": "right"},
+          {"id": "bel", "type": "group", "look": "believer", "n": 2, "x": 62, "face": "right"}
+        ],
+        "acts": [
+          {"at": 0.1, "who": "bel", "do": "pray"},
+          {"at": 0.3, "who": "hyp", "do": "walk", "to": 42},
+          {"at": 0.6, "who": "hyp", "do": "sit"}
+        ]
+      },
+      {
+        "from": "وَلَا يُنفِقُونَ إِلَّا",
+        "idea": "A hypocrite hands over a bag of coins reluctantly, shaking his head.",
+        "bg": "town",
+        "els": [
+          {"id": "hyp", "type": "group", "look": "hypocrite", "n": 2, "x": 35, "face": "right", "hold": "bag"},
+          {"id": "cn", "type": "prop", "kind": "coins", "x": 70},
+          {"id": "bb", "type": "prop", "kind": "bubble", "x": 35, "y": "sky", "sym": "x"}
+        ],
+        "acts": [
+          {"at": 0.2, "who": "hyp", "do": "shake_no"},
+          {"at": 0.5, "who": "hyp", "do": "give", "to": "cn"},
+          {"at": 0.7, "who": "bb", "do": "pulse"}
+        ]
+      }
+    ]
+  },
+  {
+    "ayah": 55,
+    "tabari": "إنما يريد الله ليعذبهم بها في الحياة الدنيا، بأخذ الزكاة والنفقة في سبيل الله",
+    "meaning": "Their wealth and children should not impress you: Allah means to punish them through these, by burdening them in this life with the duties of zakat and spending, and they will die as disbelievers.",
+    "beats": [
+      {
+        "from": "",
+        "idea": "A rich hypocrite with coins and children looks pleased, but the coins are taken from him and he turns away, burdened.",
+        "bg": "town",
+        "els": [
+          {"id": "rich", "type": "group", "look": "rich", "n": 1, "x": 30, "face": "right", "hold": "bag"},
+          {"id": "kid", "type": "group", "look": "child", "n": 2, "x": 50, "face": "right"},
+          {"id": "cn", "type": "prop", "kind": "coins", "x": 80}
+        ],
+        "acts": [
+          {"at": 0.15, "who": "rich", "do": "laugh"},
+          {"at": 0.45, "who": "rich", "do": "give", "to": "cn"},
+          {"at": 0.7, "who": "rich", "do": "turn_away"}
+        ]
+      },
+      {
+        "from": "وَتَزْهَقَ أَنفُسُهُمْ وَهُمْ",
+        "idea": "The group of disbelievers falls and fades while a dark grave stands beside them.",
+        "bg": "night",
+        "els": [
+          {"id": "opp", "type": "group", "look": "opposer", "n": 3, "x": 35, "face": "right"},
+          {"id": "gr", "type": "prop", "kind": "grave", "x": 70}
+        ],
+        "acts": [
+          {"at": 0.3, "who": "opp", "do": "fall"},
+          {"at": 0.7, "who": "opp", "do": "disappear"}
+        ]
+      }
+    ]
+  },
+  {
+    "ayah": 56,
+    "tabari": "ولكنهم قوم يخافونكم، فهم خوفًا منكم يقولون بألسنتهم: إنا منكم، ليأمنوا فيكم فلا يقتلوا",
+    "meaning": "The hypocrites swear falsely by Allah that they are with the believers, but they are not; they merely fear the believers and say so to be safe.",
+    "beats": [
+      {
+        "from": "",
+        "idea": "Hypocrites raise a hand in oath before believers, then their dark core is revealed and they tremble in fear.",
+        "bg": "camp",
+        "els": [
+          {"id": "hyp", "type": "group", "look": "hypocrite", "n": 3, "x": 30, "face": "right"},
+          {"id": "bel", "type": "group", "look": "believer", "n": 3, "x": 72, "face": "left"}
+        ],
+        "acts": [
+          {"at": 0.1, "who": "hyp", "do": "swear"},
+          {"at": 0.4, "who": "hyp", "do": "reveal"},
+          {"at": 0.65, "who": "hyp", "do": "tremble"}
+        ]
+      }
+    ]
+  },
+  {
+    "ayah": 57,
+    "tabari": "لو يجد هؤلاء المنافقون ملجأ ... أو مغارات وهي الغيران في الجبال ... أو مدخلا يقول: سربًا في الأرض يدخلون فيه",
+    "meaning": "If the hypocrites could find a fortress, a cave in the mountains or a tunnel, they would run to it in a headlong rush to escape the believers.",
+    "beats": [
+      {
+        "from": "",
+        "idea": "Hypocrites scurry quickly toward a cave in the mountains, hiding their faces.",
+        "bg": "mountain",
+        "els": [
+          {"id": "hyp", "type": "group", "look": "hypocrite", "n": 4, "x": 25, "face": "right"},
+          {"id": "cv", "type": "prop", "kind": "cave", "x": 80, "size": "l"}
+        ],
+        "acts": [
+          {"at": 0.1, "who": "hyp", "do": "hide_face"},
+          {"at": 0.3, "who": "hyp", "do": "walk", "to": 70},
+          {"at": 0.65, "who": "hyp", "do": "exit_right"}
+        ]
+      }
+    ]
+  },
+  {
+    "ayah": 58,
+    "tabari": "فإن أنت أعطيتهم منها ما يرضيهم رضوا عنك، وإن أنت لم تعطهم سخطوا عليك وعابوك",
+    "meaning": "Some hypocrites find fault with the distribution of charity, not out of religion but for themselves: pleased if given, angry if not.",
+    "beats": [
+      {
+        "from": "",
+        "idea": "A bag of charity sits by a lamp-lit scroll; a hypocrite points at it complaining.",
+        "bg": "town",
+        "els": [
+          {"id": "hyp", "type": "group", "look": "hypocrite", "n": 2, "x": 30, "face": "right"},
+          {"id": "bg", "type": "prop", "kind": "bag", "x": 65},
+          {"id": "bb", "type": "prop", "kind": "bubble", "x": 30, "y": "sky", "sym": "!"}
+        ],
+        "acts": [
+          {"at": 0.15, "who": "hyp", "do": "point"},
+          {"at": 0.4, "who": "bb", "do": "pulse"},
+          {"at": 0.7, "who": "hyp", "do": "whisper"}
+        ]
+      },
+      {
+        "from": "فَإِنْ أُعْطُوا مِنْهَا",
+        "idea": "When given coins the hypocrite smiles with a check; when empty-handed he turns away angrily.",
+        "bg": "town",
+        "els": [
+          {"id": "hyp", "type": "group", "look": "hypocrite", "n": 2, "x": 35, "face": "right"},
+          {"id": "cn", "type": "prop", "kind": "coins", "x": 70, "hidden": true},
+          {"id": "bb", "type": "prop", "kind": "bubble", "x": 35, "y": "sky", "sym": "check", "hidden": true}
+        ],
+        "acts": [
+          {"at": 0.15, "who": "cn", "do": "appear"},
+          {"at": 0.3, "who": "bb", "do": "appear"},
+          {"at": 0.5, "who": "cn", "do": "disappear"},
+          {"at": 0.6, "who": "bb", "do": "disappear"},
+          {"at": 0.75, "who": "hyp", "do": "turn_away"}
+        ]
+      }
+    ]
+  },
+  {
+    "ayah": 59,
+    "tabari": "ولو أن هؤلاء الذين يلمزونك في الصدقات رضوا ما أعطاهم الله ورسوله من عطاء",
+    "meaning": "Had they been content with what Allah and His Messenger gave them, saying Allah suffices us and will give us of His bounty, turning to Him in hope, it would have been better for them.",
+    "beats": [
+      {
+        "from": "",
+        "idea": "People receive a modest bag with contentment, then raise their hands in hope as light descends on them.",
+        "bg": "plain",
+        "els": [
+          {"id": "ppl", "type": "group", "look": "poor", "n": 3, "x": 40, "face": "right", "hold": "bag"},
+          {"id": "lt", "type": "prop", "kind": "light", "x": 40, "hidden": true},
+          {"id": "bb", "type": "prop", "kind": "bubble", "x": 70, "y": "sky", "sym": "heart", "hidden": true}
+        ],
+        "acts": [
+          {"at": 0.15, "who": "ppl", "do": "nod"},
+          {"at": 0.4, "who": "ppl", "do": "raise_hands"},
+          {"at": 0.55, "who": "lt", "do": "appear"},
+          {"at": 0.75, "who": "bb", "do": "appear"}
+        ]
+      }
+    ]
+  },
+  {
+    "ayah": 60,
+    "tabari": "إنما الصدقات للفقراء: المتعفف منهم الذي لا يسأل، والمتذلل منهم الذي يسأل",
+    "meaning": "Zakat belongs only to the eight named categories: the poor and needy, those who collect it, those whose hearts are to be won, freeing captives, debtors, the cause of Allah and the wayfarer, as an obligation from Allah.",
+    "beats": [
+      {
+        "from": "",
+        "idea": "A bag of zakat is shared with a poor group, a begging group, and collectors with a scroll.",
+        "bg": "town",
+        "els": [
+          {"id": "bg", "type": "prop", "kind": "bag", "x": 50},
+          {"id": "poor", "type": "group", "look": "poor", "n": 2, "x": 20, "face": "right"},
+          {"id": "need", "type": "group", "look": "elder", "n": 2, "x": 80, "face": "left"},
+          {"id": "col", "type": "group", "look": "neutral", "n": 1, "x": 35, "face": "right", "hold": "scroll"}
+        ],
+        "acts": [
+          {"at": 0.15, "who": "bg", "do": "glow"},
+          {"at": 0.4, "who": "poor", "do": "nod"},
+          {"at": 0.6, "who": "need", "do": "nod"}
+        ]
+      },
+      {
+        "from": "وَالْمُؤَلَّفَةِ قُلُوبُهُمْ وَفِي",
+        "idea": "A chain breaks to free a captive, and a debtor receives coins.",
+        "bg": "plain",
+        "els": [
+          {"id": "cap", "type": "group", "look": "neutral", "n": 1, "x": 25, "face": "right"},
+          {"id": "ch", "type": "prop", "kind": "chain", "x": 25, "y": "mid"},
+          {"id": "debt", "type": "group", "look": "poor", "n": 1, "x": 65, "face": "left"},
+          {"id": "cn", "type": "prop", "kind": "coins", "x": 85}
+        ],
+        "acts": [
+          {"at": 0.2, "who": "ch", "do": "crack"},
+          {"at": 0.45, "who": "ch", "do": "disappear"},
+          {"at": 0.6, "who": "cap", "do": "raise_hands"},
+          {"at": 0.75, "who": "debt", "do": "nod"}
+        ]
+      },
+      {
+        "from": "وَفِي سَبِيلِ اللَّهِ وَابْنِ",
+        "idea": "A believer group with a banner and a lone traveller on a path each receive from a bag; light shows the duty is from Allah.",
+        "bg": "desert",
+        "els": [
+          {"id": "bel", "type": "group", "look": "believer", "n": 3, "x": 25, "face": "right", "hold": "banner"},
+          {"id": "trav", "type": "group", "look": "neutral", "n": 1, "x": 65, "face": "left", "hold": "staff"},
+          {"id": "pth", "type": "prop", "kind": "path", "x": 85},
+          {"id": "lt", "type": "prop", "kind": "light", "x": 45, "hidden": true}
+        ],
+        "acts": [
+          {"at": 0.2, "who": "bel", "do": "nod"},
+          {"at": 0.4, "who": "trav", "do": "nod"},
+          {"at": 0.65, "who": "lt", "do": "appear"}
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,1578 @@
+{
+ "chunks": [
+  {
+   "dir": "c00",
+   "a": 0.0,
+   "b": 292.9,
+   "frames": 8787
+  },
+  {
+   "dir": "c01",
+   "a": 292.9,
+   "b": 595.6666666666666,
+   "frames": 9083
+  },
+  {
+   "dir": "c02",
+   "a": 595.6666666666666,
+   "b": 898.9333333333333,
+   "frames": 9098
+  },
+  {
+   "dir": "c03",
+   "a": 898.9333333333333,
+   "b": 1197.4333333333334,
+   "frames": 8955
+  },
+  {
+   "dir": "c04",
+   "a": 1197.4333333333334,
+   "b": 1495.3666666666666,
+   "frames": 8938
+  },
+  {
+   "dir": "c05",
+   "a": 1495.3666666666666,
+   "b": 1809.8666666666666,
+   "frames": 9435
+  },
+  {
+   "dir": "c06",
+   "a": 1809.8666666666666,
+   "b": 2114.9666666666667,
+   "frames": 9153
+  },
+  {
+   "dir": "c07",
+   "a": 2114.9666666666667,
+   "b": 2415.366666666667,
+   "frames": 9012
+  },
+  {
+   "dir": "c08",
+   "a": 2415.366666666667,
+   "b": 2700.5666666666666,
+   "frames": 8556
+  },
+  {
+   "dir": "c09",
+   "a": 2700.5666666666666,
+   "b": 2988.266666666667,
+   "frames": 8631
+  },
+  {
+   "dir": "c10",
+   "a": 2988.266666666667,
+   "b": 3289.366666666667,
+   "frames": 9033
+  }
+ ],
+ "beats": [
+  {
+   "ayah": 1,
+   "a": 0.0,
+   "b": 10.54,
+   "idea": "A treaty scroll between a polytheist group and a believer group glows, then tears, and the polytheists turn away."
+  },
+  {
+   "ayah": 2,
+   "a": 10.54,
+   "b": 15.182758620689654,
+   "idea": "Four moons lit while a polytheist group walks freely across the land, unthreatened."
+  },
+  {
+   "ayah": 2,
+   "a": 15.182758620689654,
+   "b": 23.1,
+   "idea": "A beam of light spreads over the polytheists; they tremble and hide their faces, unable to escape."
+  },
+  {
+   "ayah": 3,
+   "a": 23.1,
+   "b": 39.52,
+   "idea": "Crowds gather at the Kaaba on pilgrimage day as a scroll is raised and announced to them."
+  },
+  {
+   "ayah": 3,
+   "a": 39.52,
+   "b": 55.19,
+   "idea": "One group lightens and prays; the other turns away toward a blazing fire."
+  },
+  {
+   "ayah": 4,
+   "a": 55.19,
+   "b": 72.7,
+   "idea": "A treaty scroll glows between a faithful polytheist group and the believers, who lower their hands in peace."
+  },
+  {
+   "ayah": 4,
+   "a": 72.7,
+   "b": 77.48,
+   "idea": "A beam of light of love falls on the believers."
+  },
+  {
+   "ayah": 5,
+   "a": 77.48,
+   "b": 90.4,
+   "idea": "Months pass; two banner groups face each other and the polytheists are driven back."
+  },
+  {
+   "ayah": 5,
+   "a": 90.4,
+   "b": 97.86,
+   "idea": "The former polytheists lighten, pray, and walk free through an opened gate."
+  },
+  {
+   "ayah": 5,
+   "a": 97.86,
+   "b": 102.8,
+   "idea": "Mercy as a beam of light over the forgiven group."
+  },
+  {
+   "ayah": 6,
+   "a": 102.8,
+   "b": 111.44,
+   "idea": "A lone polytheist comes to the believers, who open the book; light falls as he listens."
+  },
+  {
+   "ayah": 6,
+   "a": 111.44,
+   "b": 125.44,
+   "idea": "The visitor walks safely along a path back to his own home."
+  },
+  {
+   "ayah": 7,
+   "a": 125.44,
+   "b": 133.0,
+   "idea": "A question mark over the polytheists whose treaty scroll tears; the believers stand apart."
+  },
+  {
+   "ayah": 7,
+   "a": 133.0,
+   "b": 145.8,
+   "idea": "At the Sacred Mosque a faithful group's treaty scroll glows and both sides nod."
+  },
+  {
+   "ayah": 8,
+   "a": 145.8,
+   "b": 152.58,
+   "idea": "A polytheist group advances on a few believers and the treaty scroll between them tears; no regard for pacts."
+  },
+  {
+   "ayah": 8,
+   "a": 152.58,
+   "b": 164.83,
+   "idea": "Sweet words from the group, but their heart is locked shut."
+  },
+  {
+   "ayah": 9,
+   "a": 164.83,
+   "b": 180.54,
+   "idea": "A group drops the book of signs and reaches instead for a small pile of coins."
+  },
+  {
+   "ayah": 10,
+   "a": 180.54,
+   "b": 196.11,
+   "idea": "A shielded believer group faces advancing polytheists while a scale tips unjustly."
+  },
+  {
+   "ayah": 11,
+   "a": 196.11,
+   "b": 203.09562499999998,
+   "idea": "A dark group turns light, prays, then hands a bag to a poor group."
+  },
+  {
+   "ayah": 11,
+   "a": 203.09562499999998,
+   "b": 211.06,
+   "idea": "Believers and the newly light group stand side by side under shared light."
+  },
+  {
+   "ayah": 12,
+   "a": 211.06,
+   "b": 220.52,
+   "idea": "A treaty scroll between two groups is torn by the opposers, who then mock the believers."
+  },
+  {
+   "ayah": 12,
+   "a": 220.52,
+   "b": 239.88,
+   "idea": "Believers with banners advance on the opposing leaders, who retreat."
+  },
+  {
+   "ayah": 13,
+   "a": 239.88,
+   "b": 253.32,
+   "idea": "The opposers tear a treaty and point at an empty path, plotting expulsion."
+  },
+  {
+   "ayah": 13,
+   "a": 253.32,
+   "b": 272.94,
+   "idea": "Believers tremble before an opposing group; light from above steadies them."
+  },
+  {
+   "ayah": 14,
+   "a": 272.94,
+   "b": 283.68,
+   "idea": "Believers with banners advance; the opposers are overcome and leave."
+  },
+  {
+   "ayah": 14,
+   "a": 283.68,
+   "b": 292.91,
+   "idea": "A wounded-feeling heart glows and calms under light as the believing group relaxes."
+  },
+  {
+   "ayah": 15,
+   "a": 292.91,
+   "b": 298.12,
+   "idea": "A heart under a dark cloud clears as the cloud disappears and light comes."
+  },
+  {
+   "ayah": 15,
+   "a": 298.12,
+   "b": 307.98,
+   "idea": "One of the opposers turns light and prays as light falls on him."
+  },
+  {
+   "ayah": 16,
+   "a": 307.98,
+   "b": 324.812,
+   "idea": "A group of believers stands under a question symbol, facing a test."
+  },
+  {
+   "ayah": 16,
+   "a": 324.812,
+   "b": 344.36,
+   "idea": "An opposer whispers secrets to a believer, who turns away."
+  },
+  {
+   "ayah": 17,
+   "a": 344.36,
+   "b": 353.16,
+   "idea": "Opposers approach the mosque but are turned back from it."
+  },
+  {
+   "ayah": 17,
+   "a": 353.16,
+   "b": 360.12,
+   "idea": "Their stored good deeds crumble to nothing, and a fire burns beside them."
+  },
+  {
+   "ayah": 18,
+   "a": 360.12,
+   "b": 382.52,
+   "idea": "Believers enter the mosque, pray and bow while light shines on them."
+  },
+  {
+   "ayah": 19,
+   "a": 382.52,
+   "b": 399.62,
+   "idea": "A boastful group with water bowls stands by the Kaaba while a believing group with a banner stands opposite."
+  },
+  {
+   "ayah": 19,
+   "a": 399.62,
+   "b": 409.48,
+   "idea": "A scale tips: boasting does not equal faith, and light falls on the believers."
+  },
+  {
+   "ayah": 20,
+   "a": 409.48,
+   "b": 420.036,
+   "idea": "Believers carrying bags leave their houses along the path."
+  },
+  {
+   "ayah": 20,
+   "a": 420.036,
+   "b": 454.12,
+   "idea": "The believers arrive in a garden with a river, raised in light."
+  },
+  {
+   "ayah": 21,
+   "a": 454.12,
+   "b": 476.06,
+   "idea": "Believers stand under a beam of light, then a garden and river appear before them as their reward."
+  },
+  {
+   "ayah": 22,
+   "a": 476.06,
+   "b": 479.42,
+   "idea": "Believers rest in a garden beside a river, the scene lasting and unchanging."
+  },
+  {
+   "ayah": 22,
+   "a": 479.42,
+   "b": 489.34,
+   "idea": "A beam of light falls on the believers, who receive a great reward."
+  },
+  {
+   "ayah": 23,
+   "a": 489.34,
+   "b": 503.28,
+   "idea": "A believer starts to whisper to opposer relatives, then turns away from them and walks off toward an open path."
+  },
+  {
+   "ayah": 23,
+   "a": 503.28,
+   "b": 510.98,
+   "idea": "One who stayed beside the opposers droops and is darkened, having wronged himself."
+  },
+  {
+   "ayah": 24,
+   "a": 510.98,
+   "b": 539.295294117647,
+   "idea": "Family, money, goods and a house sit on one side of a scale and outweigh a path and a banner on the other."
+  },
+  {
+   "ayah": 24,
+   "a": 539.295294117647,
+   "b": 561.5,
+   "idea": "The ones who stayed wait idly while the gate of the sacred town stands closed, and God does not guide them."
+  },
+  {
+   "ayah": 25,
+   "a": 561.5,
+   "b": 575.9824390243903,
+   "idea": "A large believer host marches forward with banners, confident in its size."
+  },
+  {
+   "ayah": 25,
+   "a": 575.9824390243903,
+   "b": 589.78,
+   "idea": "The proud host faces a smaller opposing group, and a heart above it swells then shrinks, as the numbers help nothing."
+  },
+  {
+   "ayah": 25,
+   "a": 589.78,
+   "b": 595.66,
+   "idea": "The host turns its back and runs away from the opposing group."
+  },
+  {
+   "ayah": 26,
+   "a": 595.66,
+   "b": 603.2,
+   "idea": "A beam of calm light falls on the scattered believers, who stop trembling and stand together again."
+  },
+  {
+   "ayah": 26,
+   "a": 603.2,
+   "b": 614.72,
+   "idea": "Rays of light the believers cannot see the source of fill the sky while the opposing group is driven off."
+  },
+  {
+   "ayah": 26,
+   "a": 614.72,
+   "b": 621.0,
+   "idea": "The defeated opposers sit bound by a chain, which is the recompense of the disbelievers."
+  },
+  {
+   "ayah": 27,
+   "a": 621.0,
+   "b": 636.52,
+   "idea": "Opposers who were left alive turn light, then pray, as mercy descends on them."
+  },
+  {
+   "ayah": 28,
+   "a": 636.52,
+   "b": 647.1451162790697,
+   "idea": "A group of opposers is turned back from the Sacred Mosque precinct and walks away."
+  },
+  {
+   "ayah": 28,
+   "a": 647.1451162790697,
+   "b": 663.54,
+   "idea": "Worried believers beside a thinning coin pile; then rain clouds and fresh coins arrive to replace the lost trade."
+  },
+  {
+   "ayah": 29,
+   "a": 663.54,
+   "b": 675.2933333333333,
+   "idea": "A group of people of the Book looks at a garden and fire and shakes its head, not believing in them."
+  },
+  {
+   "ayah": 29,
+   "a": 675.2933333333333,
+   "b": 685.3308333333333,
+   "idea": "Two groups with banners and shields face each other, one advancing on the other."
+  },
+  {
+   "ayah": 29,
+   "a": 685.3308333333333,
+   "b": 698.8,
+   "idea": "The people of the Book hand over a bag of tribute with bowed heads to the believers."
+  },
+  {
+   "ayah": 30,
+   "a": 698.8,
+   "b": 704.28,
+   "idea": "A group of Jews points to a scroll and a symbol of speech rises above them, a claim of sonship."
+  },
+  {
+   "ayah": 30,
+   "a": 704.28,
+   "b": 719.08,
+   "idea": "A second group copies the claim, a speech symbol echoing the first, and both show empty words."
+  },
+  {
+   "ayah": 30,
+   "a": 719.08,
+   "b": 724.08,
+   "idea": "The claimants are turned away from the truth and wander off in the wrong direction."
+  },
+  {
+   "ayah": 31,
+   "a": 724.08,
+   "b": 733.04,
+   "idea": "Scholars holding books wave their hands; the followers bow and obey them."
+  },
+  {
+   "ayah": 31,
+   "a": 733.04,
+   "b": 753.96,
+   "idea": "The crowd turns away from the scholars toward a single light from above: only One is to be obeyed."
+  },
+  {
+   "ayah": 32,
+   "a": 753.96,
+   "b": 799.26,
+   "idea": "Opposers puff at a bright lamp but it keeps burning and grows into a wide light."
+  },
+  {
+   "ayah": 33,
+   "a": 799.26,
+   "b": 803.84,
+   "idea": "An anonymous path leads out of a scroll-bearing light into the plain: guidance is sent."
+  },
+  {
+   "ayah": 33,
+   "a": 803.84,
+   "b": 819.26,
+   "idea": "The light spreads wide over everyone while the opposers shake their heads in dislike."
+  },
+  {
+   "ayah": 34,
+   "a": 819.26,
+   "b": 835.1490909090909,
+   "idea": "Scholars with a book take a bag from the poor and push away someone who wants to approach the way."
+  },
+  {
+   "ayah": 34,
+   "a": 835.1490909090909,
+   "b": 850.86,
+   "idea": "The rich keep a heap of coins locked away and refuse to share while a warning of fire appears."
+  },
+  {
+   "ayah": 35,
+   "a": 850.86,
+   "b": 888.86,
+   "idea": "The hoarded coins and bag glow red in the fire."
+  },
+  {
+   "ayah": 35,
+   "a": 888.86,
+   "b": 898.94,
+   "idea": "A heavy sack of coins is shown with a symbol of fire: taste what you hoarded."
+  },
+  {
+   "ayah": 36,
+   "a": 898.94,
+   "b": 917.18,
+   "idea": "Twelve moons appear and four of them light up as the sacred months."
+  },
+  {
+   "ayah": 36,
+   "a": 917.18,
+   "b": 920.3988235294117,
+   "idea": "Believers stay calm and peaceful in the sacred months beneath the four lit moons."
+  },
+  {
+   "ayah": 36,
+   "a": 920.3988235294117,
+   "b": 939.6,
+   "idea": "One united group of believers with banners faces the united opposers who also stand together."
+  },
+  {
+   "ayah": 37,
+   "a": 939.6,
+   "b": 965.26,
+   "idea": "An opposer shifts the lit moons around, making one year's sacred month ordinary and another's sacred."
+  },
+  {
+   "ayah": 37,
+   "a": 965.26,
+   "b": 979.34,
+   "idea": "Their evil is made attractive while a heart is locked and they are not guided."
+  },
+  {
+   "ayah": 38,
+   "a": 979.34,
+   "b": 995.0928571428572,
+   "idea": "Some stay sitting by their houses and date palms in the heat while others march off."
+  },
+  {
+   "ayah": 38,
+   "a": 995.0928571428572,
+   "b": 1006.6,
+   "idea": "A scale weighs a small bag of coins against a garden: the garden outweighs it."
+  },
+  {
+   "ayah": 39,
+   "a": 1006.6,
+   "b": 1013.78,
+   "idea": "The staying group sits under a cloud that gives no rain while the crops wither."
+  },
+  {
+   "ayah": 39,
+   "a": 1013.78,
+   "b": 1024.46,
+   "idea": "A different, willing group walks in from the left while the sitters are left behind."
+  },
+  {
+   "ayah": 40,
+   "a": 1024.46,
+   "b": 1057.06,
+   "idea": "A pursuing crowd of opposers marches along the path while an empty cave stands quiet in the mountain."
+  },
+  {
+   "ayah": 40,
+   "a": 1057.06,
+   "b": 1066.56,
+   "idea": "A calming light descends upon the cave, unseen from outside."
+  },
+  {
+   "ayah": 40,
+   "a": 1066.56,
+   "b": 1083.24,
+   "idea": "The opposers' banner falls low while a light rises high above."
+  },
+  {
+   "ayah": 41,
+   "a": 1083.24,
+   "b": 1090.38,
+   "idea": "A mixed band of young, elderly and poor believers all set out together along the plain."
+  },
+  {
+   "ayah": 41,
+   "a": 1090.38,
+   "b": 1105.96,
+   "idea": "One believer hands over coins while another sits clinging to the ground; the marchers leave and the sitter is left behind."
+  },
+  {
+   "ayah": 42,
+   "a": 1105.96,
+   "b": 1117.269090909091,
+   "idea": "Under a scorching sun a long empty path stretches away while the hypocrites sit down, unwilling to go."
+  },
+  {
+   "ayah": 42,
+   "a": 1117.269090909091,
+   "b": 1134.54,
+   "idea": "The same people swear an oath that they were unable, yet their dark core is revealed and a bag of means sits beside them."
+  },
+  {
+   "ayah": 43,
+   "a": 1134.54,
+   "b": 1146.38,
+   "idea": "A sincere believing group and a hypocrite group stand apart; a beam of light spreads between them and exposes the hypocrites' dark core."
+  },
+  {
+   "ayah": 44,
+   "a": 1146.38,
+   "b": 1183.22,
+   "idea": "Believers set off willingly with bags and banners without asking anyone, while a hypocrite group stays behind with a doubtful sign."
+  },
+  {
+   "ayah": 45,
+   "a": 1183.22,
+   "b": 1197.42,
+   "idea": "In a dim void a hypocrite group paces back and forth, unable to choose, beside a doubting heart."
+  },
+  {
+   "ayah": 46,
+   "a": 1197.42,
+   "b": 1204.42,
+   "idea": "A hypocrite group stays idle with nothing prepared while an empty bag lies beside them."
+  },
+  {
+   "ayah": 46,
+   "a": 1204.42,
+   "b": 1215.26,
+   "idea": "Believers march out of the picture while the hypocrites are held back and sit among women, children and the weak."
+  },
+  {
+   "ayah": 47,
+   "a": 1215.26,
+   "b": 1226.1453658536586,
+   "idea": "Hypocrites hurry in among a believing group and whisper, and the believers' unity begins to shake."
+  },
+  {
+   "ayah": 47,
+   "a": 1226.1453658536586,
+   "b": 1234.04,
+   "idea": "A listener among the believers carries their talk across to a hypocrite group that waits."
+  },
+  {
+   "ayah": 48,
+   "a": 1234.04,
+   "b": 1240.16,
+   "idea": "A hypocrite group turns away and leaves a standing believing group, scheming to divide them."
+  },
+  {
+   "ayah": 48,
+   "a": 1240.16,
+   "b": 1249.98,
+   "idea": "Light spreads and the mosque stands clear while the hypocrites cover their faces in dislike."
+  },
+  {
+   "ayah": 49,
+   "a": 1249.98,
+   "b": 1257.2,
+   "idea": "A man holds up a hand to decline and gestures at a heart sign as his excuse, shaking his head."
+  },
+  {
+   "ayah": 49,
+   "a": 1257.2,
+   "b": 1268.76,
+   "idea": "The excuse-makers fall down and hide their faces while a great fire rises all around, far from them."
+  },
+  {
+   "ayah": 50,
+   "a": 1268.76,
+   "b": 1273.52,
+   "idea": "Believers rejoice beside a garden and light while the hypocrites are distressed and hide their faces."
+  },
+  {
+   "ayah": 50,
+   "a": 1273.52,
+   "b": 1287.72,
+   "idea": "A cloud darkens over the believers who bow in hardship, while the hypocrites laugh and walk away pleased."
+  },
+  {
+   "ayah": 51,
+   "a": 1287.72,
+   "b": 1295.48,
+   "idea": "A scroll of decree rests above calm believers while light descends on them; hypocrites stand apart, uneasy."
+  },
+  {
+   "ayah": 52,
+   "a": 1295.48,
+   "b": 1307.98,
+   "idea": "Believers stand with a banner between two good ends: a garden on one side and a check mark of victory on the other."
+  },
+  {
+   "ayah": 52,
+   "a": 1307.98,
+   "b": 1333.2,
+   "idea": "Hypocrites wait uneasily as fire appears beside them, while the believers watch calmly."
+  },
+  {
+   "ayah": 53,
+   "a": 1333.2,
+   "b": 1344.62,
+   "idea": "Hypocrites hold out bags of money, but the coins are marked rejected with a cross and shake away."
+  },
+  {
+   "ayah": 54,
+   "a": 1344.62,
+   "b": 1360.84,
+   "idea": "Believers pray with energy while hypocrites drag their feet toward the masjid, slumped."
+  },
+  {
+   "ayah": 54,
+   "a": 1360.84,
+   "b": 1370.86,
+   "idea": "A hypocrite hands over a bag of coins reluctantly, shaking his head."
+  },
+  {
+   "ayah": 55,
+   "a": 1370.86,
+   "b": 1382.1588235294118,
+   "idea": "A rich hypocrite with coins and children looks pleased, but the coins are taken from him and he turns away, burdened."
+  },
+  {
+   "ayah": 55,
+   "a": 1382.1588235294118,
+   "b": 1389.64,
+   "idea": "The group of disbelievers falls and fades while a dark grave stands beside them."
+  },
+  {
+   "ayah": 56,
+   "a": 1389.64,
+   "b": 1403.52,
+   "idea": "Hypocrites raise a hand in oath before believers, then their dark core is revealed and they tremble in fear."
+  },
+  {
+   "ayah": 57,
+   "a": 1403.52,
+   "b": 1412.7,
+   "idea": "Hypocrites scurry quickly toward a cave in the mountains, hiding their faces."
+  },
+  {
+   "ayah": 58,
+   "a": 1412.7,
+   "b": 1418.26,
+   "idea": "A bag of charity sits by a lamp-lit scroll; a hypocrite points at it complaining."
+  },
+  {
+   "ayah": 58,
+   "a": 1418.26,
+   "b": 1425.64,
+   "idea": "When given coins the hypocrite smiles with a check; when empty-handed he turns away angrily."
+  },
+  {
+   "ayah": 59,
+   "a": 1425.64,
+   "b": 1443.12,
+   "idea": "People receive a modest bag with contentment, then raise their hands in hope as light descends on them."
+  },
+  {
+   "ayah": 60,
+   "a": 1443.12,
+   "b": 1451.28,
+   "idea": "A bag of zakat is shared with a poor group, a begging group, and collectors with a scroll."
+  },
+  {
+   "ayah": 60,
+   "a": 1451.28,
+   "b": 1458.62,
+   "idea": "A chain breaks to free a captive, and a debtor receives coins."
+  },
+  {
+   "ayah": 60,
+   "a": 1458.62,
+   "b": 1471.42,
+   "idea": "A believer group with a banner and a lone traveller on a path each receive from a bag; light shows the duty is from Allah."
+  },
+  {
+   "ayah": 61,
+   "a": 1471.42,
+   "b": 1477.88,
+   "idea": "Hypocrites whisper and point toward a lamp-like light, mocking it as one that listens to everyone."
+  },
+  {
+   "ayah": 61,
+   "a": 1477.88,
+   "b": 1487.9,
+   "idea": "The light widens over believers as a mercy for them."
+  },
+  {
+   "ayah": 61,
+   "a": 1487.9,
+   "b": 1495.38,
+   "idea": "Those who hurt the Messenger meet a painful fire."
+  },
+  {
+   "ayah": 62,
+   "a": 1495.38,
+   "b": 1499.42,
+   "idea": "Hypocrites raise a hand in oath before believers, who stay unconvinced."
+  },
+  {
+   "ayah": 62,
+   "a": 1499.42,
+   "b": 1508.36,
+   "idea": "A light shines from above; the hypocrites should turn to it with repentance."
+  },
+  {
+   "ayah": 63,
+   "a": 1508.36,
+   "b": 1529.24,
+   "idea": "Hypocrites stand before a growing fire and a question mark, forever inside its reach."
+  },
+  {
+   "ayah": 64,
+   "a": 1529.24,
+   "b": 1540.78,
+   "idea": "Hypocrites whisper uneasily, glancing at a scroll descending from above."
+  },
+  {
+   "ayah": 64,
+   "a": 1540.78,
+   "b": 1548.92,
+   "idea": "The hypocrites' dark hearts are exposed in the open light."
+  },
+  {
+   "ayah": 65,
+   "a": 1548.92,
+   "b": 1557.84,
+   "idea": "Hypocrites laugh and mock on a march, passing a scroll and a lamp."
+  },
+  {
+   "ayah": 65,
+   "a": 1557.84,
+   "b": 1566.98,
+   "idea": "Caught, they shake their heads and plead it was only play."
+  },
+  {
+   "ayah": 66,
+   "a": 1566.98,
+   "b": 1573.08,
+   "idea": "A hypocrite group makes excuses; their light fades to darkness."
+  },
+  {
+   "ayah": 66,
+   "a": 1573.08,
+   "b": 1602.2,
+   "idea": "Two groups: one turns to the light and is forgiven, the other faces fire."
+  },
+  {
+   "ayah": 67,
+   "a": 1602.2,
+   "b": 1616.1466666666668,
+   "idea": "Men and women hypocrites stand together, pointing others away from a path."
+  },
+  {
+   "ayah": 67,
+   "a": 1616.1466666666668,
+   "b": 1621.22,
+   "idea": "The light withdraws from them and they are left alone in darkness."
+  },
+  {
+   "ayah": 68,
+   "a": 1621.22,
+   "b": 1644.24,
+   "idea": "A mixed crowd of hypocrites and disbelievers faces a great fire that does not fade."
+  },
+  {
+   "ayah": 69,
+   "a": 1644.24,
+   "b": 1673.22,
+   "idea": "A strong rich folk with coins and children enjoy their wealth beside ruins of earlier times."
+  },
+  {
+   "ayah": 69,
+   "a": 1673.22,
+   "b": 1685.96,
+   "idea": "Their wealth crumbles and the scale of deeds tips empty; the hypocrites repeat the same course."
+  },
+  {
+   "ayah": 70,
+   "a": 1685.96,
+   "b": 1704.66,
+   "idea": "A crowd drowns beneath rising flood waters, then a storm cloud passes over ruins."
+  },
+  {
+   "ayah": 70,
+   "a": 1704.66,
+   "b": 1721.92,
+   "idea": "Signs and a scroll came, but the people turned away, and their houses end as ruins."
+  },
+  {
+   "ayah": 71,
+   "a": 1721.92,
+   "b": 1746.88,
+   "idea": "Believers stand together and call a group of opposers toward faith."
+  },
+  {
+   "ayah": 71,
+   "a": 1746.88,
+   "b": 1754.6,
+   "idea": "Some believers pray while another gives from his bag to the poor."
+  },
+  {
+   "ayah": 71,
+   "a": 1754.6,
+   "b": 1765.8,
+   "idea": "Light of mercy spreads over the believers while the hypocrites hide their faces."
+  },
+  {
+   "ayah": 72,
+   "a": 1765.8,
+   "b": 1790.42,
+   "idea": "Believers walk happily toward gardens watered by a river."
+  },
+  {
+   "ayah": 72,
+   "a": 1790.42,
+   "b": 1809.88,
+   "idea": "A great light of divine pleasure descends and widens over the praying believers."
+  },
+  {
+   "ayah": 73,
+   "a": 1809.88,
+   "b": 1813.649756097561,
+   "idea": "A banner-bearing believer group advances toward an opposer group."
+  },
+  {
+   "ayah": 73,
+   "a": 1813.649756097561,
+   "b": 1817.24,
+   "idea": "The believers stand firm with shields while the hypocrites' dark core is exposed."
+  },
+  {
+   "ayah": 73,
+   "a": 1817.24,
+   "b": 1821.7,
+   "idea": "Fire rises ahead of the disbelievers, their abode."
+  },
+  {
+   "ayah": 74,
+   "a": 1821.7,
+   "b": 1835.64,
+   "idea": "Hypocrites swear innocence, then their false oath is exposed in front of onlookers."
+  },
+  {
+   "ayah": 74,
+   "a": 1835.64,
+   "b": 1842.24,
+   "idea": "Enriched with wealth by God's bounty, they turn their backs in ingratitude."
+  },
+  {
+   "ayah": 74,
+   "a": 1842.24,
+   "b": 1858.28,
+   "idea": "One group repents and prays in light; another turns away and meets fire."
+  },
+  {
+   "ayah": 75,
+   "a": 1858.28,
+   "b": 1874.88,
+   "idea": "A man swears a covenant, with a scroll glowing and coins hoped for at the far side."
+  },
+  {
+   "ayah": 76,
+   "a": 1874.88,
+   "b": 1886.44,
+   "idea": "A wealthy man clutches his bag and walks away while the poor reach out in need."
+  },
+  {
+   "ayah": 77,
+   "a": 1886.44,
+   "b": 1900.26,
+   "idea": "A man's heart is locked and a mask appears, hypocrisy settling in until the end."
+  },
+  {
+   "ayah": 78,
+   "a": 1900.26,
+   "b": 1921.3,
+   "idea": "At night hypocrites whisper together while a light from above shines on them, nothing hidden."
+  },
+  {
+   "ayah": 79,
+   "a": 1921.3,
+   "b": 1938.72,
+   "idea": "A rich giver and a poor giver bring their gifts while hypocrites laugh at them."
+  },
+  {
+   "ayah": 79,
+   "a": 1938.72,
+   "b": 1947.32,
+   "idea": "Fire rises before the mockers, who hide their faces."
+  },
+  {
+   "ayah": 80,
+   "a": 1947.32,
+   "b": 1966.008,
+   "idea": "A plea for forgiveness rises as a heart symbol, but the door stays closed and locked."
+  },
+  {
+   "ayah": 80,
+   "a": 1966.008,
+   "b": 1970.58,
+   "idea": "The guiding light dims and the rebellious group turns away."
+  },
+  {
+   "ayah": 81,
+   "a": 1970.58,
+   "b": 1985.78,
+   "idea": "Hypocrites sit content at home while the believers march away."
+  },
+  {
+   "ayah": 81,
+   "a": 1985.78,
+   "b": 1995.28,
+   "idea": "Under a blazing sun the hypocrites whisper not to march in the heat."
+  },
+  {
+   "ayah": 81,
+   "a": 1995.28,
+   "b": 2003.08,
+   "idea": "A far greater fire rises, hotter than the sun they feared."
+  },
+  {
+   "ayah": 82,
+   "a": 2003.08,
+   "b": 2016.19,
+   "idea": "The hypocrites laugh briefly, then weep beside a rising fire."
+  },
+  {
+   "ayah": 83,
+   "a": 2016.19,
+   "b": 2036.98,
+   "idea": "A hypocrite group steps forward asking to join, an empty path ahead."
+  },
+  {
+   "ayah": 83,
+   "a": 2036.98,
+   "b": 2051.78,
+   "idea": "The door closes on them and they sit with the others left behind."
+  },
+  {
+   "ayah": 84,
+   "a": 2051.78,
+   "b": 2067.28,
+   "idea": "A lone grave stands with mourners turned away and no prayer offered."
+  },
+  {
+   "ayah": 85,
+   "a": 2067.28,
+   "b": 2079.045,
+   "idea": "A rich man stands among coins and children, weighed down by worry."
+  },
+  {
+   "ayah": 85,
+   "a": 2079.045,
+   "b": 2085.68,
+   "idea": "At death he falls, leaving his wealth behind."
+  },
+  {
+   "ayah": 86,
+   "a": 2085.68,
+   "b": 2103.7,
+   "idea": "A scroll is unrolled and the rich hypocrites step forward to beg leave to stay."
+  },
+  {
+   "ayah": 87,
+   "a": 2103.7,
+   "b": 2109.0852173913045,
+   "idea": "Hypocrites sit contentedly among women who stay at home."
+  },
+  {
+   "ayah": 87,
+   "a": 2109.0852173913045,
+   "b": 2114.96,
+   "idea": "A heart is locked shut."
+  },
+  {
+   "ayah": 88,
+   "a": 2114.96,
+   "b": 2122.110322580645,
+   "idea": "Believers hand over wealth and march out under a banner."
+  },
+  {
+   "ayah": 88,
+   "a": 2122.110322580645,
+   "b": 2139.16,
+   "idea": "Light and a garden shine for the successful."
+  },
+  {
+   "ayah": 89,
+   "a": 2139.16,
+   "b": 2156.6,
+   "idea": "Believers rest in a garden beside a flowing river."
+  },
+  {
+   "ayah": 90,
+   "a": 2156.6,
+   "b": 2167.14,
+   "idea": "Bedouin with camels and tents come forward making excuses to a empty path."
+  },
+  {
+   "ayah": 90,
+   "a": 2167.14,
+   "b": 2173.2,
+   "idea": "The liars sit while a fire rises toward them."
+  },
+  {
+   "ayah": 91,
+   "a": 2173.2,
+   "b": 2188.2818181818184,
+   "idea": "Believers march off while an elder and a poor man who cannot go stay seated."
+  },
+  {
+   "ayah": 91,
+   "a": 2188.2818181818184,
+   "b": 2205.52,
+   "idea": "Their sincerity is met with light and mercy; no blame touches them."
+  },
+  {
+   "ayah": 92,
+   "a": 2205.52,
+   "b": 2218.7675,
+   "idea": "A small group of believers walks toward an empty path with an empty bag, hoping to join the march."
+  },
+  {
+   "ayah": 92,
+   "a": 2218.7675,
+   "b": 2253.09,
+   "idea": "They turn away and weep, grieved that they cannot go."
+  },
+  {
+   "ayah": 93,
+   "a": 2253.09,
+   "b": 2276.96,
+   "idea": "Wealthy able hypocrites hold bags of coins and wave the march on, choosing to stay."
+  },
+  {
+   "ayah": 93,
+   "a": 2276.96,
+   "b": 2287.88,
+   "idea": "A heart is locked shut over the stayers."
+  },
+  {
+   "ayah": 94,
+   "a": 2287.88,
+   "b": 2302.96,
+   "idea": "Returning believers meet hypocrites who swear and plead with excuses; the believers shake their heads."
+  },
+  {
+   "ayah": 94,
+   "a": 2302.96,
+   "b": 2313.3,
+   "idea": "They are returned to the scale of reckoning where their deeds are weighed."
+  },
+  {
+   "ayah": 95,
+   "a": 2313.3,
+   "b": 2324.22,
+   "idea": "Hypocrites swear oaths; the believers turn away from them."
+  },
+  {
+   "ayah": 95,
+   "a": 2324.22,
+   "b": 2336.3,
+   "idea": "Fire is their dwelling as recompense."
+  },
+  {
+   "ayah": 96,
+   "a": 2336.3,
+   "b": 2352.7,
+   "idea": "Hypocrites swear to win approval; the believers nod, yet a dark core is revealed in the swearers."
+  },
+  {
+   "ayah": 97,
+   "a": 2352.7,
+   "b": 2356.6504347826085,
+   "idea": "Bedouin by a tent and camel in the open desert, far from the houses of the town."
+  },
+  {
+   "ayah": 97,
+   "a": 2356.6504347826085,
+   "b": 2367.49,
+   "idea": "A closed book sits before them, and they do not understand its limits."
+  },
+  {
+   "ayah": 98,
+   "a": 2367.49,
+   "b": 2374.1651612903224,
+   "idea": "A Bedouin reluctantly hands over coins and frowns at the loss."
+  },
+  {
+   "ayah": 98,
+   "a": 2374.1651612903224,
+   "b": 2386.0,
+   "idea": "They wait for misfortune for the believers, but it falls on them."
+  },
+  {
+   "ayah": 99,
+   "a": 2386.0,
+   "b": 2405.8424999999997,
+   "idea": "Believing Bedouin give willingly from a bag."
+  },
+  {
+   "ayah": 99,
+   "a": 2405.8424999999997,
+   "b": 2415.38,
+   "idea": "Light of mercy descends over them beside a garden."
+  },
+  {
+   "ayah": 100,
+   "a": 2415.38,
+   "b": 2420.3529166666667,
+   "idea": "A group of believers leaves their homes and travels the path, while another group welcomes them."
+  },
+  {
+   "ayah": 100,
+   "a": 2420.3529166666667,
+   "b": 2430.8,
+   "idea": "Followers walk the same path behind them."
+  },
+  {
+   "ayah": 100,
+   "a": 2430.8,
+   "b": 2458.56,
+   "idea": "They enter gardens with flowing rivers beneath light."
+  },
+  {
+   "ayah": 101,
+   "a": 2458.56,
+   "b": 2468.286818181818,
+   "idea": "Two groups of hypocrites, Bedouin by their tents and townsfolk by their houses, whisper and hide behind a calm face."
+  },
+  {
+   "ayah": 101,
+   "a": 2468.286818181818,
+   "b": 2471.54,
+   "idea": "A beam of light falls on the hypocrites and their dark core is exposed: only Allah knows them."
+  },
+  {
+   "ayah": 101,
+   "a": 2471.54,
+   "b": 2480.36,
+   "idea": "The hypocrites tremble between a grave and, further off, a great fire: punishment twice, then a greater one."
+  },
+  {
+   "ayah": 102,
+   "a": 2480.36,
+   "b": 2488.578095238095,
+   "idea": "The army marches out while a small group stays behind, seated."
+  },
+  {
+   "ayah": 102,
+   "a": 2488.578095238095,
+   "b": 2493.24,
+   "idea": "The stay-behinds kneel and weep in confession, and the scale holds a bad deed and a good deed together."
+  },
+  {
+   "ayah": 102,
+   "a": 2493.24,
+   "b": 2501.46,
+   "idea": "Light descends on the repentant group and they become light: Allah may turn to them in forgiveness."
+  },
+  {
+   "ayah": 103,
+   "a": 2501.46,
+   "b": 2508.200512820513,
+   "idea": "Repentant believers hand their wealth as charity to a group of poor people."
+  },
+  {
+   "ayah": 103,
+   "a": 2508.200512820513,
+   "b": 2518.12,
+   "idea": "Calming light spreads over the praying group: their hearts are at rest."
+  },
+  {
+   "ayah": 104,
+   "a": 2518.12,
+   "b": 2535.6523076923077,
+   "idea": "The repentant raise their hands toward a beam of light from above: repentance is turned to Allah alone."
+  },
+  {
+   "ayah": 104,
+   "a": 2535.6523076923077,
+   "b": 2548.51,
+   "idea": "A bag of charity rises up into the light."
+  },
+  {
+   "ayah": 105,
+   "a": 2548.51,
+   "b": 2559.06,
+   "idea": "A group works the fields while a crowd of believers looks on from a distance."
+  },
+  {
+   "ayah": 105,
+   "a": 2559.06,
+   "b": 2571.68,
+   "idea": "They are brought before a scale and a book under a beam of light: deeds will be announced and weighed."
+  },
+  {
+   "ayah": 106,
+   "a": 2571.68,
+   "b": 2582.32,
+   "idea": "Three people sit apart, uncertain, while onlookers argue with question marks."
+  },
+  {
+   "ayah": 106,
+   "a": 2582.32,
+   "b": 2606.64,
+   "idea": "The scale tips one way then the other over the waiting group; the matter rests with Allah."
+  },
+  {
+   "ayah": 107,
+   "a": 2606.64,
+   "b": 2624.06,
+   "idea": "Hypocrites put up a mosque of their own away from the believers, who stay apart."
+  },
+  {
+   "ayah": 107,
+   "a": 2624.06,
+   "b": 2632.29,
+   "idea": "The builders swear their innocence, then their dark core is revealed."
+  },
+  {
+   "ayah": 108,
+   "a": 2632.29,
+   "b": 2647.7433333333333,
+   "idea": "A crossed-out mosque on the left, and a mosque lit by a beam on the right."
+  },
+  {
+   "ayah": 108,
+   "a": 2647.7433333333333,
+   "b": 2655.98,
+   "idea": "Believers with a bowl of water purify themselves and light shines on them."
+  },
+  {
+   "ayah": 109,
+   "a": 2655.98,
+   "b": 2664.565,
+   "idea": "A firm mosque on solid ground under light, with believers praying beside it."
+  },
+  {
+   "ayah": 109,
+   "a": 2664.565,
+   "b": 2682.3,
+   "idea": "A mosque on a crumbling edge collapses and fire flares beneath it."
+  },
+  {
+   "ayah": 110,
+   "a": 2682.3,
+   "b": 2689.38125,
+   "idea": "The builders stand by the ruins of their mosque, a doubting heart and a question mark above them."
+  },
+  {
+   "ayah": 110,
+   "a": 2689.38125,
+   "b": 2700.58,
+   "idea": "The heart cracks apart and the group falls."
+  },
+  {
+   "ayah": 111,
+   "a": 2700.58,
+   "b": 2713.36,
+   "idea": "Believers hand over their bags and a garden appears as the price."
+  },
+  {
+   "ayah": 111,
+   "a": 2713.36,
+   "b": 2739.5,
+   "idea": "Believers with banners advance toward an opposing group."
+  },
+  {
+   "ayah": 111,
+   "a": 2739.5,
+   "b": 2755.7,
+   "idea": "Believers rejoice under light beside a garden."
+  },
+  {
+   "ayah": 112,
+   "a": 2755.7,
+   "b": 2767.38,
+   "idea": "A darkened group turns to light and then prays."
+  },
+  {
+   "ayah": 112,
+   "a": 2767.38,
+   "b": 2801.66,
+   "idea": "Believers bow and prostrate beside a mosque, then guide a neutral group away from a cross-marked path."
+  },
+  {
+   "ayah": 112,
+   "a": 2801.66,
+   "b": 2806.94,
+   "idea": "Believers are shown glad tidings of a garden."
+  },
+  {
+   "ayah": 113,
+   "a": 2806.94,
+   "b": 2813.16,
+   "idea": "A grave with fire beside it; believers stand mourning."
+  },
+  {
+   "ayah": 113,
+   "a": 2813.16,
+   "b": 2831.98,
+   "idea": "Believers raise hands to pray, then stop and turn away as a cross-mark appears."
+  },
+  {
+   "ayah": 114,
+   "a": 2831.98,
+   "b": 2851.92,
+   "idea": "A lamp-lit empty path with a scroll of promise, then the scroll is put down and the path left."
+  },
+  {
+   "ayah": 114,
+   "a": 2851.92,
+   "b": 2858.2,
+   "idea": "No figure: a lamp glows gently under the light — tenderness in supplication and forbearance."
+  },
+  {
+   "ayah": 115,
+   "a": 2858.2,
+   "b": 2878.36,
+   "idea": "Believers pray under light; a scroll with a warning arrives, and they obey."
+  },
+  {
+   "ayah": 116,
+   "a": 2878.36,
+   "b": 2889.96,
+   "idea": "Sun and moons over a land; light spreads while a crowd looks up."
+  },
+  {
+   "ayah": 116,
+   "a": 2889.96,
+   "b": 2896.96,
+   "idea": "Believers stand firm under light while an opposing group with banners retreats."
+  },
+  {
+   "ayah": 117,
+   "a": 2896.96,
+   "b": 2922.62,
+   "idea": "A column of anonymous believers trudges through hot desert with a sun, sharing a bowl."
+  },
+  {
+   "ayah": 117,
+   "a": 2922.62,
+   "b": 2931.88,
+   "idea": "The wavering heart brightens as mercy-light spreads over them."
+  },
+  {
+   "ayah": 118,
+   "a": 2931.88,
+   "b": 2948.911304347826,
+   "idea": "No figures: the wide earth closes in — two walls move together around an empty path and a shut door."
+  },
+  {
+   "ayah": 118,
+   "a": 2948.911304347826,
+   "b": 2988.28,
+   "idea": "No figures: no refuge except toward Him — the door opens, light comes down and spreads, the walls draw back."
+  },
+  {
+   "ayah": 119,
+   "a": 2988.28,
+   "b": 3013.56,
+   "idea": "A group of believers walks together toward a garden, one hypocrite group's mask falls away and joins them."
+  },
+  {
+   "ayah": 120,
+   "a": 3013.56,
+   "b": 3031.16,
+   "idea": "Some stay seated near houses while a column sets out."
+  },
+  {
+   "ayah": 120,
+   "a": 3031.16,
+   "b": 3069.44,
+   "idea": "Marchers endure thirst and hunger; each hardship becomes a glowing mark of reward."
+  },
+  {
+   "ayah": 121,
+   "a": 3069.44,
+   "b": 3076.04,
+   "idea": "Believers hand over bags of coins, small and large, and a scroll glows to record it."
+  },
+  {
+   "ayah": 121,
+   "a": 3076.04,
+   "b": 3090.34,
+   "idea": "Believers with a banner walk across a wide valley of mountains and the scroll glows."
+  },
+  {
+   "ayah": 121,
+   "a": 3090.34,
+   "b": 3096.68,
+   "idea": "The believers stand in a garden with a river and light falling on them as their reward."
+  },
+  {
+   "ayah": 122,
+   "a": 3096.68,
+   "b": 3103.44,
+   "idea": "Not everyone leaves: a crowd stays beside the mosque with a lamp while a few start to go."
+  },
+  {
+   "ayah": 122,
+   "a": 3103.44,
+   "b": 3116.44,
+   "idea": "From each of two tribes a small party sets off with a banner while the rest remain behind."
+  },
+  {
+   "ayah": 122,
+   "a": 3116.44,
+   "b": 3126.44,
+   "idea": "The returning party shows a scroll and warns their home people, who tremble and take heed."
+  },
+  {
+   "ayah": 123,
+   "a": 3126.44,
+   "b": 3135.74,
+   "idea": "Believers with banners face the nearest opposing group, while a far group stands distant and is left alone."
+  },
+  {
+   "ayah": 123,
+   "a": 3135.74,
+   "b": 3140.74,
+   "idea": "Light falls on the God-fearing believers as help is with them."
+  },
+  {
+   "ayah": 124,
+   "a": 3140.74,
+   "b": 3158.54,
+   "idea": "A scroll appears; a hypocrite points at the believers with a question bubble."
+  },
+  {
+   "ayah": 124,
+   "a": 3158.54,
+   "b": 3171.6,
+   "idea": "The believers brighten, raise their hands and rejoice as light grows around them."
+  },
+  {
+   "ayah": 125,
+   "a": 3171.6,
+   "b": 3179.53,
+   "idea": "A hypocrite beside a dark heart; a scroll appears and the heart darkens further."
+  },
+  {
+   "ayah": 125,
+   "a": 3179.53,
+   "b": 3184.86,
+   "idea": "The hypocrites fall and a fire rises where they stood."
+  },
+  {
+   "ayah": 126,
+   "a": 3184.86,
+   "b": 3192.94,
+   "idea": "Over two different years, drought and hardship pass over the hypocrites: sun, then cloud."
+  },
+  {
+   "ayah": 126,
+   "a": 3192.94,
+   "b": 3205.52,
+   "idea": "They turn away and shake their heads, refusing to repent as a heart stays sealed."
+  },
+  {
+   "ayah": 127,
+   "a": 3205.52,
+   "b": 3216.38,
+   "idea": "A scroll appears; hypocrites glance at each other, whispering with a question bubble."
+  },
+  {
+   "ayah": 127,
+   "a": 3216.38,
+   "b": 3234.18,
+   "idea": "They hurry away from the scroll and a sealed heart with a lock stays behind."
+  },
+  {
+   "ayah": 128,
+   "a": 3234.18,
+   "b": 3247.22,
+   "idea": "An empty path leads to the people; a lamp and light show the messenger who comes from among them."
+  },
+  {
+   "ayah": 128,
+   "a": 3247.22,
+   "b": 3255.28,
+   "idea": "Light spreads gently over believers and heart appears: mercy and care."
+  },
+  {
+   "ayah": 129,
+   "a": 3255.28,
+   "b": 3272.72,
+   "idea": "A crowd turns away from a lamp, which keeps shining."
+  },
+  {
+   "ayah": 129,
+   "a": 3272.72,
+   "b": 3289.36,
+   "idea": "A great light spreads down from above over an empty path: reliance on Allah alone."
+  }
+ ],
+ "notes": [
+  "ayah 9 beat 2: too short (14.2s), merged",
+  "ayah 29 beat 2: marker not found, split evenly",
+  "ayah 67 beat 2: too short (2.4s), merged",
+  "ayah 123 beat 2: too short (2.1s), merged"
+ ]
+}

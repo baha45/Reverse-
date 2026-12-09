@@ -1,0 +1,402 @@
+[
+  {
+    "ayah": 21,
+    "tabari": "بأنه قد رضي عنهم بطاعتهم إياه",
+    "meaning": "Their Lord gives the believers glad tidings of mercy sparing them punishment, of His good pleasure, and of gardens with lasting bliss.",
+    "beats": [
+      {
+        "from": "",
+        "idea": "Believers stand under a beam of light, then a garden and river appear before them as their reward.",
+        "bg": "garden",
+        "els": [
+          {"id": "bel", "type": "group", "look": "believer", "n": 4, "x": 30, "face": "right"},
+          {"id": "lt", "type": "prop", "kind": "light", "x": 30, "y": "sky", "hidden": true},
+          {"id": "gd", "type": "prop", "kind": "garden", "x": 72, "hidden": true},
+          {"id": "rv", "type": "prop", "kind": "river", "x": 88, "hidden": true}
+        ],
+        "acts": [
+          {"at": 0.1, "who": "lt", "do": "appear"},
+          {"at": 0.2, "who": "bel", "do": "raise_hands"},
+          {"at": 0.45, "who": "gd", "do": "appear"},
+          {"at": 0.6, "who": "rv", "do": "appear"},
+          {"at": 0.75, "who": "gd", "do": "glow"}
+        ]
+      }
+    ]
+  },
+  {
+    "ayah": 22,
+    "tabari": "ماكثين فيها، يعنى في الجنات",
+    "meaning": "They abide forever in the gardens, and with God is a great reward for their obedience.",
+    "beats": [
+      {
+        "from": "",
+        "idea": "Believers rest in a garden beside a river, the scene lasting and unchanging.",
+        "bg": "garden",
+        "els": [
+          {"id": "bel", "type": "group", "look": "believer", "n": 3, "x": 30, "face": "right"},
+          {"id": "gd", "type": "prop", "kind": "garden", "x": 62},
+          {"id": "rv", "type": "prop", "kind": "river", "x": 84}
+        ],
+        "acts": [
+          {"at": 0.1, "who": "bel", "do": "sit"},
+          {"at": 0.4, "who": "gd", "do": "glow"},
+          {"at": 0.7, "who": "rv", "do": "pulse"}
+        ]
+      },
+      {
+        "from": "إِنَّ اللَّهَ عِندَهُ أَجْرٌ",
+        "idea": "A beam of light falls on the believers, who receive a great reward.",
+        "bg": "void",
+        "els": [
+          {"id": "lt", "type": "prop", "kind": "light", "x": 40, "y": "sky", "size": "l"},
+          {"id": "bel", "type": "group", "look": "believer", "n": 3, "x": 40, "face": "right"},
+          {"id": "bag", "type": "prop", "kind": "coins", "x": 72, "hidden": true}
+        ],
+        "acts": [
+          {"at": 0.15, "who": "lt", "do": "spread"},
+          {"at": 0.4, "who": "bag", "do": "appear"},
+          {"at": 0.6, "who": "bag", "do": "grow"},
+          {"at": 0.75, "who": "bel", "do": "raise_hands"}
+        ]
+      }
+    ]
+  },
+  {
+    "ayah": 23,
+    "tabari": "لا تتخذوا آباءكم وإخوانكم بطانة وأصدقاء تفشون إليهم أسرارَكم",
+    "meaning": "Believers must not take their fathers and brothers who prefer disbelief as confidants or choose to stay among them rather than migrate to the land of Islam; whoever does so wrongs himself.",
+    "beats": [
+      {
+        "from": "",
+        "idea": "A believer starts to whisper to opposer relatives, then turns away from them and walks off toward an open path.",
+        "bg": "town",
+        "els": [
+          {"id": "bel", "type": "group", "look": "believer", "n": 2, "x": 35, "face": "right"},
+          {"id": "kin", "type": "group", "look": "opposer", "n": 3, "x": 65, "face": "left"},
+          {"id": "pth", "type": "prop", "kind": "path", "x": 14, "hidden": true}
+        ],
+        "acts": [
+          {"at": 0.1, "who": "bel", "do": "whisper"},
+          {"at": 0.35, "who": "bel", "do": "shake_no"},
+          {"at": 0.5, "who": "bel", "do": "turn"},
+          {"at": 0.6, "who": "pth", "do": "appear"},
+          {"at": 0.8, "who": "bel", "do": "walk", "to": 20}
+        ]
+      },
+      {
+        "from": "وَمَن يَتَوَلَّهُم مِّنكُمْ",
+        "idea": "One who stayed beside the opposers droops and is darkened, having wronged himself.",
+        "bg": "void",
+        "els": [
+          {"id": "stay", "type": "group", "look": "believer", "n": 1, "x": 40, "face": "right"},
+          {"id": "kin", "type": "group", "look": "opposer", "n": 3, "x": 68, "face": "left"}
+        ],
+        "acts": [
+          {"at": 0.2, "who": "stay", "do": "sit"},
+          {"at": 0.5, "who": "stay", "do": "darken"},
+          {"at": 0.75, "who": "stay", "do": "hide_face"}
+        ]
+      }
+    ]
+  },
+  {
+    "ayah": 24,
+    "tabari": "حتى يأتي الله بفتح مكة",
+    "meaning": "If family, wealth, trade and homes are dearer to those who stayed behind than migrating and striving for God, let them wait until God brings His command, the conquest of Makkah.",
+    "beats": [
+      {
+        "from": "",
+        "idea": "Family, money, goods and a house sit on one side of a scale and outweigh a path and a banner on the other.",
+        "bg": "town",
+        "els": [
+          {"id": "fam", "type": "group", "look": "neutral", "n": 3, "x": 18, "face": "right"},
+          {"id": "sc", "type": "prop", "kind": "scale", "x": 50, "size": "l"},
+          {"id": "cn", "type": "prop", "kind": "coins", "x": 34},
+          {"id": "hs", "type": "prop", "kind": "house", "x": 70}
+        ],
+        "acts": [
+          {"at": 0.2, "who": "sc", "do": "tilt_left"},
+          {"at": 0.4, "who": "cn", "do": "glow"},
+          {"at": 0.6, "who": "hs", "do": "glow"},
+          {"at": 0.8, "who": "fam", "do": "sit"}
+        ]
+      },
+      {
+        "from": "فَتَرَبَّصُوا حَتَّىٰ يَأْتِيَ",
+        "idea": "The ones who stayed wait idly while the gate of the sacred town stands closed, and God does not guide them.",
+        "bg": "sacred",
+        "els": [
+          {"id": "wait", "type": "group", "look": "neutral", "n": 3, "x": 28, "face": "right"},
+          {"id": "gt", "type": "prop", "kind": "gate", "x": 72},
+          {"id": "hr", "type": "prop", "kind": "heart", "x": 50, "y": "mid"}
+        ],
+        "acts": [
+          {"at": 0.15, "who": "wait", "do": "sit"},
+          {"at": 0.5, "who": "gt", "do": "open"},
+          {"at": 0.7, "who": "hr", "do": "lock"}
+        ]
+      }
+    ]
+  },
+  {
+    "ayah": 25,
+    "tabari": "يخبرهم تبارك وتعالى أن النصر بيده ومن عنده، وأنه ليس بكثرة العدد وشدة البطش",
+    "meaning": "God helped the believers in many places and on the day of Hunayn, when their great numbers made them proud but availed nothing and they turned back in flight, showing that victory comes from Him, not from numbers.",
+    "beats": [
+      {
+        "from": "",
+        "idea": "A large believer host marches forward with banners, confident in its size.",
+        "bg": "mountain",
+        "els": [
+          {"id": "host", "type": "group", "look": "believer", "n": 7, "x": 30, "face": "right", "hold": "banner"},
+          {"id": "cl", "type": "prop", "kind": "mountain", "x": 78}
+        ],
+        "acts": [
+          {"at": 0.1, "who": "host", "do": "walk", "to": 45},
+          {"at": 0.5, "who": "host", "do": "raise_hands"}
+        ]
+      },
+      {
+        "from": "إِذْ أَعْجَبَتْكُمْ كَثْرَتُكُمْ",
+        "idea": "The proud host faces a smaller opposing group, and a heart above it swells then shrinks, as the numbers help nothing.",
+        "bg": "plain",
+        "els": [
+          {"id": "host", "type": "group", "look": "believer", "n": 7, "x": 25, "face": "right", "hold": "shield"},
+          {"id": "foe", "type": "group", "look": "opposer", "n": 3, "x": 75, "face": "left", "hold": "shield"},
+          {"id": "hr", "type": "prop", "kind": "heart", "x": 50, "y": "sky"}
+        ],
+        "acts": [
+          {"at": 0.15, "who": "hr", "do": "grow"},
+          {"at": 0.5, "who": "hr", "do": "shrink"},
+          {"at": 0.7, "who": "host", "do": "tremble"}
+        ]
+      },
+      {
+        "from": "ثُمَّ وَلَّيْتُم مُّدْبِرِينَ",
+        "idea": "The host turns its back and runs away from the opposing group.",
+        "bg": "plain",
+        "els": [
+          {"id": "host", "type": "group", "look": "believer", "n": 6, "x": 55, "face": "left", "hold": "banner"},
+          {"id": "foe", "type": "group", "look": "opposer", "n": 3, "x": 82, "face": "left", "hold": "shield"}
+        ],
+        "acts": [
+          {"at": 0.1, "who": "host", "do": "turn_away"},
+          {"at": 0.3, "who": "host", "do": "walk", "to": 14},
+          {"at": 0.6, "who": "foe", "do": "walk", "to": 62}
+        ]
+      }
+    ]
+  },
+  {
+    "ayah": 26,
+    "tabari": "كشف الله نازل البلاء عنكم، بإنزاله السكينة",
+    "meaning": "After the distress and the flight, God sent down calm on the believers and unseen forces, and the disbelievers were punished by defeat, killing and captivity.",
+    "beats": [
+      {
+        "from": "",
+        "idea": "A beam of calm light falls on the scattered believers, who stop trembling and stand together again.",
+        "bg": "plain",
+        "els": [
+          {"id": "lt", "type": "prop", "kind": "light", "x": 40, "y": "sky", "size": "l", "hidden": true},
+          {"id": "bel", "type": "group", "look": "believer", "n": 5, "x": 40, "face": "right"}
+        ],
+        "acts": [
+          {"at": 0.0, "who": "bel", "do": "tremble"},
+          {"at": 0.25, "who": "lt", "do": "appear"},
+          {"at": 0.45, "who": "lt", "do": "spread"},
+          {"at": 0.6, "who": "bel", "do": "stand"},
+          {"at": 0.75, "who": "bel", "do": "lighten"}
+        ]
+      },
+      {
+        "from": "وَأَنزَلَ جُنُودًا لَّمْ تَرَوْهَا",
+        "idea": "Rays of light the believers cannot see the source of fill the sky while the opposing group is driven off.",
+        "bg": "plain",
+        "els": [
+          {"id": "lt", "type": "prop", "kind": "light", "x": 70, "y": "sky", "size": "l"},
+          {"id": "bel", "type": "group", "look": "believer", "n": 4, "x": 28, "face": "right", "hold": "banner"},
+          {"id": "foe", "type": "group", "look": "opposer", "n": 4, "x": 72, "face": "left", "hold": "shield"}
+        ],
+        "acts": [
+          {"at": 0.1, "who": "lt", "do": "spread"},
+          {"at": 0.4, "who": "foe", "do": "turn_away"},
+          {"at": 0.6, "who": "foe", "do": "exit_right"},
+          {"at": 0.75, "who": "bel", "do": "raise_hands"}
+        ]
+      },
+      {
+        "from": "وَذَٰلِكَ جَزَاءُ الْكَافِرِينَ",
+        "idea": "The defeated opposers sit bound by a chain, which is the recompense of the disbelievers.",
+        "bg": "desert",
+        "els": [
+          {"id": "foe", "type": "group", "look": "opposer", "n": 3, "x": 40, "face": "right"},
+          {"id": "ch", "type": "prop", "kind": "chain", "x": 66}
+        ],
+        "acts": [
+          {"at": 0.2, "who": "foe", "do": "kneel"},
+          {"at": 0.5, "who": "foe", "do": "hide_face"},
+          {"at": 0.7, "who": "ch", "do": "shake"}
+        ]
+      }
+    ]
+  },
+  {
+    "ayah": 27,
+    "tabari": "يتفضل الله بتوفيقه للتوبة والإنابة إليه",
+    "meaning": "After that punishment, God grants repentance to whom He wills among the survivors, and He is forgiving and merciful to them.",
+    "beats": [
+      {
+        "from": "",
+        "idea": "Opposers who were left alive turn light, then pray, as mercy descends on them.",
+        "bg": "plain",
+        "els": [
+          {"id": "lt", "type": "prop", "kind": "light", "x": 50, "y": "sky", "hidden": true},
+          {"id": "grp", "type": "group", "look": "opposer", "n": 4, "x": 50, "face": "right"}
+        ],
+        "acts": [
+          {"at": 0.15, "who": "lt", "do": "appear"},
+          {"at": 0.35, "who": "grp", "do": "lighten"},
+          {"at": 0.6, "who": "grp", "do": "pray"},
+          {"at": 0.8, "who": "lt", "do": "spread"}
+        ]
+      }
+    ]
+  },
+  {
+    "ayah": 28,
+    "tabari": "وأمَّنهم الله من العيلة، وعوَّضهم مما كانوا يكرهون انقطاعه عنهم",
+    "meaning": "Polytheists are impure and may not approach the Sacred Mosque after that year; if believers fear poverty from lost trade, God will enrich them from His bounty, and al-Tabari says He compensated them with the jizya.",
+    "beats": [
+      {
+        "from": "",
+        "idea": "A group of opposers is turned back from the Sacred Mosque precinct and walks away.",
+        "bg": "sacred",
+        "els": [
+          {"id": "opp", "type": "group", "look": "opposer", "n": 4, "x": 40, "face": "right"},
+          {"id": "gt", "type": "prop", "kind": "gate", "x": 74}
+        ],
+        "acts": [
+          {"at": 0.15, "who": "gt", "do": "close"},
+          {"at": 0.35, "who": "opp", "do": "shake_no"},
+          {"at": 0.55, "who": "opp", "do": "turn"},
+          {"at": 0.75, "who": "opp", "do": "exit_left"}
+        ]
+      },
+      {
+        "from": "وَإِنْ خِفْتُمْ عَيْلَةً",
+        "idea": "Worried believers beside a thinning coin pile; then rain clouds and fresh coins arrive to replace the lost trade.",
+        "bg": "town",
+        "els": [
+          {"id": "bel", "type": "group", "look": "believer", "n": 3, "x": 28, "face": "right"},
+          {"id": "cn", "type": "prop", "kind": "coins", "x": 60},
+          {"id": "cd", "type": "prop", "kind": "cloud", "x": 80, "y": "sky", "hidden": true}
+        ],
+        "acts": [
+          {"at": 0.1, "who": "bel", "do": "tremble"},
+          {"at": 0.3, "who": "cn", "do": "shrink"},
+          {"at": 0.5, "who": "cd", "do": "appear"},
+          {"at": 0.65, "who": "cn", "do": "grow"},
+          {"at": 0.8, "who": "bel", "do": "nod"}
+        ]
+      }
+    ]
+  },
+  {
+    "ayah": 29,
+    "tabari": "ولا يصدّقون بجنة ولا نار",
+    "meaning": "Fight those among the People of the Book who do not believe in the Last Day, do not hold sacred what God forbade and do not obey the true religion, until they pay the tribute from their own hand in submission.",
+    "beats": [
+      {
+        "from": "",
+        "idea": "A group of people of the Book looks at a garden and fire and shakes its head, not believing in them.",
+        "bg": "void",
+        "els": [
+          {"id": "pb", "type": "group", "look": "neutral", "n": 3, "x": 50, "face": "right"},
+          {"id": "gd", "type": "prop", "kind": "garden", "x": 80},
+          {"id": "fr", "type": "prop", "kind": "fire", "x": 20}
+        ],
+        "acts": [
+          {"at": 0.2, "who": "pb", "do": "shake_no"},
+          {"at": 0.5, "who": "pb", "do": "turn_away"}
+        ]
+      },
+      {
+        "from": "قَاتِلُوا الَّذِينَ لَا",
+        "idea": "Two groups with banners and shields face each other, one advancing on the other.",
+        "bg": "plain",
+        "els": [
+          {"id": "bel", "type": "group", "look": "believer", "n": 5, "x": 25, "face": "right", "hold": "banner"},
+          {"id": "pb", "type": "group", "look": "neutral", "n": 4, "x": 75, "face": "left", "hold": "shield"}
+        ],
+        "acts": [
+          {"at": 0.2, "who": "bel", "do": "walk", "to": 42},
+          {"at": 0.6, "who": "pb", "do": "walk", "to": 80}
+        ]
+      },
+      {
+        "from": "حَتَّىٰ يُعْطُوا الْجِزْيَةَ",
+        "idea": "The people of the Book hand over a bag of tribute with bowed heads to the believers.",
+        "bg": "town",
+        "els": [
+          {"id": "pb", "type": "group", "look": "neutral", "n": 3, "x": 70, "face": "left", "hold": "bag"},
+          {"id": "bel", "type": "group", "look": "believer", "n": 2, "x": 30, "face": "right"}
+        ],
+        "acts": [
+          {"at": 0.2, "who": "pb", "do": "bow"},
+          {"at": 0.5, "who": "pb", "do": "give", "to": "bel"}
+        ]
+      }
+    ]
+  },
+  {
+    "ayah": 30,
+    "tabari": "يُشْبه قول هؤلاء في الكذب على الله والفرية عليه",
+    "meaning": "The Jews said Uzayr is the son of God and the Christians said the Messiah is the son of God; these are mere words from their mouths, imitating earlier disbelievers, and they are turned away from the truth.",
+    "beats": [
+      {
+        "from": "",
+        "idea": "A group of Jews points to a scroll and a symbol of speech rises above them, a claim of sonship.",
+        "bg": "town",
+        "els": [
+          {"id": "jw", "type": "group", "look": "neutral", "n": 3, "x": 35, "face": "right", "hold": "book"},
+          {"id": "bb", "type": "prop", "kind": "bubble", "x": 62, "y": "sky", "sym": "!"}
+        ],
+        "acts": [
+          {"at": 0.2, "who": "jw", "do": "point"},
+          {"at": 0.4, "who": "bb", "do": "appear"},
+          {"at": 0.6, "who": "bb", "do": "pulse"}
+        ]
+      },
+      {
+        "from": "وَقَالَتِ النَّصَارَى الْمَسِيحُ",
+        "idea": "A second group copies the claim, a speech symbol echoing the first, and both show empty words.",
+        "bg": "void",
+        "els": [
+          {"id": "ch", "type": "group", "look": "neutral", "n": 3, "x": 30, "face": "right"},
+          {"id": "bb1", "type": "prop", "kind": "bubble", "x": 52, "y": "sky", "sym": "!"},
+          {"id": "bb2", "type": "prop", "kind": "bubble", "x": 74, "y": "mid", "sym": "!", "hidden": true}
+        ],
+        "acts": [
+          {"at": 0.2, "who": "ch", "do": "point"},
+          {"at": 0.4, "who": "bb1", "do": "pulse"},
+          {"at": 0.6, "who": "bb2", "do": "appear"}
+        ]
+      },
+      {
+        "from": "قَاتَلَهُمُ اللَّهُ ۚ أَنَّىٰ",
+        "idea": "The claimants are turned away from the truth and wander off in the wrong direction.",
+        "bg": "desert",
+        "els": [
+          {"id": "grp", "type": "group", "look": "neutral", "n": 4, "x": 50, "face": "right"},
+          {"id": "pth", "type": "prop", "kind": "path", "x": 20}
+        ],
+        "acts": [
+          {"at": 0.2, "who": "grp", "do": "turn_away"},
+          {"at": 0.5, "who": "grp", "do": "shake_no"},
+          {"at": 0.75, "who": "grp", "do": "exit_right"}
+        ]
+      }
+    ]
+  }
+]
